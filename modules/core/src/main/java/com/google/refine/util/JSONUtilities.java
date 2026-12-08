@@ -143,13 +143,8 @@ public class JSONUtilities {
     }
 
     static public int getIntElement(ArrayNode a, int i, int def) {
-        // Check for null array or invalid index
-        if (a == null || i < 0 || i >= a.size()) {
-            return def;
-        }
-
-        JsonNode value = a.get(i);
-        return value != null ? value.asInt(def) : def;
+        // path() yields a MissingNode for out-of-range indices, whose asInt(def) returns def
+        return a == null ? def : a.path(i).asInt(def);
     }
 
     static public void append(ArrayNode sheetRecords, ObjectNode sheetRecord) {

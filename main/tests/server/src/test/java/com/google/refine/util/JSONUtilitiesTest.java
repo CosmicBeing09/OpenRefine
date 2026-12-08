@@ -4,39 +4,27 @@ package com.google.refine.util;
 import static org.testng.Assert.assertEquals;
 
 import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.JsonNodeFactory;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 public class JSONUtilitiesTest {
 
-    @Test
-    public void testGetIntElement_NullArray() {
-        int result = JSONUtilities.getIntElement(null, 0, 99);
-        assertEquals(result, 99);
+    @DataProvider
+    public Object[][] intElementCases() throws Exception {
+        return new Object[][] {
+                { null, 0, 99 },
+                { array("[10, 20]"), -1, 99 },
+                { array("[10]"), 5, 99 },
+                { array("[42]"), 0, 42 },
+        };
     }
 
-    @Test
-    public void testGetIntElement_NegativeIndex() {
-        ArrayNode array = JsonNodeFactory.instance.arrayNode();
-        array.add(10);
-        array.add(20);
-        int result = JSONUtilities.getIntElement(array, -1, 99);
-        assertEquals(result, 99);
+    @Test(dataProvider = "intElementCases")
+    public void testGetIntElement(ArrayNode array, int index, int expected) {
+        assertEquals(JSONUtilities.getIntElement(array, index, 99), expected);
     }
 
-    @Test
-    public void testGetIntElement_IndexOutOfBounds() {
-        ArrayNode array = JsonNodeFactory.instance.arrayNode();
-        array.add(10);
-        int result = JSONUtilities.getIntElement(array, 5, 99);
-        assertEquals(result, 99);
-    }
-
-    @Test
-    public void testGetIntElement_ValidIndex() {
-        ArrayNode array = JsonNodeFactory.instance.arrayNode();
-        array.add(42);
-        int result = JSONUtilities.getIntElement(array, 0, 99);
-        assertEquals(result, 42);
+    private static ArrayNode array(String json) throws Exception {
+        return (ArrayNode) ParsingUtilities.mapper.readTree(json);
     }
 }
