@@ -84,17 +84,9 @@ public class ItemRequiresScrutinizer extends EditScrutinizer {
         Map<PropertyIdValue, Set<Value>> propertyIdValueValueMap = new HashMap<>();
         for (Statement statement : update.getAddedStatements()) {
             Snak mainSnak = statement.getClaim().getMainSnak();
-            PropertyIdValue pid = mainSnak.getPropertyId();
-            Set<Value> values;
             if (mainSnak instanceof ValueSnak) {
-                Value value = ((ValueSnak) mainSnak).getValue();
-                if (propertyIdValueValueMap.containsKey(pid)) {
-                    values = propertyIdValueValueMap.get(pid);
-                } else {
-                    values = new HashSet<>();
-                }
-                values.add(value);
-                propertyIdValueValueMap.put(pid, values);
+                propertyIdValueValueMap.computeIfAbsent(mainSnak.getPropertyId(), k -> new HashSet<>())
+                        .add(((ValueSnak) mainSnak).getValue());
             }
         }
 
@@ -104,31 +96,26 @@ public class ItemRequiresScrutinizer extends EditScrutinizer {
                 ItemRequiresConstraint constraint = new ItemRequiresConstraint(statement);
                 PropertyIdValue itemRequiresPid = constraint.itemRequiresPid;
                 List<Value> itemList = constraint.itemList;
+                String type;
                 if (!propertyIdValueValueMap.containsKey(itemRequiresPid)) {
-                    QAWarning issue = new QAWarning(
-                            constraint.itemList.size() == 1 ? newItemRequireValueswithSuggestedValueType : newItemRequirePropertyType,
-                            propertyId.getId() + itemRequiresPid.getId(),
-                            QAWarning.Severity.WARNING, 1);
-                    issue.setProperty("property_entity", propertyId);
-                    issue.setProperty("added_property_entity", itemRequiresPid);
-                    issue.setProperty("example_entity", update.getEntityId());
-                    if (constraint.itemList.size() == 1) {
-                        issue.setProperty("item_entity", (ItemIdValue) constraint.itemList.get(0));
-                    }
-                    addIssue(issue);
+                    type = newItemRequirePropertyType;
                 } else if (raiseWarning(propertyIdValueValueMap, itemRequiresPid, itemList)) {
-                    QAWarning issue = new QAWarning(
-                            constraint.itemList.size() == 1 ? newItemRequireValueswithSuggestedValueType : newItemRequireValuesType,
-                            propertyId.getId() + itemRequiresPid.getId(),
-                            QAWarning.Severity.WARNING, 1);
-                    issue.setProperty("property_entity", propertyId);
-                    issue.setProperty("added_property_entity", itemRequiresPid);
-                    issue.setProperty("example_entity", update.getEntityId());
-                    if (constraint.itemList.size() == 1) {
-                        issue.setProperty("item_entity", (ItemIdValue) constraint.itemList.get(0));
-                    }
-                    addIssue(issue);
+                    type = newItemRequireValuesType;
+                } else {
+                    continue;
                 }
+                boolean hasSuggestedValue = itemList.size() == 1;
+                QAWarning issue = new QAWarning(
+                        hasSuggestedValue ? newItemRequireValueswithSuggestedValueType : type,
+                        propertyId.getId() + itemRequiresPid.getId(),
+                        QAWarning.Severity.WARNING, 1);
+                issue.setProperty("property_entity", propertyId);
+                issue.setProperty("added_property_entity", itemRequiresPid);
+                issue.setProperty("example_entity", update.getEntityId());
+                if (hasSuggestedValue) {
+                    issue.setProperty("item_entity", (ItemIdValue) itemList.get(0));
+                }
+                addIssue(issue);
             }
         }
     }
