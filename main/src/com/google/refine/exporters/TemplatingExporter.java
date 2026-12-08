@@ -38,6 +38,8 @@ import java.io.Writer;
 import java.util.Properties;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import org.jspecify.annotations.NonNull;
 
 import com.google.refine.browsing.Engine;
 import com.google.refine.browsing.Engine.Mode;
@@ -84,8 +86,7 @@ public class TemplatingExporter implements WriterExporter {
 
     @Override
     public void export(Project project, Properties options, Engine engine, Writer writer) throws IOException {
-        String limitString = options.getProperty("limit");
-        int limit = limitString != null ? Integer.parseInt(limitString) : -1;
+        int limit = parseLimit(options);
 
         String sortingJson = options.getProperty("sorting");
 
@@ -94,6 +95,26 @@ public class TemplatingExporter implements WriterExporter {
         String suffixString = options.getProperty("suffix");
         String separatorString = options.getProperty("separator");
 
+        Template template = buildTemplate(templateString, prefixString, suffixString, separatorString);
+
+        if (!"true".equals(options.getProperty("preview"))) {
+            saveTemplatePreferences(project, templateString, prefixString, suffixString, separatorString);
+        }
+
+        if (engine.getMode() == Mode.RowBased) {
+            exportRows(project, engine, writer, template, limit, sortingJson);
+        } else {
+            exportRecords(project, engine, writer, template, limit, sortingJson);
+        }
+    }
+
+    private int parseLimit(Properties options) {
+        String limitString = options.getProperty("limit");
+        int limit = limitString != null ? Integer.parseInt(limitString) : -1;
+        return limit;
+    }
+
+    private @NonNull Template buildTemplate(String templateString, String prefixString, String suffixString, String separatorString) throws IOException {
         Template template;
         try {
             template = Parser.parse(templateString);
@@ -104,45 +125,58 @@ public class TemplatingExporter implements WriterExporter {
         template.setPrefix(prefixString);
         template.setSuffix(suffixString);
         template.setSeparator(separatorString);
+        return template;
+    }
 
-        if (!"true".equals(options.getProperty("preview"))) {
-            TemplateConfig config = new TemplateConfig(templateString, prefixString,
-                    suffixString, separatorString);
-            project.getMetadata().getPreferenceStore().put("exporters.templating.template",
-                    ParsingUtilities.defaultWriter.writeValueAsString(config));
-        }
+    private void saveTemplatePreferences(Project project, String templateString, String prefixString, String suffixString, String separatorString) throws JsonProcessingException {
+        TemplateConfig config = new TemplateConfig(templateString, prefixString,
+                suffixString, separatorString);
+        project.getMetadata().getPreferenceStore().put("exporters.templating.template",
+                ParsingUtilities.defaultWriter.writeValueAsString(config));
+    }
 
-        if (engine.getMode() == Mode.RowBased) {
-            FilteredRows filteredRows = engine.getAllFilteredRows();
-            RowVisitor visitor = template.getRowVisitor(writer, limit);
+    private void exportRows(Project project, Engine engine, Writer writer, Template template, int limit, String sortingJson) throws IOException {
+        FilteredRows filteredRows = engine.getAllFilteredRows();
+        RowVisitor visitor = template.getRowVisitor(writer, limit);
 
-            if (sortingJson != null) {
-                SortingConfig sorting = SortingConfig.reconstruct(sortingJson);
-                SortingRowVisitor srv = new SortingRowVisitor(visitor);
-                srv.initializeFromConfig(project, sorting);
+        visitor = withRowSorting(project, sortingJson, visitor);
 
-                if (srv.hasCriteria()) {
-                    visitor = srv;
-                }
+        filteredRows.accept(project, visitor);
+    }
+
+    private void exportRecords(Project project, Engine engine, Writer writer, Template template, int limit, String sortingJson) throws IOException {
+        FilteredRecords filteredRecords = engine.getFilteredRecords();
+        RecordVisitor visitor = template.getRecordVisitor(writer, limit);
+
+        visitor = withRecordSorting(project, sortingJson, visitor);
+
+        filteredRecords.accept(project, visitor);
+    }
+
+    private RowVisitor withRowSorting(Project project, String sortingJson, RowVisitor visitor) throws IOException {
+        if (sortingJson != null) {
+            SortingConfig sorting = SortingConfig.reconstruct(sortingJson);
+            SortingRowVisitor srv = new SortingRowVisitor(visitor);
+            srv.initializeFromConfig(project, sorting);
+
+            if (srv.hasCriteria()) {
+                visitor = srv;
             }
-
-            filteredRows.accept(project, visitor);
-        } else {
-            FilteredRecords filteredRecords = engine.getFilteredRecords();
-            RecordVisitor visitor = template.getRecordVisitor(writer, limit);
-
-            if (sortingJson != null) {
-                SortingConfig sorting = SortingConfig.reconstruct(sortingJson);
-                SortingRecordVisitor srv = new SortingRecordVisitor(visitor);
-                srv.initializeFromConfig(project, sorting);
-
-                if (srv.hasCriteria()) {
-                    visitor = srv;
-                }
-            }
-
-            filteredRecords.accept(project, visitor);
         }
+        return visitor;
+    }
+
+    private RecordVisitor withRecordSorting(Project project, String sortingJson, RecordVisitor visitor) throws IOException {
+        if (sortingJson != null) {
+            SortingConfig sorting = SortingConfig.reconstruct(sortingJson);
+            SortingRecordVisitor srv = new SortingRecordVisitor(visitor);
+            srv.initializeFromConfig(project, sorting);
+
+            if (srv.hasCriteria()) {
+                visitor = srv;
+            }
+        }
+        return visitor;
     }
 
 }

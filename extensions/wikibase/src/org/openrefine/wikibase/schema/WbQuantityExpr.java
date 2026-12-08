@@ -45,6 +45,11 @@ import org.openrefine.wikibase.schema.validation.ValidationState;
 
 public class WbQuantityExpr implements WbExpression<QuantityValue> {
 
+    /**
+     * Maximum absolute BigDecimal scale accepted for quantity amounts.
+     */
+    private static final int MAX_ABS_SCALE = 1000;
+
     private final WbExpression<? extends StringValue> amountExpr;
     private final WbExpression<? extends ItemIdValue> unitExpr;
 
@@ -92,14 +97,15 @@ public class WbQuantityExpr implements WbExpression<QuantityValue> {
             // amounts with extreme exponents (e.g. "1E+2147483647") are stored
             // compactly by BigDecimal, but expanding them with toPlainString()
             // below would exhaust memory: treat them as invalid amounts instead
-            if (parsedAmount.scale() > 1000 || parsedAmount.scale() < -1000) {
+            int scale = parsedAmount.scale();
+            if (scale > MAX_ABS_SCALE || scale < -MAX_ABS_SCALE) {
                 throw new NumberFormatException();
             }
 
             if (originalAmount.contains("E")) {
                 // engineering notation: we derive the precision from
                 // the expression (feature!)
-                BigDecimal uncertainty = new BigDecimal("0.5").scaleByPowerOfTen(-parsedAmount.scale());
+                BigDecimal uncertainty = new BigDecimal("0.5").scaleByPowerOfTen(-scale);
                 lowerBound = new BigDecimal(parsedAmount.subtract(uncertainty).toPlainString());
                 upperBound = new BigDecimal(parsedAmount.add(uncertainty).toPlainString());
             }

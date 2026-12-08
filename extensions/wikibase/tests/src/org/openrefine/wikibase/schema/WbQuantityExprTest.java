@@ -113,15 +113,12 @@ public class WbQuantityExprTest extends WbExpressionTest<QuantityValue> {
     }
 
     @Test
-    public void testExtremeExponent() {
-        setRow("1E+2147483647");
-        isSkipped(exprWithoutUnit);
-    }
-
-    @Test
-    public void testExtremeNegativeExponent() {
-        setRow("1E-2000000000");
-        isSkipped(exprWithoutUnit);
+    public void testExtremeExponents() {
+        // the last one yields scale() == Integer.MIN_VALUE
+        for (String amount : new String[] { "1E+2147483647", "1E-2000000000", "1E+2147483648" }) {
+            setRow(amount);
+            isSkipped(exprWithoutUnit);
+        }
     }
 
     @Test
