@@ -45,6 +45,12 @@ import org.openrefine.wikibase.schema.validation.ValidationState;
 
 public class WbQuantityExpr implements WbExpression<QuantityValue> {
 
+    /**
+     * Amounts whose scale exceeds this (in absolute value) are rejected: expanding them with toPlainString() would
+     * exhaust memory (e.g. "1E+2147483647").
+     */
+    private static final int MAX_ABS_SCALE = 1000;
+
     private final WbExpression<? extends StringValue> amountExpr;
     private final WbExpression<? extends ItemIdValue> unitExpr;
 
@@ -89,10 +95,10 @@ public class WbQuantityExpr implements WbExpression<QuantityValue> {
         try {
             parsedAmount = new BigDecimal(originalAmount);
 
-            // amounts with extreme exponents (e.g. "1E+2147483647") are stored
-            // compactly by BigDecimal, but expanding them with toPlainString()
-            // below would exhaust memory: treat them as invalid amounts instead
-            if (parsedAmount.scale() > 1000 || parsedAmount.scale() < -1000) {
+            // treat amounts with extreme exponents as invalid (see MAX_ABS_SCALE);
+            // not Math.abs, which leaves Integer.MIN_VALUE negative
+            int scale = parsedAmount.scale();
+            if (scale > MAX_ABS_SCALE || scale < -MAX_ABS_SCALE) {
                 throw new NumberFormatException();
             }
 
