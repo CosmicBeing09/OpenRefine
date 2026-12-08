@@ -41,37 +41,28 @@ public final class ExpressionRenamingUtils {
     private ExpressionRenamingUtils() {
     }
 
+    /**
+     * Renames the column dependencies of an expression, leaving its source untouched unless a column other than the
+     * base column is actually renamed.
+     *
+     * @return the (possibly) renamed expression, or empty if the expression could not be parsed or renamed
+     */
     public static Optional<String> renameExpressionIfNeeded(
             String expression,
-            Optional<String> baseColumnName,
+            String baseColumnName,
             Map<String, String> newColumnNames) {
         try {
             Evaluable evaluable = MetaParser.parse(expression);
-            if (!requiresExpressionRename(evaluable, baseColumnName, newColumnNames)) {
+            Optional<Set<String>> dependencies = evaluable.getColumnDependencies(Optional.of(baseColumnName));
+            boolean needsRename = dependencies.isPresent() && dependencies.get().stream()
+                    .anyMatch(column -> !column.equals(baseColumnName)
+                            && !column.equals(newColumnNames.getOrDefault(column, column)));
+            if (!needsRename) {
                 return Optional.of(expression);
             }
             return Optional.of(evaluable.renameColumnDependencies(newColumnNames).getFullSource());
         } catch (ParsingException | NotImplementedException e) {
             return Optional.empty();
         }
-    }
-
-    private static boolean requiresExpressionRename(
-            Evaluable evaluable,
-            Optional<String> baseColumnName,
-            Map<String, String> newColumnNames) throws ParsingException {
-        Optional<Set<String>> dependencies = evaluable.getColumnDependencies(baseColumnName);
-        return dependencies.isPresent() && dependencies.get().stream()
-                .filter(columnName -> !isBaseColumn(columnName, baseColumnName))
-                .anyMatch(columnName -> isNonIdentityRename(columnName, newColumnNames));
-    }
-
-    private static boolean isBaseColumn(String columnName, Optional<String> baseColumnName) {
-        return baseColumnName.isPresent() && baseColumnName.get().equals(columnName);
-    }
-
-    private static boolean isNonIdentityRename(String columnName, Map<String, String> newColumnNames) {
-        String newName = newColumnNames.get(columnName);
-        return newName != null && !newName.equals(columnName);
     }
 }

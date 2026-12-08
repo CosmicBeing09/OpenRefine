@@ -231,23 +231,18 @@ public class ColumnAdditionByFetchingURLsOperation extends EngineDependentOperat
 
     @Override
     public ColumnAdditionByFetchingURLsOperation renameColumns(Map<String, String> newColumnNames) {
-        Optional<String> renamedExpression = ExpressionRenamingUtils.renameExpressionIfNeeded(
-                _urlExpression,
-                Optional.of(_baseColumnName),
-                newColumnNames);
-        if (renamedExpression.isEmpty()) {
-            return this;
-        }
-        return new ColumnAdditionByFetchingURLsOperation(
-                _engineConfig.renameColumnDependencies(newColumnNames),
-                newColumnNames.getOrDefault(_baseColumnName, _baseColumnName),
-                renamedExpression.get(),
-                _onError,
-                newColumnNames.getOrDefault(_newColumnName, _newColumnName),
-                _columnInsertIndex,
-                _delay,
-                _cacheResponses,
-                _httpHeadersJson);
+        return ExpressionRenamingUtils.renameExpressionIfNeeded(_urlExpression, _baseColumnName, newColumnNames)
+                .map(renamedExpression -> new ColumnAdditionByFetchingURLsOperation(
+                        _engineConfig.renameColumnDependencies(newColumnNames),
+                        newColumnNames.getOrDefault(_baseColumnName, _baseColumnName),
+                        renamedExpression,
+                        _onError,
+                        newColumnNames.getOrDefault(_newColumnName, _newColumnName),
+                        _columnInsertIndex,
+                        _delay,
+                        _cacheResponses,
+                        _httpHeadersJson))
+                .orElse(this);
     }
 
     @Override

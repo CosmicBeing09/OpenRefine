@@ -165,18 +165,13 @@ public class MassEditOperation extends EngineDependentMassCellOperation {
 
     @Override
     public AbstractOperation renameColumns(Map<String, String> newColumnNames) {
-        Optional<String> renamedExpression = ExpressionRenamingUtils.renameExpressionIfNeeded(
-                _expression,
-                Optional.of(_columnName),
-                newColumnNames);
-        if (renamedExpression.isEmpty()) {
-            return this;
-        }
-        return new MassEditOperation(
-                getEngineConfig().renameColumnDependencies(newColumnNames),
-                newColumnNames.getOrDefault(_columnName, _columnName),
-                renamedExpression.get(),
-                _edits);
+        return ExpressionRenamingUtils.renameExpressionIfNeeded(_expression, _columnName, newColumnNames)
+                .map(renamedExpression -> new MassEditOperation(
+                        getEngineConfig().renameColumnDependencies(newColumnNames),
+                        newColumnNames.getOrDefault(_columnName, _columnName),
+                        renamedExpression,
+                        _edits))
+                .orElse(this);
     }
 
     @Override

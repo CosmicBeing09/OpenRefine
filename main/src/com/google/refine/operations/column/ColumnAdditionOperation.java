@@ -162,20 +162,15 @@ public class ColumnAdditionOperation extends EngineDependentOperation {
 
     @Override
     public AbstractOperation renameColumns(Map<String, String> newColumnNames) {
-        Optional<String> renamedExpression = ExpressionRenamingUtils.renameExpressionIfNeeded(
-                _expression,
-                Optional.of(_baseColumnName),
-                newColumnNames);
-        if (renamedExpression.isEmpty()) {
-            return this;
-        }
-        return new ColumnAdditionOperation(
-                getEngineConfig().renameColumnDependencies(newColumnNames),
-                newColumnNames.getOrDefault(_baseColumnName, _baseColumnName),
-                renamedExpression.get(),
-                _onError,
-                newColumnNames.getOrDefault(_newColumnName, _newColumnName),
-                _columnInsertIndex);
+        return ExpressionRenamingUtils.renameExpressionIfNeeded(_expression, _baseColumnName, newColumnNames)
+                .map(renamedExpression -> new ColumnAdditionOperation(
+                        getEngineConfig().renameColumnDependencies(newColumnNames),
+                        newColumnNames.getOrDefault(_baseColumnName, _baseColumnName),
+                        renamedExpression,
+                        _onError,
+                        newColumnNames.getOrDefault(_newColumnName, _newColumnName),
+                        _columnInsertIndex))
+                .orElse(this);
     }
 
     @Override

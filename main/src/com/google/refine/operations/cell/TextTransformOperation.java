@@ -146,20 +146,15 @@ public class TextTransformOperation extends EngineDependentMassCellOperation {
 
     @Override
     public TextTransformOperation renameColumns(Map<String, String> newColumnNames) {
-        Optional<String> renamedExpression = ExpressionRenamingUtils.renameExpressionIfNeeded(
-                _expression,
-                Optional.of(_columnName),
-                newColumnNames);
-        if (renamedExpression.isEmpty()) {
-            return this;
-        }
-        return new TextTransformOperation(
-                _engineConfig.renameColumnDependencies(newColumnNames),
-                newColumnNames.getOrDefault(_columnName, _columnName),
-                renamedExpression.get(),
-                _onError,
-                _repeat,
-                _repeatCount);
+        return ExpressionRenamingUtils.renameExpressionIfNeeded(_expression, _columnName, newColumnNames)
+                .map(renamedExpression -> new TextTransformOperation(
+                        _engineConfig.renameColumnDependencies(newColumnNames),
+                        newColumnNames.getOrDefault(_columnName, _columnName),
+                        renamedExpression,
+                        _onError,
+                        _repeat,
+                        _repeatCount))
+                .orElse(this);
     }
 
     @Override
