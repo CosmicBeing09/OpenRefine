@@ -39,7 +39,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
@@ -102,9 +101,7 @@ public class ApplyOperationsCommand extends Command {
             }
 
             // deduplicate internal column names to make sure they don't conflict with the ones in the project
-            if (!recipe.getInternalColumns().isEmpty()) {
-                recipe = recipe.avoidInternalColumnCollisions(project.columnModel.getColumnNames().stream().collect(Collectors.toSet()));
-            }
+            recipe = recipe.avoidInternalColumnCollisions(project.columnModel.getColumnNames());
 
             // check all required columns are present
             Set<String> requiredColumns = recipe.getRequiredColumns();
