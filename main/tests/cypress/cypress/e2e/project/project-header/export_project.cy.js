@@ -141,12 +141,12 @@ describe(__filename, function () {
 
   });
   it('Test cell value too long error for export to XLS format', function () {
-    const TALL_FIXTURE = [
+    const LONG_CELL_FIXTURE = [
       ["column"],
       ["cell value too long".padEnd(32768, ".")]
     ];
 
-    cy.loadAndVisitProject(TALL_FIXTURE, Date.now());
+    cy.loadAndVisitProject(LONG_CELL_FIXTURE, Date.now());
 
     cy.get('#export-button').click();
     triggerLoadEvent();

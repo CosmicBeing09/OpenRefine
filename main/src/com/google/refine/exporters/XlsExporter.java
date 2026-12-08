@@ -75,9 +75,10 @@ public class XlsExporter implements StreamExporter {
             OutputStream outputStream) throws IOException {
 
         final Workbook wb = xml ? new SXSSFWorkbook() : new HSSFWorkbook();
-        final int maxRows = getSpreadsheetVersion().getMaxRows();
-        final int maxColumns = getSpreadsheetVersion().getMaxColumns();
-        final int maxTextLength = getSpreadsheetVersion().getMaxTextLength();
+        final SpreadsheetVersion version = getSpreadsheetVersion();
+        final int maxRows = version.getMaxRows();
+        final int maxColumns = version.getMaxColumns();
+        final int maxTextLength = version.getMaxTextLength();
 
         TabularSerializer serializer = new TabularSerializer() {
 
@@ -106,45 +107,44 @@ public class XlsExporter implements StreamExporter {
                 if (rowCount >= maxRows) {
                     throw new ExporterException(String.format("Maximum number of rows exceeded for export format (%d)", maxRows));
                 }
+                if (cells.size() > maxColumns) {
+                    throw new ExporterException(String.format("Maximum number of columns exceeded for export format (%d)", maxColumns));
+                }
                 Row r = s.createRow(rowCount++);
 
                 for (int i = 0; i < cells.size(); i++) {
                     Cell c = r.createCell(i);
-                    if (i == (maxColumns - 1) && cells.size() > maxColumns) {
-                        throw new ExporterException(String.format("Maximum number of columns exceeded for export format (%d)", maxColumns));
-                    } else {
-                        CellData cellData = cells.get(i);
+                    CellData cellData = cells.get(i);
 
-                        if (cellData != null && cellData.text != null && cellData.value != null) {
-                            Object v = cellData.value;
-                            if (v instanceof Number) {
-                                c.setCellValue(((Number) v).doubleValue());
-                            } else if (v instanceof Boolean) {
-                                c.setCellValue(((Boolean) v).booleanValue());
-                            } else if (v instanceof OffsetDateTime) {
-                                OffsetDateTime odt = (OffsetDateTime) v;
-                                c.setCellValue(ParsingUtilities.offsetDateTimeToCalendar(odt));
-                                c.setCellStyle(dateStyle);
-                            } else {
-                                String s = cellData.text;
-                                if (s.length() > maxTextLength) {
-                                    throw new ExporterException(
-                                            String.format("Maximum size (%d) of cell [%d, %d] exceeded for export format", maxTextLength,
-                                                    rowCount, i));
-                                }
-                                c.setCellValue(s);
+                    if (cellData != null && cellData.text != null && cellData.value != null) {
+                        Object v = cellData.value;
+                        if (v instanceof Number) {
+                            c.setCellValue(((Number) v).doubleValue());
+                        } else if (v instanceof Boolean) {
+                            c.setCellValue(((Boolean) v).booleanValue());
+                        } else if (v instanceof OffsetDateTime) {
+                            OffsetDateTime odt = (OffsetDateTime) v;
+                            c.setCellValue(ParsingUtilities.offsetDateTimeToCalendar(odt));
+                            c.setCellStyle(dateStyle);
+                        } else {
+                            String s = cellData.text;
+                            if (s.length() > maxTextLength) {
+                                throw new ExporterException(
+                                        String.format("Maximum size (%d) of cell [%d, %d] exceeded for export format", maxTextLength,
+                                                rowCount, i));
                             }
+                            c.setCellValue(s);
+                        }
 
-                            if (cellData.link != null) {
-                                try {
-                                    Hyperlink hl = wb.getCreationHelper().createHyperlink(HyperlinkType.URL);
-                                    hl.setLabel(cellData.text);
-                                    hl.setAddress(cellData.link);
-                                    c.setHyperlink(hl);
-                                } catch (IllegalArgumentException e) {
-                                    // If we failed to create the hyperlink and add it to the cell,
-                                    // we just use the string value as fallback
-                                }
+                        if (cellData.link != null) {
+                            try {
+                                Hyperlink hl = wb.getCreationHelper().createHyperlink(HyperlinkType.URL);
+                                hl.setLabel(cellData.text);
+                                hl.setAddress(cellData.link);
+                                c.setHyperlink(hl);
+                            } catch (IllegalArgumentException e) {
+                                // If we failed to create the hyperlink and add it to the cell,
+                                // we just use the string value as fallback
                             }
                         }
                     }
@@ -152,12 +152,15 @@ public class XlsExporter implements StreamExporter {
             }
         };
 
-        CustomizableTabularExporterUtilities.exportRows(
-                project, engine, params, serializer);
+        try {
+            CustomizableTabularExporterUtilities.exportRows(
+                    project, engine, params, serializer);
 
-        wb.write(outputStream);
-        outputStream.flush();
-        wb.close();
+            wb.write(outputStream);
+            outputStream.flush();
+        } finally {
+            wb.close();
+        }
     }
 
     /**
