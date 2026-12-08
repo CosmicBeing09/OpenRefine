@@ -683,35 +683,20 @@ public class StandardReconConfigTests extends RefineTest {
     public void testBreakWordsUsesStopWordsPreference() {
         ProjectManager.singleton.getPreferenceStore()
                 .put("stopwords", "the,a,and,of,on,in,at,by,le");
-        Set<String> words = StandardReconConfig.breakWords("Le Petit Prince");
-        Assert.assertEquals(Set.of("petit", "prince"), words);
-        Assert.assertFalse(words.contains("le"));
-        Assert.assertTrue(words.contains("petit"));
-        Assert.assertTrue(words.contains("prince"));
+        Assert.assertEquals(StandardReconConfig.breakWords("Le Petit Prince"), Set.of("petit", "prince"));
     }
 
     @Test
     public void testBreakWordsUsesStopWordsTrimWhitespace() {
-        StandardReconConfigStub stub = new StandardReconConfigStub();
         ProjectManager.singleton.getPreferenceStore()
                 .put("stopwords", "the, a, and, of, on,in,at,by, le");
-        Set<String> words = stub.breakWords("Le Petit Prince");
-        Assert.assertEquals(Set.of("petit", "prince"), words);
-        Assert.assertFalse(words.contains("le"));
-        Assert.assertTrue(words.contains("petit"));
-        Assert.assertTrue(words.contains("prince"));
+        Assert.assertEquals(StandardReconConfig.breakWords("Le Petit Prince"), Set.of("petit", "prince"));
     }
 
     @Test
     public void testBreakWordsDefaultStopWords() {
-        StandardReconConfigStub stub = new StandardReconConfigStub();
         ProjectManager.singleton.getPreferenceStore()
                 .put("stopwords", null);
-        Set<String> words = stub.breakWords("The Lord of the Rings");
-        Assert.assertEquals(Set.of("lord", "rings"), words);
-        Assert.assertFalse(words.contains("the"));
-        Assert.assertFalse(words.contains("of"));
-        Assert.assertTrue(words.contains("lord"));
-        Assert.assertTrue(words.contains("rings"));
+        Assert.assertEquals(StandardReconConfig.breakWords("The Lord of the Rings"), Set.of("lord", "rings"));
     }
 }

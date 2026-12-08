@@ -55,6 +55,7 @@ import org.slf4j.LoggerFactory;
 
 import com.google.refine.history.HistoryEntryManager;
 import com.google.refine.model.Project;
+import com.google.refine.model.recon.StandardReconConfig;
 import com.google.refine.preference.PreferenceStore;
 import com.google.refine.preference.TopList;
 import com.google.refine.util.GetProjectIDException;
@@ -654,6 +655,6 @@ public abstract class ProjectManager {
     static protected void preparePreferenceStore(PreferenceStore ps) {
         ps.put("scripting.expressions", new TopList(EXPRESSION_HISTORY_MAX));
         ps.put("scripting.starred-expressions", new TopList(Integer.MAX_VALUE));
-        ps.put("stopwords", "the,a,and,of,on,in,at,by");
+        ps.put(StandardReconConfig.STOPWORDS_PREF_KEY, StandardReconConfig.DEFAULT_STOPWORDS_PREF);
     }
 }

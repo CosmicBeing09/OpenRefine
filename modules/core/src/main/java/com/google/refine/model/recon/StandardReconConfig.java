@@ -36,12 +36,14 @@ package com.google.refine.model.recon;
 import java.io.IOException;
 import java.io.StringWriter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -740,35 +742,28 @@ public class StandardReconConfig extends ReconConfig {
         return common / longWords.size();
     }
 
-    private static final String STOPWORDS_PREF_KEY = "stopwords";
-    private static final String DEFAULT_STOPWORDS_PREF = "the,a,and,of,on,in,at,by";
-    private static volatile String cachedStopwordsPref;
-    private static volatile Set<String> cachedStopWords;
+    public static final String STOPWORDS_PREF_KEY = "stopwords";
+    public static final String DEFAULT_STOPWORDS_PREF = "the,a,and,of,on,in,at,by";
+
+    /** Parsed stop words together with the preference string they were parsed from. */
+    private record StopWords(String pref, Set<String> words) {
+    }
+
+    private static volatile StopWords cachedStopWords;
 
     static protected Set<String> getStopWords() {
-        Object prefValue = ProjectManager.singleton.getPreferenceStore().get(STOPWORDS_PREF_KEY);
-        String stopwordsPref = prefValue != null ? prefValue.toString() : null;
-        if (stopwordsPref == null) {
-            stopwordsPref = DEFAULT_STOPWORDS_PREF;
+        String pref = Objects.toString(
+                ProjectManager.singleton.getPreferenceStore().get(STOPWORDS_PREF_KEY), DEFAULT_STOPWORDS_PREF);
+        StopWords cached = cachedStopWords;
+        if (cached == null || !cached.pref().equals(pref)) {
+            Set<String> words = Arrays.stream(pref.split(","))
+                    .map(word -> word.trim().toLowerCase())
+                    .filter(word -> !word.isEmpty())
+                    .collect(Collectors.toUnmodifiableSet());
+            cached = new StopWords(pref, words);
+            cachedStopWords = cached;
         }
-
-        Set<String> cached = cachedStopWords;
-        if (cached != null && stopwordsPref.equals(cachedStopwordsPref)) {
-            return cached;
-        }
-
-        Set<String> stopWords = new HashSet<>();
-        for (String rawStopWord : stopwordsPref.split(",")) {
-            String stopWord = rawStopWord.trim().toLowerCase();
-            if (!stopWord.isEmpty()) {
-                stopWords.add(stopWord);
-            }
-        }
-
-        Set<String> immutable = Set.copyOf(stopWords);
-        cachedStopwordsPref = stopwordsPref;
-        cachedStopWords = immutable;
-        return immutable;
+        return cached.words();
     }
 
     static protected Set<String> breakWords(String s) {
