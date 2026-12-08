@@ -323,7 +323,7 @@ public class ImportingUtilitiesTests extends ImporterTest {
     }
 
     /**
-     * This tests both exploding a zip or 7z archive into it's constituent files as well as importing them all (both)
+     * This tests both exploding an archive (zip, 7z, tar.gz) into its constituent files as well as importing them all (both)
      * and making sure that the recording of archive names and file names works correctly.
      * <p>
      * It's kind of a lot to have in one test, but it's a sequence of steps that need to be done in order.
@@ -342,7 +342,6 @@ public class ImportingUtilitiesTests extends ImporterTest {
         ObjectNode fileRecord = ParsingUtilities.mapper.createObjectNode();
         JSONUtilities.safePut(fileRecord, "origin", "upload");
         JSONUtilities.safePut(fileRecord, "declaredEncoding", "UTF-8");
-
         JSONUtilities.safePut(fileRecord, "declaredMimeType", mimeType);
         JSONUtilities.safePut(fileRecord, "fileName", filename);
         JSONUtilities.safePut(fileRecord, "location", tmp.getName());
