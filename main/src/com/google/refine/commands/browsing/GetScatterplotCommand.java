@@ -52,6 +52,8 @@ import com.google.refine.browsing.Engine;
 import com.google.refine.browsing.FilteredRows;
 import com.google.refine.browsing.facets.ScatterplotDrawingRowVisitor;
 import com.google.refine.browsing.facets.ScatterplotFacet;
+import com.google.refine.browsing.facets.ScatterplotFacet.LinLog;
+import com.google.refine.browsing.facets.ScatterplotFacet.Rotation;
 import com.google.refine.browsing.util.NumericBinIndex;
 import com.google.refine.commands.Command;
 import com.google.refine.expr.Evaluable;
@@ -102,11 +104,11 @@ public class GetScatterplotCommand extends Command {
         @JsonProperty(ScatterplotFacet.DOT)
         double dot = 100;
         @JsonProperty(ScatterplotFacet.DIM_X)
-        public ScatterplotFacet.LinLog dim_x = ScatterplotFacet.LinLog.LIN;
+        public LinLog dim_x = LinLog.LIN;
         @JsonProperty(ScatterplotFacet.DIM_Y)
-        public ScatterplotFacet.LinLog dim_y = ScatterplotFacet.LinLog.LIN;
+        public LinLog dim_y = LinLog.LIN;
         @JsonProperty(ScatterplotFacet.ROTATION)
-        public ScatterplotFacet.Rotation rotation = ScatterplotFacet.Rotation.NO_ROTATION;
+        public Rotation rotation = Rotation.NO_ROTATION;
         @JsonProperty(ScatterplotFacet.COLOR)
         public String color_str = "000000"; // TODO: Can this be simplified to set color directly (if we keep it)?
         @JsonProperty(ScatterplotFacet.BASE_COLOR)

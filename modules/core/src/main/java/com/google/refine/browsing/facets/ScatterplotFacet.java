@@ -78,7 +78,7 @@ public class ScatterplotFacet implements Facet {
 
     // @formatter:off
     public enum LinLog {
-        @JsonInclude(Include.ALWAYS) @JsonEnumDefaultValue @JsonProperty("lin") LIN,
+        @JsonEnumDefaultValue @JsonProperty("lin") LIN,
         @JsonProperty("log") LOG;
     }
 
@@ -134,10 +134,10 @@ public class ScatterplotFacet implements Facet {
         @JsonProperty(DIM_Y)
         protected LinLog dim_y = LinLog.LIN;
 
-        @JsonProperty(value = ROTATION)
+        @JsonProperty(ROTATION)
         protected Rotation rotation = Rotation.NO_ROTATION; // Default value "none" if missing
 
-        @JsonProperty(value = ROTATION)
+        @JsonProperty(ROTATION)
         @JsonInclude(Include.NON_NULL)
         public Rotation getRotation() {
             // Don't serialize default value
@@ -345,7 +345,7 @@ public class ScatterplotFacet implements Facet {
         return config.dim_x;
     }
 
-    @JsonProperty(value = DIM_Y)
+    @JsonProperty(DIM_Y)
     public LinLog getDimY() {
         return config.dim_y;
     }
@@ -355,10 +355,10 @@ public class ScatterplotFacet implements Facet {
         return config.dot;
     }
 
-    @JsonProperty(value = ROTATION)
+    @JsonProperty(ROTATION)
     @JsonInclude(Include.NON_NULL)
     public Rotation getRotation() {
-        return config.rotation == Rotation.NO_ROTATION ? null : config.rotation;
+        return config.getRotation();
     }
 
     @JsonProperty(COLOR)
@@ -640,12 +640,9 @@ public class ScatterplotFacet implements Facet {
     private static double scale(double value, double min, double max, LinLog dim, double size) {
         double relative = value - min;
         double range = max - min;
-        if (dim == LinLog.LOG) {
-            value = Math.log10(relative + 1) * size / Math.log10(range + 1);
-        } else {
-            value = relative * size / range;
-        }
-        return value;
+        return dim == LinLog.LOG
+                ? Math.log10(relative + 1) * size / Math.log10(range + 1)
+                : relative * size / range;
     }
 
 }

@@ -21,6 +21,11 @@ function getScatterplotFilteredCount(projectId, openRefineUrl, csrfToken, facetC
         ey: 'value',
         l: 150,
         dot: 1,
+        // Fixed rectangular selection: left half of the plot
+        from_x: 0.0,
+        to_x: 0.5,
+        from_y: 0.0,
+        to_y: 1.0,
         ...facetConfig,
       },
     ],
@@ -103,28 +108,16 @@ describe(__filename, function () {
         const csrfToken = tokenResp.body.token;
 
         getScatterplotFilteredCount(projectId, openRefineUrl, csrfToken, {
-          from_x: 0.0,
-          to_x: 0.5,
-          from_y: 0.0,
-          to_y: 1.0,
           dim_x: 'lin',
           dim_y: 'lin',
         }).as('noRotationCount');
 
         getScatterplotFilteredCount(projectId, openRefineUrl, csrfToken, {
-          from_x: 0.0,
-          to_x: 0.5,
-          from_y: 0.0,
-          to_y: 1.0,
           dim_x: 'log',
           dim_y: 'log',
         }).as('logCount');
 
         getScatterplotFilteredCount(projectId, openRefineUrl, csrfToken, {
-          from_x: 0.0,
-          to_x: 0.5,
-          from_y: 0.0,
-          to_y: 1.0,
           dim_x: 'lin',
           dim_y: 'lin',
           r: 'cw',

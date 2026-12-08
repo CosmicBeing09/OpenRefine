@@ -45,6 +45,8 @@ import java.awt.image.RenderedImage;
 
 import com.google.refine.browsing.RecordVisitor;
 import com.google.refine.browsing.RowVisitor;
+import com.google.refine.browsing.facets.ScatterplotFacet.LinLog;
+import com.google.refine.browsing.facets.ScatterplotFacet.Rotation;
 import com.google.refine.model.Cell;
 import com.google.refine.model.Project;
 import com.google.refine.model.Record;
@@ -54,8 +56,8 @@ public class ScatterplotDrawingRowVisitor implements RowVisitor, RecordVisitor {
 
     int col_x;
     int col_y;
-    ScatterplotFacet.LinLog dim_x;
-    ScatterplotFacet.LinLog dim_y;
+    LinLog dim_x;
+    LinLog dim_y;
 
     double l;
     double dot;
@@ -72,8 +74,7 @@ public class ScatterplotDrawingRowVisitor implements RowVisitor, RecordVisitor {
 
     public ScatterplotDrawingRowVisitor(
             int col_x, int col_y, double min_x, double max_x, double min_y, double max_y,
-            int size, ScatterplotFacet.LinLog dim_x, ScatterplotFacet.LinLog dim_y, ScatterplotFacet.Rotation rotation, double dot,
-            Color color) {
+            int size, LinLog dim_x, LinLog dim_y, Rotation rotation, double dot, Color color) {
         this.col_x = col_x;
         this.col_y = col_y;
         this.min_x = min_x;
