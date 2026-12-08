@@ -164,8 +164,6 @@ public class TsvExporterTests extends RefineTest {
         when(options.getProperty("options")).thenReturn("{\"lineSeparator\":\"\\\\\"}");
         CreateGrid(3, 3);
 
-        String testCell = "cell string";
-        project.rows.get(1).cells.set(1, new Cell(testCell, null));
         assertThrows(IOException.class, () -> SUT.export(project, options, engine, writer));
     }
 

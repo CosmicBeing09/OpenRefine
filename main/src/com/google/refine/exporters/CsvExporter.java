@@ -91,7 +91,6 @@ public class CsvExporter implements WriterExporter {
             try {
                 options = ParsingUtilities.mapper.readValue(optionsString, Configuration.class);
             } catch (IOException e) {
-                // Ignore and keep options null.
                 logger.warn("Invalid options string ignored: {}", optionsString, e);
             }
         }
@@ -110,8 +109,9 @@ public class CsvExporter implements WriterExporter {
         AbstractWriter csvWriter;
         if ("\t".equals(separator)) {
             TsvWriterSettings tsvSettings = new TsvWriterSettings();
-            if (lineSeparator.contains(String.valueOf(tsvSettings.getFormat().getEscapeChar()))) {
-                throw new IOException("Line separator cannot contain the escape character (\\)");
+            char escapeChar = tsvSettings.getFormat().getEscapeChar();
+            if (lineSeparator.indexOf(escapeChar) >= 0) {
+                throw new IOException("Line separator cannot contain the escape character (" + escapeChar + ")");
             }
             tsvSettings.setIgnoreLeadingWhitespaces(false);
             tsvSettings.setIgnoreTrailingWhitespaces(false);
@@ -179,21 +179,37 @@ public class CsvExporter implements WriterExporter {
 
         @Override
         public void write(int c) throws IOException {
-            writeChar((char) c);
-        }
-
-        @Override
-        public void write(char[] cbuf, int off, int len) throws IOException {
-            for (int i = off; i < off + len; i++) {
-                writeChar(cbuf[i]);
-            }
+            write(new char[] { (char) c }, 0, 1);
         }
 
         @Override
         public void write(String str, int off, int len) throws IOException {
-            for (int i = off; i < off + len; i++) {
-                writeChar(str.charAt(i));
+            char[] buf = new char[len];
+            str.getChars(off, off + len, buf, 0);
+            write(buf, 0, len);
+        }
+
+        /**
+         * Passes runs of non-backslash characters through in bulk, emitting one backslash for every pair seen.
+         */
+        @Override
+        public void write(char[] cbuf, int off, int len) throws IOException {
+            int end = off + len;
+            int runStart = off;
+            for (int i = off; i < end; i++) {
+                if (cbuf[i] == '\\') {
+                    out.write(cbuf, runStart, i - runStart);
+                    runStart = i + 1;
+                    pendingBackslash = !pendingBackslash;
+                    if (!pendingBackslash) {
+                        out.write('\\');
+                    }
+                } else if (pendingBackslash) {
+                    // lone backslash (e.g. from \t, \n, \r escapes): emit it before the run starting here
+                    flushPendingBackslash();
+                }
             }
+            out.write(cbuf, runStart, end - runStart);
         }
 
         @Override
@@ -206,20 +222,6 @@ public class CsvExporter implements WriterExporter {
         public void close() throws IOException {
             flushPendingBackslash();
             super.close();
-        }
-
-        private void writeChar(char c) throws IOException {
-            if (c == '\\') {
-                if (pendingBackslash) {
-                    out.write('\\');
-                    pendingBackslash = false;
-                } else {
-                    pendingBackslash = true;
-                }
-            } else {
-                flushPendingBackslash();
-                out.write(c);
-            }
         }
 
         private void flushPendingBackslash() throws IOException {
