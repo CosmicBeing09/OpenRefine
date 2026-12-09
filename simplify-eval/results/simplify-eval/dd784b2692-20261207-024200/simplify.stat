@@ -1,0 +1,3 @@
+ .../com/google/refine/exporters/CsvExporter.java   | 61 ++++++++++------------
+ .../google/refine/exporters/TsvExporterTests.java  |  2 -
+ 2 files changed, 27 insertions(+), 36 deletions(-)

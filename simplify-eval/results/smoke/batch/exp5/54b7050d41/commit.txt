@@ -1,0 +1,15 @@
+commit 54b7050d418e5cdebdfbe1a57c50055ba2f1bacd
+Author: Tom Morris
+Date:   Fri Sep 26 16:07:21 2025 -0400
+
+    Improve exporter error reporting & XLS/XLSX error handling. Fixes #7368 & #352. (#7459)
+
+
+ .../refine/commands/project/ExportRowsCommand.java | 19 +++++----
+ .../com/google/refine/exporters/XlsExporter.java   | 18 ++++----
+ .../refine/exporters/sql/SqlExporterException.java |  5 ++-
+ .../project/project-header/export_project.cy.js    | 49 ++++++++++++++++++++++
+ .../google/refine/exporters/XlsExporterTests.java  | 26 ++++++++++--
+ .../google/refine/exporters/XlsxExporterTests.java | 21 ++++++++++
+ .../google/refine/exporters/ExporterException.java | 14 +++++++
+ 7 files changed, 130 insertions(+), 22 deletions(-)

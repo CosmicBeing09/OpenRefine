@@ -1,0 +1,66 @@
+{
+  "commit": "91edfd4a8259d585e0af99a770fc8f176c98a2cc",
+  "short": "91edfd4a82",
+  "subject": "Avoid name collisions of internal columns when applying recipes (#7236)",
+  "author": "Antonin Delpeuch",
+  "date": "2025-04-25",
+  "status": "done",
+  "verdict": "baseline already failing, fails lint",
+  "simplify_commit": "6e5ee9b1eae2a5891f00ccd837ee86a2a3d76626",
+  "branch": "simplify/91edfd4a82",
+  "claude": {
+    "version": "2.1.337",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "main_models": [
+      "claude-opus-5-5"
+    ],
+    "reviewer_models": [
+      "claude-opus-5-5"
+    ],
+    "model_warnings": [],
+    "minutes": 0.6,
+    "cost_usd": 1.235,
+    "turns": 11,
+    "subagents": 4,
+    "permission_denials": 2,
+    "mcp_servers": []
+  },
+  "changes": {
+    "files_changed": 2,
+    "lines_added": 21,
+    "lines_deleted": 20,
+    "net_lines": 1,
+    "methods_removed": [
+      "Recipe.java: avoidInternalColumnCollisions(Set<String>)"
+    ],
+    "methods_added": [
+      "Recipe.java: avoidInternalColumnCollisions(Collection<String>)"
+    ],
+    "classes_added": [],
+    "classes_removed": [],
+    "superclass_changes": [],
+    "tests_edited": []
+  },
+  "rm": {
+    "upstream": {
+      "count": 5,
+      "types": "Add Class Modifier x4, Extract Variable x1"
+    },
+    "simplify": {
+      "count": 2,
+      "types": "Change Parameter Type x1, Rename Variable x1"
+    }
+  },
+  "checks": {
+    "enabled": true,
+    "lint_before": "pass",
+    "lint_after": "FAIL",
+    "tests_before": "54 run, 5 failed, 0 errors",
+    "tests_after": "54 run, 5 failed, 0 errors",
+    "smoke_before": "16 passed, 0 failed",
+    "smoke_after": "16 passed, 0 failed",
+    "modules": "main,modules/core",
+    "test_filter": "com/google/refine/commands/history/*Test*.java,com/google/refine/operations/*Test*.java"
+  }
+}

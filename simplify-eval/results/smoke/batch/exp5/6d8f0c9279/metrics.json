@@ -1,0 +1,73 @@
+{
+  "commit": "6d8f0c92794ac7419a9e9aa99310b23fef68006e",
+  "short": "6d8f0c9279",
+  "subject": "Improve safety of getIntElement() by adding null and bounds checks (#7553)",
+  "author": "Dhyan Patel",
+  "date": "2025-12-12",
+  "status": "done",
+  "verdict": "preserved",
+  "simplify_commit": "5dc0828184158517795c5ec4a5e0473f5b204c99",
+  "branch": "simplify/6d8f0c9279",
+  "claude": {
+    "version": "2.1.337",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "main_models": [
+      "claude-opus-5-5"
+    ],
+    "reviewer_models": [
+      "claude-opus-5-5"
+    ],
+    "model_warnings": [],
+    "minutes": 0.6,
+    "cost_usd": 0.923,
+    "turns": 7,
+    "subagents": 4,
+    "permission_denials": 3,
+    "mcp_servers": []
+  },
+  "changes": {
+    "files_changed": 2,
+    "lines_added": 16,
+    "lines_deleted": 33,
+    "net_lines": -17,
+    "methods_removed": [
+      "JSONUtilitiesTest.java: testGetIntElement_NullArray()",
+      "JSONUtilitiesTest.java: testGetIntElement_NegativeIndex()",
+      "JSONUtilitiesTest.java: testGetIntElement_IndexOutOfBounds()",
+      "JSONUtilitiesTest.java: testGetIntElement_ValidIndex()"
+    ],
+    "methods_added": [
+      "JSONUtilitiesTest.java: intElementCases()",
+      "JSONUtilitiesTest.java: testGetIntElement(ArrayNode,int,int)",
+      "JSONUtilitiesTest.java: array(String)"
+    ],
+    "classes_added": [],
+    "classes_removed": [],
+    "superclass_changes": [],
+    "tests_edited": [
+      "main/tests/server/src/test/java/com/google/refine/util/JSONUtilitiesTest.java"
+    ]
+  },
+  "rm": {
+    "upstream": {
+      "count": 1,
+      "types": "Extract Variable x1"
+    },
+    "simplify": {
+      "count": 1,
+      "types": "Inline Variable x1"
+    }
+  },
+  "checks": {
+    "enabled": true,
+    "lint_before": "pass",
+    "lint_after": "pass",
+    "tests_before": "23 run, 0 failed, 0 errors",
+    "tests_after": "23 run, 0 failed, 0 errors",
+    "smoke_before": "16 passed, 0 failed",
+    "smoke_after": "16 passed, 0 failed",
+    "modules": "main,modules/core",
+    "test_filter": "com/google/refine/util/*Test*.java"
+  }
+}

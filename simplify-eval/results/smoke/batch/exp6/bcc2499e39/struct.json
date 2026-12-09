@@ -1,0 +1,18 @@
+{
+  "files_changed": 4,
+  "lines_added": 24,
+  "lines_deleted": 31,
+  "net_lines": -7,
+  "methods_removed": [
+    "ScatterplotDrawingRowVisitor.java: ScatterplotDrawingRowVisitor(int,int,double,double,double,double,int,ScatterplotFacet.LinLog,ScatterplotFacet.LinLog,ScatterplotFacet.Rotation,double,Color) [constructor]"
+  ],
+  "methods_added": [
+    "ScatterplotDrawingRowVisitor.java: ScatterplotDrawingRowVisitor(int,int,double,double,double,double,int,LinLog,LinLog,Rotation,double,Color) [constructor]"
+  ],
+  "classes_added": [],
+  "classes_removed": [],
+  "superclass_changes": [],
+  "tests_edited": [
+    "main/tests/cypress/cypress/e2e/project/grid/column/facet/scatterplot-facet.cy.js"
+  ]
+}

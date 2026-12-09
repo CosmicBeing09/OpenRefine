@@ -1,0 +1,11 @@
+# Reuse review
+
+I found one reuse issue inside the changed hunks and two more in the same file outside them. Nothing was edited.
+
+1. **ItemRequiresScrutinizer.java:108-130 (in the diff).** The two branches now build the same warning almost line for line: same aggregation id, `Severity.WARNING`, count 1, the same three `setProperty` calls and the same conditional `item_entity`. Only the type for multi-value constraints differs (`newItemRequirePropertyType` vs `newItemRequireValuesType`). `EditScrutinizer.addIssue(String type, String aggregationId, Severity, int count, boolean facetable)` (EditScrutinizer.java:157) covers construction, but it can't attach properties, so it doesn't fit as is. The fix is a small private helper in this file that takes the multi-value type and is called from both branches. Cost: about 10 duplicated lines. Removing the existing-item branches made the two blocks identical, so this is the moment to merge them. Any future change to the warning's properties has to be made twice.
+
+2. **ItemRequiresScrutinizer.java:39-57 (unchanged, same file).** The constructor of the `ItemRequiresConstraint` inner class re-implements `EditScrutinizer.findValues(List<SnakGroup>, String pid)` (EditScrutinizer.java:207). It could be `itemList = findValues(specs, itemOfPropertyConstraintPid)`, and the required property id could be the first entry of `findValues(specs, itemRequiresPropertyPid)`. Six siblings already do this: DifferenceWithinRange, Format, Inverse, QualifierCompatibility, Quantity and EntityType. Cost: about 15 lines of hand-written qualifier loops that can drift from the shared helper. ConflictsWithScrutinizer.java:36-49 has the same copy.
+
+3. **ItemRequiresScrutinizer.java:84-98 (unchanged, same file).** The map from each property to its added values is built with manual containsKey/get/put. `propertyIdValueValueMap.computeIfAbsent(pid, k -> new HashSet<>()).add(value)` does the same in one line. The block is a near-copy of ConflictsWithScrutinizer.java:64-80. Cost: duplicated boilerplate in two scrutinizers. A shared protected helper in `EditScrutinizer` (for example one that returns the main-snak values grouped by property from `update.getAddedStatements()`) would remove both copies.
+
+The renamed test and its new javadoc raise no reuse concerns.

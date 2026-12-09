@@ -1,0 +1,42 @@
+{
+"commits": [
+{
+	"repository": "https://github.com/OpenRefine/OpenRefine.git",
+	"sha1": "6d8f0c92794ac7419a9e9aa99310b23fef68006e",
+	"url": "https://github.com/OpenRefine/OpenRefine/commit/6d8f0c92794ac7419a9e9aa99310b23fef68006e",
+	"refactorings": [{
+	"type": "Extract Variable",
+	"description": "Extract Variable value : JsonNode in method public getIntElement(a ArrayNode, i int, def int) : int from class com.google.refine.util.JSONUtilities",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/util/JSONUtilities.java",
+		"startLine": 147,
+		"endLine": 147,
+		"startColumn": 13,
+		"endColumn": 40,
+		"codeElementType": "RETURN_STATEMENT",
+		"description": "statement with the initializer of the extracted variable",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/util/JSONUtilities.java",
+		"startLine": 151,
+		"endLine": 151,
+		"startColumn": 18,
+		"endColumn": 34,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "extracted variable declaration",
+		"codeElement": "value : JsonNode"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/util/JSONUtilities.java",
+		"startLine": 152,
+		"endLine": 152,
+		"startColumn": 9,
+		"endColumn": 55,
+		"codeElementType": "RETURN_STATEMENT",
+		"description": "statement with the name of the extracted variable",
+		"codeElement": null
+}]
+}
+]
+}]
+}

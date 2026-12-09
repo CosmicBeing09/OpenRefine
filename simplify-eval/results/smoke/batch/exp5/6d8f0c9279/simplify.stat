@@ -1,0 +1,3 @@
+ .../com/google/refine/util/JSONUtilitiesTest.java  | 40 ++++++++--------------
+ .../java/com/google/refine/util/JSONUtilities.java |  9 ++---
+ 2 files changed, 16 insertions(+), 33 deletions(-)

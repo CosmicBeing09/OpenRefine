@@ -1,0 +1,204 @@
+{
+"commits": [
+{
+	"repository": "https://github.com/OpenRefine/OpenRefine.git",
+	"sha1": "1134641a9e54dced403b143a22165aa8eb520fbb",
+	"url": "https://github.com/OpenRefine/OpenRefine/commit/1134641a9e54dced403b143a22165aa8eb520fbb",
+	"refactorings": [{
+	"type": "Inline Variable",
+	"description": "Inline Variable words : Set<String> in method public testBreakWordsUsesStopWordsPreference() : void from class com.google.refine.model.recon.StandardReconConfigTests",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/test/java/com/google/refine/model/recon/StandardReconConfigTests.java",
+		"startLine": 686,
+		"endLine": 686,
+		"startColumn": 21,
+		"endColumn": 78,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "inlined variable declaration",
+		"codeElement": "words : Set<String>"
+}, {
+		"filePath": "modules/core/src/test/java/com/google/refine/model/recon/StandardReconConfigTests.java",
+		"startLine": 687,
+		"endLine": 687,
+		"startColumn": 9,
+		"endColumn": 63,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "statement with the name of the inlined variable",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/test/java/com/google/refine/model/recon/StandardReconConfigTests.java",
+		"startLine": 686,
+		"endLine": 686,
+		"startColumn": 9,
+		"endColumn": 107,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "statement with the initializer of the inlined variable",
+		"codeElement": null
+}]
+},
+{
+	"type": "Inline Variable",
+	"description": "Inline Variable words : Set<String> in method public testBreakWordsUsesStopWordsTrimWhitespace() : void from class com.google.refine.model.recon.StandardReconConfigTests",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/test/java/com/google/refine/model/recon/StandardReconConfigTests.java",
+		"startLine": 698,
+		"endLine": 698,
+		"startColumn": 21,
+		"endColumn": 63,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "inlined variable declaration",
+		"codeElement": "words : Set<String>"
+}, {
+		"filePath": "modules/core/src/test/java/com/google/refine/model/recon/StandardReconConfigTests.java",
+		"startLine": 699,
+		"endLine": 699,
+		"startColumn": 9,
+		"endColumn": 63,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "statement with the name of the inlined variable",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/test/java/com/google/refine/model/recon/StandardReconConfigTests.java",
+		"startLine": 693,
+		"endLine": 693,
+		"startColumn": 9,
+		"endColumn": 107,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "statement with the initializer of the inlined variable",
+		"codeElement": null
+}]
+},
+{
+	"type": "Inline Variable",
+	"description": "Inline Variable words : Set<String> in method public testBreakWordsDefaultStopWords() : void from class com.google.refine.model.recon.StandardReconConfigTests",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/test/java/com/google/refine/model/recon/StandardReconConfigTests.java",
+		"startLine": 710,
+		"endLine": 710,
+		"startColumn": 21,
+		"endColumn": 69,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "inlined variable declaration",
+		"codeElement": "words : Set<String>"
+}, {
+		"filePath": "modules/core/src/test/java/com/google/refine/model/recon/StandardReconConfigTests.java",
+		"startLine": 711,
+		"endLine": 711,
+		"startColumn": 9,
+		"endColumn": 61,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "statement with the name of the inlined variable",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/test/java/com/google/refine/model/recon/StandardReconConfigTests.java",
+		"startLine": 700,
+		"endLine": 700,
+		"startColumn": 9,
+		"endColumn": 111,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "statement with the initializer of the inlined variable",
+		"codeElement": null
+}]
+},
+{
+	"type": "Change Attribute Access Modifier",
+	"description": "Change Attribute Access Modifier private to public in attribute public STOPWORDS_PREF_KEY : String from class com.google.refine.model.recon.StandardReconConfig",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/model/recon/StandardReconConfig.java",
+		"startLine": 743,
+		"endLine": 743,
+		"startColumn": 33,
+		"endColumn": 65,
+		"codeElementType": "FIELD_DECLARATION",
+		"description": "original attribute declaration",
+		"codeElement": "private STOPWORDS_PREF_KEY : String"
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/model/recon/StandardReconConfig.java",
+		"startLine": 745,
+		"endLine": 745,
+		"startColumn": 32,
+		"endColumn": 64,
+		"codeElementType": "FIELD_DECLARATION",
+		"description": "attribute declaration with changed access modifier",
+		"codeElement": "public STOPWORDS_PREF_KEY : String"
+}]
+},
+{
+	"type": "Change Attribute Access Modifier",
+	"description": "Change Attribute Access Modifier private to public in attribute public DEFAULT_STOPWORDS_PREF : String from class com.google.refine.model.recon.StandardReconConfig",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/model/recon/StandardReconConfig.java",
+		"startLine": 744,
+		"endLine": 744,
+		"startColumn": 33,
+		"endColumn": 84,
+		"codeElementType": "FIELD_DECLARATION",
+		"description": "original attribute declaration",
+		"codeElement": "private DEFAULT_STOPWORDS_PREF : String"
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/model/recon/StandardReconConfig.java",
+		"startLine": 746,
+		"endLine": 746,
+		"startColumn": 32,
+		"endColumn": 83,
+		"codeElementType": "FIELD_DECLARATION",
+		"description": "attribute declaration with changed access modifier",
+		"codeElement": "public DEFAULT_STOPWORDS_PREF : String"
+}]
+},
+{
+	"type": "Change Attribute Type",
+	"description": "Change Attribute Type cachedStopWords : Set<String> to cachedStopWords : StopWords in class com.google.refine.model.recon.StandardReconConfig",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/model/recon/StandardReconConfig.java",
+		"startLine": 746,
+		"endLine": 746,
+		"startColumn": 41,
+		"endColumn": 56,
+		"codeElementType": "FIELD_DECLARATION",
+		"description": "original attribute declaration",
+		"codeElement": "cachedStopWords : Set<String>"
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/model/recon/StandardReconConfig.java",
+		"startLine": 752,
+		"endLine": 752,
+		"startColumn": 39,
+		"endColumn": 54,
+		"codeElementType": "FIELD_DECLARATION",
+		"description": "changed-type attribute declaration",
+		"codeElement": "cachedStopWords : StopWords"
+}]
+},
+{
+	"type": "Change Variable Type",
+	"description": "Change Variable Type cached : Set<String> to cached : StopWords in method protected getStopWords() : Set<String> from class com.google.refine.model.recon.StandardReconConfig",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/model/recon/StandardReconConfig.java",
+		"startLine": 755,
+		"endLine": 755,
+		"startColumn": 21,
+		"endColumn": 45,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "original variable declaration",
+		"codeElement": "cached : Set<String>"
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/model/recon/StandardReconConfig.java",
+		"startLine": 757,
+		"endLine": 757,
+		"startColumn": 19,
+		"endColumn": 43,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "changed-type variable declaration",
+		"codeElement": "cached : StopWords"
+}]
+}
+]
+}]
+}

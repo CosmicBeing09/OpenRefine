@@ -1,0 +1,298 @@
+diff --git a/main/src/com/google/refine/commands/project/ExportRowsCommand.java b/main/src/com/google/refine/commands/project/ExportRowsCommand.java
+index b0be23171..49e3da541 100644
+--- a/main/src/com/google/refine/commands/project/ExportRowsCommand.java
++++ b/main/src/com/google/refine/commands/project/ExportRowsCommand.java
+@@ -56,21 +56,16 @@ import com.google.refine.browsing.Engine;
+ import com.google.refine.commands.Command;
+ import com.google.refine.exporters.CsvExporter;
+ import com.google.refine.exporters.Exporter;
++import com.google.refine.exporters.ExporterException;
+ import com.google.refine.exporters.ExporterRegistry;
+ import com.google.refine.exporters.StreamExporter;
+ import com.google.refine.exporters.WriterExporter;
+-import com.google.refine.exporters.sql.SqlExporterException;
+ import com.google.refine.model.Project;
+ 
+ public class ExportRowsCommand extends Command {
+ 
+     private static final Logger logger = LoggerFactory.getLogger("ExportRowsCommand");
+ 
+-    /**
+-     * This command uses POST but is left CSRF-unprotected as it does not incur a state change. TODO: add CSRF
+-     * protection anyway, as it does not cost much and could still have prevented an XSS vulnerability
+-     */
+-
+     @Deprecated(since = "3.9")
+     @SuppressWarnings("unchecked")
+     static public Properties getRequestParameters(HttpServletRequest request) {
+@@ -152,12 +147,18 @@ public class ExportRowsCommand extends Command {
+                 respondException(response, new RuntimeException("Unknown exporter type"));
+             }
+         } catch (Exception e) {
+-            // Use generic error handling rather than our JSON handling
++            // Restore headers and use generic error handling rather than our JSON handling
++            response.setContentType("text/html; charset=utf-8");
++            response.setHeader("Content-Disposition", "inline");
+             logger.info("error:{}", e.getMessage());
+-            if (e instanceof SqlExporterException) {
++            // It's something semi-expected so return an abbreviated error message
++            if (e instanceof ExporterException) {
+                 response.sendError(HttpStatus.SC_BAD_REQUEST, e.getMessage());
++            } else {
++                // This will return an HTML error page with a full stack trace, which is unsightly, but informative when
++                // we hit unexpected errors
++                throw new ServletException(e);
+             }
+-            throw new ServletException(e);
+         } finally {
+             ProjectManager.singleton.setBusy(false);
+         }
+diff --git a/main/src/com/google/refine/exporters/XlsExporter.java b/main/src/com/google/refine/exporters/XlsExporter.java
+index 3685a439c..d8f09f84b 100644
+--- a/main/src/com/google/refine/exporters/XlsExporter.java
++++ b/main/src/com/google/refine/exporters/XlsExporter.java
+@@ -75,6 +75,9 @@ public class XlsExporter implements StreamExporter {
+             OutputStream outputStream) throws IOException {
+ 
+         final Workbook wb = xml ? new SXSSFWorkbook() : new HSSFWorkbook();
++        final int maxRows = getSpreadsheetVersion().getMaxRows();
++        final int maxColumns = getSpreadsheetVersion().getMaxColumns();
++        final int maxTextLength = getSpreadsheetVersion().getMaxTextLength();
+ 
+         TabularSerializer serializer = new TabularSerializer() {
+ 
+@@ -100,15 +103,15 @@ public class XlsExporter implements StreamExporter {
+ 
+             @Override
+             public void addRow(List<CellData> cells, boolean isHeader) {
++                if (rowCount >= maxRows) {
++                    throw new ExporterException(String.format("Maximum number of rows exceeded for export format (%d)", maxRows));
++                }
+                 Row r = s.createRow(rowCount++);
+-                int maxColumns = getSpreadsheetVersion().getMaxColumns();
+-                int maxTextLength = getSpreadsheetVersion().getMaxTextLength();
+ 
+                 for (int i = 0; i < cells.size(); i++) {
+                     Cell c = r.createCell(i);
+                     if (i == (maxColumns - 1) && cells.size() > maxColumns) {
+-                        c.setCellValue("ERROR: TOO MANY COLUMNS");
+-                        break;
++                        throw new ExporterException(String.format("Maximum number of columns exceeded for export format (%d)", maxColumns));
+                     } else {
+                         CellData cellData = cells.get(i);
+ 
+@@ -125,8 +128,9 @@ public class XlsExporter implements StreamExporter {
+                             } else {
+                                 String s = cellData.text;
+                                 if (s.length() > maxTextLength) {
+-                                    // The maximum length of cell contents (text) is 32,767 characters
+-                                    s = s.substring(0, maxTextLength);
++                                    throw new ExporterException(
++                                            String.format("Maximum size (%d) of cell [%d, %d] exceeded for export format", maxTextLength,
++                                                    rowCount, i));
+                                 }
+                                 c.setCellValue(s);
+                             }
+@@ -157,7 +161,7 @@ public class XlsExporter implements StreamExporter {
+     }
+ 
+     /**
+-     * @return POI <code></code>SpreadsheetVersion</code> with metadata about row and column limits
++     * @return POI <code></code>SpreadsheetVersion</code> with metadata about cell, row and column limits
+      */
+     SpreadsheetVersion getSpreadsheetVersion() {
+         return xml ? SpreadsheetVersion.EXCEL2007 : SpreadsheetVersion.EXCEL97;
+diff --git a/main/src/com/google/refine/exporters/sql/SqlExporterException.java b/main/src/com/google/refine/exporters/sql/SqlExporterException.java
+index 9238768e0..299b143ca 100644
+--- a/main/src/com/google/refine/exporters/sql/SqlExporterException.java
++++ b/main/src/com/google/refine/exporters/sql/SqlExporterException.java
+@@ -27,7 +27,9 @@
+ 
+ package com.google.refine.exporters.sql;
+ 
+-public class SqlExporterException extends RuntimeException {
++import com.google.refine.exporters.ExporterException;
++
++public class SqlExporterException extends ExporterException {
+ 
+     /**
+      * 
+@@ -36,7 +38,6 @@ public class SqlExporterException extends RuntimeException {
+ 
+     public SqlExporterException(String message) {
+         super(message);
+-        // TODO Auto-generated constructor stub
+     }
+ 
+ }
+diff --git a/main/tests/cypress/cypress/e2e/project/project-header/export_project.cy.js b/main/tests/cypress/cypress/e2e/project/project-header/export_project.cy.js
+index aec71aeed..6f9b339a1 100644
+--- a/main/tests/cypress/cypress/e2e/project/project-header/export_project.cy.js
++++ b/main/tests/cypress/cypress/e2e/project/project-header/export_project.cy.js
+@@ -107,6 +107,55 @@ describe(__filename, function () {
+       validateFile(`${name}.xls`);
+     });
+ 
++  });
++  it('Test error for wide (>256col) project to XLS format', function () {
++    const WIDTH = 257;
++    const WIDE_FIXTURE = [
++      Array.from({length: WIDTH}, (e, i)=> "column"+i),
++      Array.from({length: WIDTH}, (e, i)=> "row0cell"+i),
++    ];
++    cy.loadAndVisitProject(WIDE_FIXTURE, Date.now());
++
++    cy.get('#export-button').click();
++    triggerLoadEvent();
++    cy.get('.menu-container a')
++      .contains('Excel (.xls)')
++      .click();
++
++    cy.get('body').contains('HTTP ERROR 400 Maximum number of columns exceeded for export format (256)');
++
++  });
++  it('Test too many rows error for export to XLS format', function () {
++    // zero-th row contains column names, so +1
++    const TALL_FIXTURE = Array.from({length: 65536+1}, (e, i)=> ["row"+i]);
++
++    cy.loadAndVisitProject(TALL_FIXTURE, Date.now());
++
++    cy.get('#export-button').click();
++    triggerLoadEvent();
++    cy.get('.menu-container a')
++      .contains('Excel (.xls)')
++      .click();
++
++    cy.get('body').contains('HTTP ERROR 400 Maximum number of rows exceeded for export format (65536)');
++
++  });
++  it('Test cell value too long error for export to XLS format', function () {
++    const TALL_FIXTURE = [
++      ["column"],
++      ["cell value too long".padEnd(32768, ".")]
++    ];
++
++    cy.loadAndVisitProject(TALL_FIXTURE, Date.now());
++
++    cy.get('#export-button').click();
++    triggerLoadEvent();
++    cy.get('.menu-container a')
++      .contains('Excel (.xls)')
++      .click();
++
++    cy.get('body').contains('HTTP ERROR 400 Maximum size (32767) of cell');
++
+   });
+   it('Export a project through "Excel 2007+ (.xlsx)"', function () {
+ 
+diff --git a/main/tests/server/src/com/google/refine/exporters/XlsExporterTests.java b/main/tests/server/src/com/google/refine/exporters/XlsExporterTests.java
+index b42025063..55ae5fd5e 100644
+--- a/main/tests/server/src/com/google/refine/exporters/XlsExporterTests.java
++++ b/main/tests/server/src/com/google/refine/exporters/XlsExporterTests.java
+@@ -37,6 +37,7 @@ import static org.mockito.Mockito.mock;
+ import static org.mockito.Mockito.times;
+ import static org.mockito.Mockito.verify;
+ import static org.mockito.Mockito.when;
++import static org.testng.Assert.assertThrows;
+ 
+ import java.io.ByteArrayInputStream;
+ import java.io.ByteArrayOutputStream;
+@@ -151,18 +152,35 @@ public class XlsExporterTests extends RefineTest {
+     @Test
+     public void test257Columns() throws IOException {
+         CreateGrid(2, 257);
++        assertThrows(ExporterException.class, () -> SUT.export(project, options, engine, stream));
++    }
+ 
++    @Test
++    public void test65535Rows() throws IOException {
++        CreateGrid(65535, 1);
+         SUT.export(project, options, engine, stream);
+ 
+         try (HSSFWorkbook wb = new HSSFWorkbook(new ByteArrayInputStream(stream.toByteArray()))) {
+             org.apache.poi.ss.usermodel.Sheet ws = wb.getSheetAt(0);
+-            org.apache.poi.ss.usermodel.Row row1 = ws.getRow(1);
+-            org.apache.poi.ss.usermodel.Cell cell0 = row1.getCell(255);
+-            // FIXME: This is not a good error reporting mechanism, but it's what there today
+-            Assert.assertEquals(cell0.toString(), "ERROR: TOO MANY COLUMNS");
++            org.apache.poi.ss.usermodel.Row row = ws.getRow(65535);
++            org.apache.poi.ss.usermodel.Cell cell = row.getCell(0);
++            Assert.assertEquals(cell.toString(), "row65534cell0");
+         }
+     }
+ 
++    @Test
++    public void test65536Rows() throws IOException {
++        CreateGrid(65536, 1);
++        assertThrows(ExporterException.class, () -> SUT.export(project, options, engine, stream));
++    }
++
++    @Test
++    public void testOversizeCell() throws IOException {
++        CreateGrid(2, 2);
++        project.rows.get(1).setCell(1, new Cell("cell value too long" + ".".repeat(32768), null));
++        assertThrows(ExporterException.class, () -> SUT.export(project, options, engine, stream));
++    }
++
+     @Test
+     public void exportDateType() throws IOException {
+         OffsetDateTime odt = OffsetDateTime.parse("2019-04-09T12:00+00:00");
+diff --git a/main/tests/server/src/com/google/refine/exporters/XlsxExporterTests.java b/main/tests/server/src/com/google/refine/exporters/XlsxExporterTests.java
+index cfe717796..b7582ab2e 100644
+--- a/main/tests/server/src/com/google/refine/exporters/XlsxExporterTests.java
++++ b/main/tests/server/src/com/google/refine/exporters/XlsxExporterTests.java
+@@ -34,6 +34,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ package com.google.refine.exporters;
+ 
+ import static org.mockito.Mockito.mock;
++import static org.testng.Assert.assertThrows;
+ 
+ import java.io.ByteArrayInputStream;
+ import java.io.ByteArrayOutputStream;
+@@ -206,6 +207,26 @@ public class XlsxExporterTests extends RefineTest {
+         }
+     }
+ 
++    @Test
++    public void test65536Rows() throws IOException {
++        CreateGrid(65536, 1);
++        SUT.export(project, options, engine, stream);
++
++        try (XSSFWorkbook wb = new XSSFWorkbook(new ByteArrayInputStream(stream.toByteArray()))) {
++            org.apache.poi.ss.usermodel.Sheet ws = wb.getSheetAt(0);
++            org.apache.poi.ss.usermodel.Row row = ws.getRow(65536);
++            org.apache.poi.ss.usermodel.Cell cell = row.getCell(0);
++            Assert.assertEquals(cell.toString(), "row65535cell0");
++        }
++    }
++
++    @Test
++    public void testOversizeCell() throws IOException {
++        CreateGrid(2, 2);
++        project.rows.get(1).setCell(1, new Cell("cell value too long" + ".".repeat(32768), null));
++        assertThrows(ExporterException.class, () -> SUT.export(project, options, engine, stream));
++    }
++
+     // helper methods
+ 
+     protected void CreateColumns(int noOfColumns) {
+diff --git a/modules/core/src/main/java/com/google/refine/exporters/ExporterException.java b/modules/core/src/main/java/com/google/refine/exporters/ExporterException.java
+new file mode 100644
+index 000000000..ebbf9f281
+--- /dev/null
++++ b/modules/core/src/main/java/com/google/refine/exporters/ExporterException.java
+@@ -0,0 +1,14 @@
++
++package com.google.refine.exporters;
++
++/**
++ * Exception thrown by exporters to indicate a failure or error condition during export to distinguish them from
++ * completely unexpected/unhandled errors. These might include things like row or column limits exceeded. Exceptions
++ * thrown during the export which are not instances or subclasses of this will cause HTTP 500 server error.
++ */
++public class ExporterException extends RuntimeException {
++
++    public ExporterException(String message) {
++        super(message);
++    }
++}

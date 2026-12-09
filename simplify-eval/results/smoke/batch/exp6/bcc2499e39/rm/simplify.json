@@ -1,0 +1,498 @@
+{
+"commits": [
+{
+	"repository": "https://github.com/OpenRefine/OpenRefine.git",
+	"sha1": "c0a2baca1fbea43da610d1d2d000839f53dc2f93",
+	"url": "https://github.com/OpenRefine/OpenRefine/commit/c0a2baca1fbea43da610d1d2d000839f53dc2f93",
+	"refactorings": [{
+	"type": "Change Attribute Type",
+	"description": "Change Attribute Type dim_x : ScatterplotFacet.LinLog to dim_x : LinLog in class com.google.refine.commands.browsing.GetScatterplotCommand.PlotterConfig",
+	"leftSideLocations": [{
+		"filePath": "main/src/com/google/refine/commands/browsing/GetScatterplotCommand.java",
+		"startLine": 105,
+		"endLine": 105,
+		"startColumn": 40,
+		"endColumn": 75,
+		"codeElementType": "FIELD_DECLARATION",
+		"description": "original attribute declaration",
+		"codeElement": "dim_x : ScatterplotFacet.LinLog"
+}],
+	"rightSideLocations": [{
+		"filePath": "main/src/com/google/refine/commands/browsing/GetScatterplotCommand.java",
+		"startLine": 107,
+		"endLine": 107,
+		"startColumn": 23,
+		"endColumn": 41,
+		"codeElementType": "FIELD_DECLARATION",
+		"description": "changed-type attribute declaration",
+		"codeElement": "dim_x : LinLog"
+}]
+},
+{
+	"type": "Change Attribute Type",
+	"description": "Change Attribute Type dim_y : ScatterplotFacet.LinLog to dim_y : LinLog in class com.google.refine.commands.browsing.GetScatterplotCommand.PlotterConfig",
+	"leftSideLocations": [{
+		"filePath": "main/src/com/google/refine/commands/browsing/GetScatterplotCommand.java",
+		"startLine": 107,
+		"endLine": 107,
+		"startColumn": 40,
+		"endColumn": 75,
+		"codeElementType": "FIELD_DECLARATION",
+		"description": "original attribute declaration",
+		"codeElement": "dim_y : ScatterplotFacet.LinLog"
+}],
+	"rightSideLocations": [{
+		"filePath": "main/src/com/google/refine/commands/browsing/GetScatterplotCommand.java",
+		"startLine": 109,
+		"endLine": 109,
+		"startColumn": 23,
+		"endColumn": 41,
+		"codeElementType": "FIELD_DECLARATION",
+		"description": "changed-type attribute declaration",
+		"codeElement": "dim_y : LinLog"
+}]
+},
+{
+	"type": "Change Attribute Type",
+	"description": "Change Attribute Type rotation : ScatterplotFacet.Rotation to rotation : Rotation in class com.google.refine.commands.browsing.GetScatterplotCommand.PlotterConfig",
+	"leftSideLocations": [{
+		"filePath": "main/src/com/google/refine/commands/browsing/GetScatterplotCommand.java",
+		"startLine": 109,
+		"endLine": 109,
+		"startColumn": 42,
+		"endColumn": 90,
+		"codeElementType": "FIELD_DECLARATION",
+		"description": "original attribute declaration",
+		"codeElement": "rotation : ScatterplotFacet.Rotation"
+}],
+	"rightSideLocations": [{
+		"filePath": "main/src/com/google/refine/commands/browsing/GetScatterplotCommand.java",
+		"startLine": 111,
+		"endLine": 111,
+		"startColumn": 25,
+		"endColumn": 56,
+		"codeElementType": "FIELD_DECLARATION",
+		"description": "changed-type attribute declaration",
+		"codeElement": "rotation : Rotation"
+}]
+},
+{
+	"type": "Change Attribute Type",
+	"description": "Change Attribute Type dim_x : ScatterplotFacet.LinLog to dim_x : LinLog in class com.google.refine.browsing.facets.ScatterplotDrawingRowVisitor",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotDrawingRowVisitor.java",
+		"startLine": 57,
+		"endLine": 57,
+		"startColumn": 29,
+		"endColumn": 34,
+		"codeElementType": "FIELD_DECLARATION",
+		"description": "original attribute declaration",
+		"codeElement": "dim_x : ScatterplotFacet.LinLog"
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotDrawingRowVisitor.java",
+		"startLine": 59,
+		"endLine": 59,
+		"startColumn": 12,
+		"endColumn": 17,
+		"codeElementType": "FIELD_DECLARATION",
+		"description": "changed-type attribute declaration",
+		"codeElement": "dim_x : LinLog"
+}]
+},
+{
+	"type": "Change Attribute Type",
+	"description": "Change Attribute Type dim_y : ScatterplotFacet.LinLog to dim_y : LinLog in class com.google.refine.browsing.facets.ScatterplotDrawingRowVisitor",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotDrawingRowVisitor.java",
+		"startLine": 58,
+		"endLine": 58,
+		"startColumn": 29,
+		"endColumn": 34,
+		"codeElementType": "FIELD_DECLARATION",
+		"description": "original attribute declaration",
+		"codeElement": "dim_y : ScatterplotFacet.LinLog"
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotDrawingRowVisitor.java",
+		"startLine": 60,
+		"endLine": 60,
+		"startColumn": 12,
+		"endColumn": 17,
+		"codeElementType": "FIELD_DECLARATION",
+		"description": "changed-type attribute declaration",
+		"codeElement": "dim_y : LinLog"
+}]
+},
+{
+	"type": "Change Parameter Type",
+	"description": "Change Parameter Type dim_x : ScatterplotFacet.LinLog to dim_x : LinLog in method public ScatterplotDrawingRowVisitor(col_x int, col_y int, min_x double, max_x double, min_y double, max_y double, size int, dim_x LinLog, dim_y LinLog, rotation Rotation, dot double, color Color) from class com.google.refine.browsing.facets.ScatterplotDrawingRowVisitor",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotDrawingRowVisitor.java",
+		"startLine": 75,
+		"endLine": 75,
+		"startColumn": 23,
+		"endColumn": 52,
+		"codeElementType": "SINGLE_VARIABLE_DECLARATION",
+		"description": "original variable declaration",
+		"codeElement": "dim_x : ScatterplotFacet.LinLog"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotDrawingRowVisitor.java",
+		"startLine": 84,
+		"endLine": 84,
+		"startColumn": 9,
+		"endColumn": 28,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "statement referencing the original variable",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotDrawingRowVisitor.java",
+		"startLine": 77,
+		"endLine": 77,
+		"startColumn": 23,
+		"endColumn": 35,
+		"codeElementType": "SINGLE_VARIABLE_DECLARATION",
+		"description": "changed-type variable declaration",
+		"codeElement": "dim_x : LinLog"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotDrawingRowVisitor.java",
+		"startLine": 85,
+		"endLine": 85,
+		"startColumn": 9,
+		"endColumn": 28,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "statement referencing the variable with changed type",
+		"codeElement": null
+}]
+},
+{
+	"type": "Change Parameter Type",
+	"description": "Change Parameter Type dim_y : ScatterplotFacet.LinLog to dim_y : LinLog in method public ScatterplotDrawingRowVisitor(col_x int, col_y int, min_x double, max_x double, min_y double, max_y double, size int, dim_x LinLog, dim_y LinLog, rotation Rotation, dot double, color Color) from class com.google.refine.browsing.facets.ScatterplotDrawingRowVisitor",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotDrawingRowVisitor.java",
+		"startLine": 75,
+		"endLine": 75,
+		"startColumn": 54,
+		"endColumn": 83,
+		"codeElementType": "SINGLE_VARIABLE_DECLARATION",
+		"description": "original variable declaration",
+		"codeElement": "dim_y : ScatterplotFacet.LinLog"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotDrawingRowVisitor.java",
+		"startLine": 85,
+		"endLine": 85,
+		"startColumn": 9,
+		"endColumn": 28,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "statement referencing the original variable",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotDrawingRowVisitor.java",
+		"startLine": 77,
+		"endLine": 77,
+		"startColumn": 37,
+		"endColumn": 49,
+		"codeElementType": "SINGLE_VARIABLE_DECLARATION",
+		"description": "changed-type variable declaration",
+		"codeElement": "dim_y : LinLog"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotDrawingRowVisitor.java",
+		"startLine": 86,
+		"endLine": 86,
+		"startColumn": 9,
+		"endColumn": 28,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "statement referencing the variable with changed type",
+		"codeElement": null
+}]
+},
+{
+	"type": "Change Parameter Type",
+	"description": "Change Parameter Type rotation : ScatterplotFacet.Rotation to rotation : Rotation in method public ScatterplotDrawingRowVisitor(col_x int, col_y int, min_x double, max_x double, min_y double, max_y double, size int, dim_x LinLog, dim_y LinLog, rotation Rotation, dot double, color Color) from class com.google.refine.browsing.facets.ScatterplotDrawingRowVisitor",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotDrawingRowVisitor.java",
+		"startLine": 75,
+		"endLine": 75,
+		"startColumn": 85,
+		"endColumn": 119,
+		"codeElementType": "SINGLE_VARIABLE_DECLARATION",
+		"description": "original variable declaration",
+		"codeElement": "rotation : ScatterplotFacet.Rotation"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotDrawingRowVisitor.java",
+		"startLine": 88,
+		"endLine": 88,
+		"startColumn": 9,
+		"endColumn": 64,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "statement referencing the original variable",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotDrawingRowVisitor.java",
+		"startLine": 77,
+		"endLine": 77,
+		"startColumn": 51,
+		"endColumn": 68,
+		"codeElementType": "SINGLE_VARIABLE_DECLARATION",
+		"description": "changed-type variable declaration",
+		"codeElement": "rotation : Rotation"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotDrawingRowVisitor.java",
+		"startLine": 89,
+		"endLine": 89,
+		"startColumn": 9,
+		"endColumn": 64,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "statement referencing the variable with changed type",
+		"codeElement": null
+}]
+},
+{
+	"type": "Modify Method Annotation",
+	"description": "Modify Method Annotation @JsonProperty(value = DIM_Y) to @JsonProperty(DIM_Y) in method public getDimY() : LinLog from class com.google.refine.browsing.facets.ScatterplotFacet",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotFacet.java",
+		"startLine": 348,
+		"endLine": 348,
+		"startColumn": 5,
+		"endColumn": 33,
+		"codeElementType": "ANNOTATION",
+		"description": "original annotation",
+		"codeElement": "@JsonProperty(value = DIM_Y)"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotFacet.java",
+		"startLine": 348,
+		"endLine": 351,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "original method declaration",
+		"codeElement": "public getDimY() : LinLog"
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotFacet.java",
+		"startLine": 348,
+		"endLine": 348,
+		"startColumn": 5,
+		"endColumn": 25,
+		"codeElementType": "ANNOTATION",
+		"description": "modified annotation",
+		"codeElement": "@JsonProperty(DIM_Y)"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotFacet.java",
+		"startLine": 348,
+		"endLine": 351,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "method declaration with modified annotation",
+		"codeElement": "public getDimY() : LinLog"
+}]
+},
+{
+	"type": "Modify Method Annotation",
+	"description": "Modify Method Annotation @JsonProperty(value = ROTATION) to @JsonProperty(ROTATION) in method public getRotation() : Rotation from class com.google.refine.browsing.facets.ScatterplotFacet",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotFacet.java",
+		"startLine": 358,
+		"endLine": 358,
+		"startColumn": 5,
+		"endColumn": 36,
+		"codeElementType": "ANNOTATION",
+		"description": "original annotation",
+		"codeElement": "@JsonProperty(value = ROTATION)"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotFacet.java",
+		"startLine": 358,
+		"endLine": 362,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "original method declaration",
+		"codeElement": "public getRotation() : Rotation"
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotFacet.java",
+		"startLine": 358,
+		"endLine": 358,
+		"startColumn": 5,
+		"endColumn": 28,
+		"codeElementType": "ANNOTATION",
+		"description": "modified annotation",
+		"codeElement": "@JsonProperty(ROTATION)"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotFacet.java",
+		"startLine": 358,
+		"endLine": 362,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "method declaration with modified annotation",
+		"codeElement": "public getRotation() : Rotation"
+}]
+},
+{
+	"type": "Replace Conditional With Ternary",
+	"description": "Replace Conditional With Ternary if(dim == LinLog.LOG) to return dim == LinLog.LOG ? Math.log10(relative + 1) * size / Math.log10(range + 1) : relative * size / range; in method private scale(value double, min double, max double, dim LinLog, size double) : double from class com.google.refine.browsing.facets.ScatterplotFacet",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotFacet.java",
+		"startLine": 643,
+		"endLine": 647,
+		"startColumn": 9,
+		"endColumn": 10,
+		"codeElementType": "IF_STATEMENT",
+		"description": "original conditional",
+		"codeElement": "if(dim == LinLog.LOG)"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotFacet.java",
+		"startLine": 640,
+		"endLine": 649,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "original method declaration",
+		"codeElement": "private scale(value double, min double, max double, dim LinLog, size double) : double"
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotFacet.java",
+		"startLine": 643,
+		"endLine": 645,
+		"startColumn": 9,
+		"endColumn": 43,
+		"codeElementType": "RETURN_STATEMENT",
+		"description": "ternary conditional",
+		"codeElement": "return dim == LinLog.LOG ? Math.log10(relative + 1) * size / Math.log10(range + 1) : relative * size / range;\n"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotFacet.java",
+		"startLine": 640,
+		"endLine": 646,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "method declaration with ternary conditional",
+		"codeElement": "private scale(value double, min double, max double, dim LinLog, size double) : double"
+}]
+},
+{
+	"type": "Modify Attribute Annotation",
+	"description": "Modify Attribute Annotation @JsonProperty(value = ROTATION) to @JsonProperty(ROTATION) in attribute protected rotation : Rotation from class com.google.refine.browsing.facets.ScatterplotFacet.ScatterplotFacetConfig",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotFacet.java",
+		"startLine": 137,
+		"endLine": 137,
+		"startColumn": 9,
+		"endColumn": 40,
+		"codeElementType": "ANNOTATION",
+		"description": "original annotation",
+		"codeElement": "@JsonProperty(value = ROTATION)"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotFacet.java",
+		"startLine": 138,
+		"endLine": 138,
+		"startColumn": 28,
+		"endColumn": 59,
+		"codeElementType": "FIELD_DECLARATION",
+		"description": "original attribute declaration",
+		"codeElement": "protected rotation : Rotation"
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotFacet.java",
+		"startLine": 137,
+		"endLine": 137,
+		"startColumn": 9,
+		"endColumn": 32,
+		"codeElementType": "ANNOTATION",
+		"description": "modified annotation",
+		"codeElement": "@JsonProperty(ROTATION)"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotFacet.java",
+		"startLine": 138,
+		"endLine": 138,
+		"startColumn": 28,
+		"endColumn": 59,
+		"codeElementType": "FIELD_DECLARATION",
+		"description": "attribute declaration with modified annotation",
+		"codeElement": "protected rotation : Rotation"
+}]
+},
+{
+	"type": "Modify Method Annotation",
+	"description": "Modify Method Annotation @JsonProperty(value = ROTATION) to @JsonProperty(ROTATION) in method public getRotation() : Rotation from class com.google.refine.browsing.facets.ScatterplotFacet.ScatterplotFacetConfig",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotFacet.java",
+		"startLine": 140,
+		"endLine": 140,
+		"startColumn": 9,
+		"endColumn": 40,
+		"codeElementType": "ANNOTATION",
+		"description": "original annotation",
+		"codeElement": "@JsonProperty(value = ROTATION)"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotFacet.java",
+		"startLine": 140,
+		"endLine": 145,
+		"startColumn": 9,
+		"endColumn": 10,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "original method declaration",
+		"codeElement": "public getRotation() : Rotation"
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotFacet.java",
+		"startLine": 140,
+		"endLine": 140,
+		"startColumn": 9,
+		"endColumn": 32,
+		"codeElementType": "ANNOTATION",
+		"description": "modified annotation",
+		"codeElement": "@JsonProperty(ROTATION)"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotFacet.java",
+		"startLine": 140,
+		"endLine": 145,
+		"startColumn": 9,
+		"endColumn": 10,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "method declaration with modified annotation",
+		"codeElement": "public getRotation() : Rotation"
+}]
+},
+{
+	"type": "Remove Attribute Annotation",
+	"description": "Remove Attribute Annotation @JsonInclude(Include.ALWAYS) in enum constant LIN from class com.google.refine.browsing.facets.ScatterplotFacet.LinLog",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotFacet.java",
+		"startLine": 81,
+		"endLine": 81,
+		"startColumn": 9,
+		"endColumn": 37,
+		"codeElementType": "ANNOTATION",
+		"description": "removed annotation",
+		"codeElement": "@JsonInclude(Include.ALWAYS)"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotFacet.java",
+		"startLine": 81,
+		"endLine": 81,
+		"startColumn": 9,
+		"endColumn": 84,
+		"codeElementType": "ENUM_CONSTANT_DECLARATION",
+		"description": "original attribute declaration",
+		"codeElement": "LIN"
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotFacet.java",
+		"startLine": 81,
+		"endLine": 81,
+		"startColumn": 9,
+		"endColumn": 55,
+		"codeElementType": "ENUM_CONSTANT_DECLARATION",
+		"description": "attribute declaration with removed annotation",
+		"codeElement": "LIN"
+}]
+}
+]
+}]
+}

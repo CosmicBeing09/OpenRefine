@@ -1,0 +1,42 @@
+{
+"commits": [
+{
+	"repository": "https://github.com/OpenRefine/OpenRefine.git",
+	"sha1": "5dc0828184158517795c5ec4a5e0473f5b204c99",
+	"url": "https://github.com/OpenRefine/OpenRefine/commit/5dc0828184158517795c5ec4a5e0473f5b204c99",
+	"refactorings": [{
+	"type": "Inline Variable",
+	"description": "Inline Variable value : JsonNode in method public getIntElement(a ArrayNode, i int, def int) : int from class com.google.refine.util.JSONUtilities",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/util/JSONUtilities.java",
+		"startLine": 151,
+		"endLine": 151,
+		"startColumn": 18,
+		"endColumn": 34,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "inlined variable declaration",
+		"codeElement": "value : JsonNode"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/util/JSONUtilities.java",
+		"startLine": 152,
+		"endLine": 152,
+		"startColumn": 9,
+		"endColumn": 55,
+		"codeElementType": "RETURN_STATEMENT",
+		"description": "statement with the name of the inlined variable",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/util/JSONUtilities.java",
+		"startLine": 147,
+		"endLine": 147,
+		"startColumn": 9,
+		"endColumn": 55,
+		"codeElementType": "RETURN_STATEMENT",
+		"description": "statement with the initializer of the inlined variable",
+		"codeElement": null
+}]
+}
+]
+}]
+}

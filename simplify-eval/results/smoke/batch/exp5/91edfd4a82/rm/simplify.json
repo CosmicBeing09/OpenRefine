@@ -1,0 +1,93 @@
+{
+"commits": [
+{
+	"repository": "https://github.com/OpenRefine/OpenRefine.git",
+	"sha1": "6e5ee9b1eae2a5891f00ccd837ee86a2a3d76626",
+	"url": "https://github.com/OpenRefine/OpenRefine/commit/6e5ee9b1eae2a5891f00ccd837ee86a2a3d76626",
+	"refactorings": [{
+	"type": "Change Parameter Type",
+	"description": "Change Parameter Type projectColumnNames : Set<String> to projectColumnNames : Collection<String> in method public avoidInternalColumnCollisions(projectColumnNames Collection<String>) : Recipe from class com.google.refine.operations.Recipe",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/operations/Recipe.java",
+		"startLine": 196,
+		"endLine": 196,
+		"startColumn": 49,
+		"endColumn": 79,
+		"codeElementType": "SINGLE_VARIABLE_DECLARATION",
+		"description": "original variable declaration",
+		"codeElement": "projectColumnNames : Set<String>"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/operations/Recipe.java",
+		"startLine": 197,
+		"endLine": 197,
+		"startColumn": 9,
+		"endColumn": 68,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "statement referencing the original variable",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/operations/Recipe.java",
+		"startLine": 199,
+		"endLine": 199,
+		"startColumn": 49,
+		"endColumn": 86,
+		"codeElementType": "SINGLE_VARIABLE_DECLARATION",
+		"description": "changed-type variable declaration",
+		"codeElement": "projectColumnNames : Collection<String>"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/operations/Recipe.java",
+		"startLine": 200,
+		"endLine": 200,
+		"startColumn": 9,
+		"endColumn": 68,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "statement referencing the variable with changed type",
+		"codeElement": null
+}]
+},
+{
+	"type": "Rename Variable",
+	"description": "Rename Variable deduplicatingNumber : int to suffix : int in method public avoidInternalColumnCollisions(projectColumnNames Collection<String>) : Recipe from class com.google.refine.operations.Recipe",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/operations/Recipe.java",
+		"startLine": 206,
+		"endLine": 206,
+		"startColumn": 17,
+		"endColumn": 40,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "original variable declaration",
+		"codeElement": "deduplicatingNumber : int"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/operations/Recipe.java",
+		"startLine": 209,
+		"endLine": 209,
+		"startColumn": 17,
+		"endColumn": 39,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "statement referencing the original variable",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/operations/Recipe.java",
+		"startLine": 212,
+		"endLine": 212,
+		"startColumn": 17,
+		"endColumn": 27,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "renamed variable declaration",
+		"codeElement": "suffix : int"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/operations/Recipe.java",
+		"startLine": 214,
+		"endLine": 214,
+		"startColumn": 17,
+		"endColumn": 26,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "statement referencing the renamed variable",
+		"codeElement": null
+}]
+}
+]
+}]
+}

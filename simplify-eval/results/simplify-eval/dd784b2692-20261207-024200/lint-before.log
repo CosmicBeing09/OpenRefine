@@ -1,0 +1,25 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/opt/homebrew/Cellar/maven/3.9.11/libexec/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] Inspecting build with total of 1 modules...
+[INFO] Installing Nexus Staging features:
+[INFO]   ... total of 1 executions of maven-deploy-plugin replaced with nexus-staging-maven-plugin
+[INFO] 
+[INFO] ------------------------< org.openrefine:main >-------------------------
+[INFO] Building OpenRefine - main 3.10-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- formatter:2.29.0:validate (default-cli) @ main ---
+[INFO] Processed 284 files in 1s333ms (Formatted: 0, Skipped: 0, Unchanged: 284, Failed: 0, Readonly: 0)
+[INFO] 
+[INFO] --- impsort:1.13.0:check (default-cli) @ main ---
+[INFO] Processed 285 files in 00:00.589 (Already Sorted: 285, Needed Sorting: 0)
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.132 s
+[INFO] Finished at: 2026-12-07T02:44:06-07:00
+[INFO] ------------------------------------------------------------------------

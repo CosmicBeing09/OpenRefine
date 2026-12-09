@@ -1,0 +1,153 @@
+{
+"commits": [
+{
+	"repository": "https://github.com/OpenRefine/OpenRefine.git",
+	"sha1": "c57d1e253820482e32082f296c23168d7e69eb60",
+	"url": "https://github.com/OpenRefine/OpenRefine/commit/c57d1e253820482e32082f296c23168d7e69eb60",
+	"refactorings": [{
+	"type": "Inline Method",
+	"description": "Inline Method private requiresExpressionRename(evaluable Evaluable, baseColumnName Optional<String>, newColumnNames Map<String,String>) : boolean inlined to public renameExpressionIfNeeded(expression String, baseColumnName String, newColumnNames Map<String,String>) : Optional<String> in class com.google.refine.operations.ExpressionRenamingUtils",
+	"leftSideLocations": [{
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 59,
+		"endLine": 67,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "inlined method declaration",
+		"codeElement": "private requiresExpressionRename(evaluable Evaluable, baseColumnName Optional<String>, newColumnNames Map<String,String>) : boolean"
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 63,
+		"endLine": 63,
+		"startColumn": 9,
+		"endColumn": 94,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "inlined code from inlined method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 64,
+		"endLine": 66,
+		"startColumn": 9,
+		"endColumn": 90,
+		"codeElementType": "RETURN_STATEMENT",
+		"description": "inlined code from inlined method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 44,
+		"endLine": 57,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "target method declaration before inline",
+		"codeElement": "public renameExpressionIfNeeded(expression String, baseColumnName Optional<String>, newColumnNames Map<String,String>) : Optional<String>"
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 50,
+		"endLine": 50,
+		"startColumn": 18,
+		"endColumn": 85,
+		"codeElementType": "METHOD_INVOCATION",
+		"description": "inlined method invocation",
+		"codeElement": "requiresExpressionRename(evaluable,baseColumnName,newColumnNames)"
+}],
+	"rightSideLocations": [{
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 44,
+		"endLine": 67,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "target method declaration after inline",
+		"codeElement": "public renameExpressionIfNeeded(expression String, baseColumnName String, newColumnNames Map<String,String>) : Optional<String>"
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 56,
+		"endLine": 56,
+		"startColumn": 13,
+		"endColumn": 111,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "inlined code in target method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 57,
+		"endLine": 59,
+		"startColumn": 13,
+		"endColumn": 93,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "inlined code in target method declaration",
+		"codeElement": null
+}]
+},
+{
+	"type": "Rename Variable",
+	"description": "Rename Variable columnName : null to column : null in method public renameExpressionIfNeeded(expression String, baseColumnName String, newColumnNames Map<String,String>) : Optional<String> from class com.google.refine.operations.ExpressionRenamingUtils",
+	"leftSideLocations": [{
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 65,
+		"endLine": 65,
+		"startColumn": 25,
+		"endColumn": 35,
+		"codeElementType": "LAMBDA_EXPRESSION_PARAMETER",
+		"description": "original variable declaration",
+		"codeElement": "columnName : null"
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 64,
+		"endLine": 66,
+		"startColumn": 9,
+		"endColumn": 90,
+		"codeElementType": "RETURN_STATEMENT",
+		"description": "statement referencing the original variable",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 58,
+		"endLine": 58,
+		"startColumn": 31,
+		"endColumn": 37,
+		"codeElementType": "LAMBDA_EXPRESSION_PARAMETER",
+		"description": "renamed variable declaration",
+		"codeElement": "column : null"
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 57,
+		"endLine": 59,
+		"startColumn": 13,
+		"endColumn": 93,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "statement referencing the renamed variable",
+		"codeElement": null
+}]
+},
+{
+	"type": "Change Parameter Type",
+	"description": "Change Parameter Type baseColumnName : Optional<String> to baseColumnName : String in method public renameExpressionIfNeeded(expression String, baseColumnName String, newColumnNames Map<String,String>) : Optional<String> from class com.google.refine.operations.ExpressionRenamingUtils",
+	"leftSideLocations": [{
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 46,
+		"endLine": 46,
+		"startColumn": 13,
+		"endColumn": 44,
+		"codeElementType": "SINGLE_VARIABLE_DECLARATION",
+		"description": "original variable declaration",
+		"codeElement": "baseColumnName : Optional<String>"
+}],
+	"rightSideLocations": [{
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 52,
+		"endLine": 52,
+		"startColumn": 13,
+		"endColumn": 34,
+		"codeElementType": "SINGLE_VARIABLE_DECLARATION",
+		"description": "changed-type variable declaration",
+		"codeElement": "baseColumnName : String"
+}]
+}
+]
+}]
+}

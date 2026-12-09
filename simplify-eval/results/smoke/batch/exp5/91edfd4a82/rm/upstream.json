@@ -1,0 +1,138 @@
+{
+"commits": [
+{
+	"repository": "https://github.com/OpenRefine/OpenRefine.git",
+	"sha1": "91edfd4a8259d585e0af99a770fc8f176c98a2cc",
+	"url": "https://github.com/OpenRefine/OpenRefine/commit/91edfd4a8259d585e0af99a770fc8f176c98a2cc",
+	"refactorings": [{
+	"type": "Add Class Modifier",
+	"description": "Add Class Modifier static in class com.google.refine.operations.RecipeTests.ColumnRemovalOperation",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/test/java/com/google/refine/operations/RecipeTests.java",
+		"startLine": 25,
+		"endLine": 46,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "TYPE_DECLARATION",
+		"description": "original class declaration",
+		"codeElement": "com.google.refine.operations.RecipeTests.ColumnRemovalOperation"
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/test/java/com/google/refine/operations/RecipeTests.java",
+		"startLine": 27,
+		"endLine": 48,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "TYPE_DECLARATION",
+		"description": "class declaration with added modifier",
+		"codeElement": "com.google.refine.operations.RecipeTests.ColumnRemovalOperation"
+}]
+},
+{
+	"type": "Add Class Modifier",
+	"description": "Add Class Modifier static in class com.google.refine.operations.RecipeTests.ColumnRenameOperation",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/test/java/com/google/refine/operations/RecipeTests.java",
+		"startLine": 48,
+		"endLine": 71,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "TYPE_DECLARATION",
+		"description": "original class declaration",
+		"codeElement": "com.google.refine.operations.RecipeTests.ColumnRenameOperation"
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/test/java/com/google/refine/operations/RecipeTests.java",
+		"startLine": 50,
+		"endLine": 98,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "TYPE_DECLARATION",
+		"description": "class declaration with added modifier",
+		"codeElement": "com.google.refine.operations.RecipeTests.ColumnRenameOperation"
+}]
+},
+{
+	"type": "Add Class Modifier",
+	"description": "Add Class Modifier static in class com.google.refine.operations.RecipeTests.ColumnSplitOperation",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/test/java/com/google/refine/operations/RecipeTests.java",
+		"startLine": 73,
+		"endLine": 94,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "TYPE_DECLARATION",
+		"description": "original class declaration",
+		"codeElement": "com.google.refine.operations.RecipeTests.ColumnSplitOperation"
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/test/java/com/google/refine/operations/RecipeTests.java",
+		"startLine": 100,
+		"endLine": 121,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "TYPE_DECLARATION",
+		"description": "class declaration with added modifier",
+		"codeElement": "com.google.refine.operations.RecipeTests.ColumnSplitOperation"
+}]
+},
+{
+	"type": "Add Class Modifier",
+	"description": "Add Class Modifier static in class com.google.refine.operations.RecipeTests.OpaqueOperation",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/test/java/com/google/refine/operations/RecipeTests.java",
+		"startLine": 118,
+		"endLine": 135,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "TYPE_DECLARATION",
+		"description": "original class declaration",
+		"codeElement": "com.google.refine.operations.RecipeTests.OpaqueOperation"
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/test/java/com/google/refine/operations/RecipeTests.java",
+		"startLine": 145,
+		"endLine": 162,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "TYPE_DECLARATION",
+		"description": "class declaration with added modifier",
+		"codeElement": "com.google.refine.operations.RecipeTests.OpaqueOperation"
+}]
+},
+{
+	"type": "Extract Variable",
+	"description": "Extract Variable newInternalColumns : Set<String> in method public validate() : void from class com.google.refine.operations.Recipe",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/operations/Recipe.java",
+		"startLine": 115,
+		"endLine": 115,
+		"startColumn": 17,
+		"endColumn": 77,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "statement with the initializer of the extracted variable",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/operations/Recipe.java",
+		"startLine": 120,
+		"endLine": 120,
+		"startColumn": 29,
+		"endColumn": 102,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "extracted variable declaration",
+		"codeElement": "newInternalColumns : Set<String>"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/operations/Recipe.java",
+		"startLine": 123,
+		"endLine": 123,
+		"startColumn": 17,
+		"endColumn": 58,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "statement with the name of the extracted variable",
+		"codeElement": null
+}]
+}
+]
+}]
+}

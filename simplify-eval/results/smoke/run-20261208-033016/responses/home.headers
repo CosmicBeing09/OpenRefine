@@ -1,0 +1,8 @@
+HTTP/1.1 200 OK
+Date: Tue, 08 Dec 2026 10:30:30 GMT
+Set-Cookie: host=.butterfly; Path=/
+Expires: Thu, 01 Jan 1970 00:00:00 GMT
+Content-Type: text/html;charset=utf-8
+Vary: Accept-Encoding
+Transfer-Encoding: chunked
+

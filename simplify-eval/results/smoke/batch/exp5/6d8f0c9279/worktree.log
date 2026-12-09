@@ -1,0 +1,2 @@
+Preparing worktree (detached HEAD 6d8f0c927)
+HEAD is now at 6d8f0c927 Improve safety of getIntElement() by adding null and bounds checks (#7553)

@@ -1,0 +1,630 @@
+{
+"commits": [
+{
+	"repository": "https://github.com/OpenRefine/OpenRefine.git",
+	"sha1": "3f63cedb4bcc5c28164168187340e29470de9326",
+	"url": "https://github.com/OpenRefine/OpenRefine/commit/3f63cedb4bcc5c28164168187340e29470de9326",
+	"refactorings": [{
+	"type": "Change Variable Type",
+	"description": "Change Variable Type renamedExpression : String to renamedExpression : Optional<String> in method public renameColumns(newColumnNames Map<String,String>) : TextTransformOperation from class com.google.refine.operations.cell.TextTransformOperation",
+	"leftSideLocations": [{
+		"filePath": "main/src/com/google/refine/operations/cell/TextTransformOperation.java",
+		"startLine": 148,
+		"endLine": 148,
+		"startColumn": 16,
+		"endColumn": 33,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "original variable declaration",
+		"codeElement": "renamedExpression : String"
+}, {
+		"filePath": "main/src/com/google/refine/operations/cell/TextTransformOperation.java",
+		"startLine": 156,
+		"endLine": 162,
+		"startColumn": 9,
+		"endColumn": 31,
+		"codeElementType": "RETURN_STATEMENT",
+		"description": "statement referencing the original variable",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "main/src/com/google/refine/operations/cell/TextTransformOperation.java",
+		"startLine": 149,
+		"endLine": 152,
+		"startColumn": 26,
+		"endColumn": 32,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "changed-type variable declaration",
+		"codeElement": "renamedExpression : Optional<String>"
+}, {
+		"filePath": "main/src/com/google/refine/operations/cell/TextTransformOperation.java",
+		"startLine": 156,
+		"endLine": 162,
+		"startColumn": 9,
+		"endColumn": 31,
+		"codeElementType": "RETURN_STATEMENT",
+		"description": "statement referencing the variable with changed type",
+		"codeElement": null
+}]
+},
+{
+	"type": "Change Variable Type",
+	"description": "Change Variable Type renamedExpression : String to renamedExpression : Optional<String> in method public renameColumns(newColumnNames Map<String,String>) : ColumnAdditionByFetchingURLsOperation from class com.google.refine.operations.column.ColumnAdditionByFetchingURLsOperation",
+	"leftSideLocations": [{
+		"filePath": "main/src/com/google/refine/operations/column/ColumnAdditionByFetchingURLsOperation.java",
+		"startLine": 233,
+		"endLine": 233,
+		"startColumn": 16,
+		"endColumn": 33,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "original variable declaration",
+		"codeElement": "renamedExpression : String"
+}, {
+		"filePath": "main/src/com/google/refine/operations/column/ColumnAdditionByFetchingURLsOperation.java",
+		"startLine": 241,
+		"endLine": 250,
+		"startColumn": 9,
+		"endColumn": 35,
+		"codeElementType": "RETURN_STATEMENT",
+		"description": "statement referencing the original variable",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "main/src/com/google/refine/operations/column/ColumnAdditionByFetchingURLsOperation.java",
+		"startLine": 234,
+		"endLine": 237,
+		"startColumn": 26,
+		"endColumn": 32,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "changed-type variable declaration",
+		"codeElement": "renamedExpression : Optional<String>"
+}, {
+		"filePath": "main/src/com/google/refine/operations/column/ColumnAdditionByFetchingURLsOperation.java",
+		"startLine": 241,
+		"endLine": 250,
+		"startColumn": 9,
+		"endColumn": 35,
+		"codeElementType": "RETURN_STATEMENT",
+		"description": "statement referencing the variable with changed type",
+		"codeElement": null
+}]
+},
+{
+	"type": "Change Variable Type",
+	"description": "Change Variable Type renamedExpression : String to renamedExpression : Optional<String> in method public renameColumns(newColumnNames Map<String,String>) : AbstractOperation from class com.google.refine.operations.column.ColumnAdditionOperation",
+	"leftSideLocations": [{
+		"filePath": "main/src/com/google/refine/operations/column/ColumnAdditionOperation.java",
+		"startLine": 164,
+		"endLine": 164,
+		"startColumn": 16,
+		"endColumn": 33,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "original variable declaration",
+		"codeElement": "renamedExpression : String"
+}, {
+		"filePath": "main/src/com/google/refine/operations/column/ColumnAdditionOperation.java",
+		"startLine": 172,
+		"endLine": 178,
+		"startColumn": 9,
+		"endColumn": 37,
+		"codeElementType": "RETURN_STATEMENT",
+		"description": "statement referencing the original variable",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "main/src/com/google/refine/operations/column/ColumnAdditionOperation.java",
+		"startLine": 165,
+		"endLine": 168,
+		"startColumn": 26,
+		"endColumn": 32,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "changed-type variable declaration",
+		"codeElement": "renamedExpression : Optional<String>"
+}, {
+		"filePath": "main/src/com/google/refine/operations/column/ColumnAdditionOperation.java",
+		"startLine": 172,
+		"endLine": 178,
+		"startColumn": 9,
+		"endColumn": 37,
+		"codeElementType": "RETURN_STATEMENT",
+		"description": "statement referencing the variable with changed type",
+		"codeElement": null
+}]
+},
+{
+	"type": "Extract And Move Method",
+	"description": "Extract And Move Method public renameExpressionIfNeeded(expression String, baseColumnName Optional<String>, newColumnNames Map<String,String>) : Optional<String> extracted from public renameColumns(newColumnNames Map<String,String>) : TextTransformOperation in class com.google.refine.operations.cell.TextTransformOperation & moved to class com.google.refine.operations.ExpressionRenamingUtils",
+	"leftSideLocations": [{
+		"filePath": "main/src/com/google/refine/operations/cell/TextTransformOperation.java",
+		"startLine": 146,
+		"endLine": 163,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "source method declaration before extraction",
+		"codeElement": "public renameColumns(newColumnNames Map<String,String>) : TextTransformOperation"
+}, {
+		"filePath": "main/src/com/google/refine/operations/cell/TextTransformOperation.java",
+		"startLine": 150,
+		"endLine": 150,
+		"startColumn": 13,
+		"endColumn": 65,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "extracted code from source method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/cell/TextTransformOperation.java",
+		"startLine": 149,
+		"endLine": 155,
+		"startColumn": 9,
+		"endColumn": 10,
+		"codeElementType": "TRY_STATEMENT",
+		"description": "extracted code from source method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/cell/TextTransformOperation.java",
+		"startLine": 153,
+		"endLine": 155,
+		"startColumn": 11,
+		"endColumn": 10,
+		"codeElementType": "CATCH_CLAUSE",
+		"description": "extracted code from source method declaration",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 44,
+		"endLine": 57,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "extracted method declaration",
+		"codeElement": "public renameExpressionIfNeeded(expression String, baseColumnName Optional<String>, newColumnNames Map<String,String>) : Optional<String>"
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 49,
+		"endLine": 49,
+		"startColumn": 13,
+		"endColumn": 64,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "extracted code to extracted method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 48,
+		"endLine": 56,
+		"startColumn": 9,
+		"endColumn": 10,
+		"codeElementType": "TRY_STATEMENT",
+		"description": "extracted code to extracted method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 54,
+		"endLine": 56,
+		"startColumn": 11,
+		"endColumn": 10,
+		"codeElementType": "CATCH_CLAUSE",
+		"description": "extracted code to extracted method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/cell/TextTransformOperation.java",
+		"startLine": 147,
+		"endLine": 163,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "source method declaration after extraction",
+		"codeElement": "public renameColumns(newColumnNames Map<String,String>) : TextTransformOperation"
+}, {
+		"filePath": "main/src/com/google/refine/operations/cell/TextTransformOperation.java",
+		"startLine": 149,
+		"endLine": 152,
+		"startColumn": 46,
+		"endColumn": 32,
+		"codeElementType": "METHOD_INVOCATION",
+		"description": "extracted method invocation",
+		"codeElement": "ExpressionRenamingUtils.renameExpressionIfNeeded(_expression,Optional.of(_columnName),newColumnNames)"
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 51,
+		"endLine": 51,
+		"startColumn": 17,
+		"endColumn": 48,
+		"codeElementType": "RETURN_STATEMENT",
+		"description": "added statement in extracted method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 53,
+		"endLine": 53,
+		"startColumn": 13,
+		"endColumn": 100,
+		"codeElementType": "RETURN_STATEMENT",
+		"description": "added statement in extracted method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 55,
+		"endLine": 55,
+		"startColumn": 13,
+		"endColumn": 37,
+		"codeElementType": "RETURN_STATEMENT",
+		"description": "added statement in extracted method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 50,
+		"endLine": 52,
+		"startColumn": 87,
+		"endColumn": 14,
+		"codeElementType": "BLOCK",
+		"description": "added statement in extracted method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 50,
+		"endLine": 52,
+		"startColumn": 13,
+		"endColumn": 14,
+		"codeElementType": "IF_STATEMENT",
+		"description": "added statement in extracted method declaration",
+		"codeElement": null
+}]
+},
+{
+	"type": "Change Variable Type",
+	"description": "Change Variable Type e : ParsingException to e : ParsingException|NotImplementedException in method public renameExpressionIfNeeded(expression String, baseColumnName Optional<String>, newColumnNames Map<String,String>) : Optional<String> from class com.google.refine.operations.ExpressionRenamingUtils",
+	"leftSideLocations": [{
+		"filePath": "main/src/com/google/refine/operations/cell/TextTransformOperation.java",
+		"startLine": 153,
+		"endLine": 153,
+		"startColumn": 18,
+		"endColumn": 36,
+		"codeElementType": "SINGLE_VARIABLE_DECLARATION",
+		"description": "original variable declaration",
+		"codeElement": "e : ParsingException"
+}],
+	"rightSideLocations": [{
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 54,
+		"endLine": 54,
+		"startColumn": 18,
+		"endColumn": 62,
+		"codeElementType": "SINGLE_VARIABLE_DECLARATION",
+		"description": "changed-type variable declaration",
+		"codeElement": "e : ParsingException|NotImplementedException"
+}]
+},
+{
+	"type": "Change Variable Type",
+	"description": "Change Variable Type e : ParsingException to e : ParsingException|NotImplementedException in method public renameExpressionIfNeeded(expression String, baseColumnName Optional<String>, newColumnNames Map<String,String>) : Optional<String> from class com.google.refine.operations.ExpressionRenamingUtils",
+	"leftSideLocations": [{
+		"filePath": "main/src/com/google/refine/operations/column/ColumnAdditionByFetchingURLsOperation.java",
+		"startLine": 238,
+		"endLine": 238,
+		"startColumn": 18,
+		"endColumn": 36,
+		"codeElementType": "SINGLE_VARIABLE_DECLARATION",
+		"description": "original variable declaration",
+		"codeElement": "e : ParsingException"
+}],
+	"rightSideLocations": [{
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 54,
+		"endLine": 54,
+		"startColumn": 18,
+		"endColumn": 62,
+		"codeElementType": "SINGLE_VARIABLE_DECLARATION",
+		"description": "changed-type variable declaration",
+		"codeElement": "e : ParsingException|NotImplementedException"
+}]
+},
+{
+	"type": "Change Variable Type",
+	"description": "Change Variable Type e : ParsingException to e : ParsingException|NotImplementedException in method public renameExpressionIfNeeded(expression String, baseColumnName Optional<String>, newColumnNames Map<String,String>) : Optional<String> from class com.google.refine.operations.ExpressionRenamingUtils",
+	"leftSideLocations": [{
+		"filePath": "main/src/com/google/refine/operations/column/ColumnAdditionOperation.java",
+		"startLine": 169,
+		"endLine": 169,
+		"startColumn": 18,
+		"endColumn": 36,
+		"codeElementType": "SINGLE_VARIABLE_DECLARATION",
+		"description": "original variable declaration",
+		"codeElement": "e : ParsingException"
+}],
+	"rightSideLocations": [{
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 54,
+		"endLine": 54,
+		"startColumn": 18,
+		"endColumn": 62,
+		"codeElementType": "SINGLE_VARIABLE_DECLARATION",
+		"description": "changed-type variable declaration",
+		"codeElement": "e : ParsingException|NotImplementedException"
+}]
+},
+{
+	"type": "Extract And Move Method",
+	"description": "Extract And Move Method public renameExpressionIfNeeded(expression String, baseColumnName Optional<String>, newColumnNames Map<String,String>) : Optional<String> extracted from public renameColumns(newColumnNames Map<String,String>) : ColumnAdditionByFetchingURLsOperation in class com.google.refine.operations.column.ColumnAdditionByFetchingURLsOperation & moved to class com.google.refine.operations.ExpressionRenamingUtils",
+	"leftSideLocations": [{
+		"filePath": "main/src/com/google/refine/operations/column/ColumnAdditionByFetchingURLsOperation.java",
+		"startLine": 231,
+		"endLine": 251,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "source method declaration before extraction",
+		"codeElement": "public renameColumns(newColumnNames Map<String,String>) : ColumnAdditionByFetchingURLsOperation"
+}, {
+		"filePath": "main/src/com/google/refine/operations/column/ColumnAdditionByFetchingURLsOperation.java",
+		"startLine": 235,
+		"endLine": 235,
+		"startColumn": 13,
+		"endColumn": 68,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "extracted code from source method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/column/ColumnAdditionByFetchingURLsOperation.java",
+		"startLine": 234,
+		"endLine": 240,
+		"startColumn": 9,
+		"endColumn": 10,
+		"codeElementType": "TRY_STATEMENT",
+		"description": "extracted code from source method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/column/ColumnAdditionByFetchingURLsOperation.java",
+		"startLine": 238,
+		"endLine": 240,
+		"startColumn": 11,
+		"endColumn": 10,
+		"codeElementType": "CATCH_CLAUSE",
+		"description": "extracted code from source method declaration",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 44,
+		"endLine": 57,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "extracted method declaration",
+		"codeElement": "public renameExpressionIfNeeded(expression String, baseColumnName Optional<String>, newColumnNames Map<String,String>) : Optional<String>"
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 49,
+		"endLine": 49,
+		"startColumn": 13,
+		"endColumn": 64,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "extracted code to extracted method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 48,
+		"endLine": 56,
+		"startColumn": 9,
+		"endColumn": 10,
+		"codeElementType": "TRY_STATEMENT",
+		"description": "extracted code to extracted method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 54,
+		"endLine": 56,
+		"startColumn": 11,
+		"endColumn": 10,
+		"codeElementType": "CATCH_CLAUSE",
+		"description": "extracted code to extracted method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/column/ColumnAdditionByFetchingURLsOperation.java",
+		"startLine": 232,
+		"endLine": 251,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "source method declaration after extraction",
+		"codeElement": "public renameColumns(newColumnNames Map<String,String>) : ColumnAdditionByFetchingURLsOperation"
+}, {
+		"filePath": "main/src/com/google/refine/operations/column/ColumnAdditionByFetchingURLsOperation.java",
+		"startLine": 234,
+		"endLine": 237,
+		"startColumn": 46,
+		"endColumn": 32,
+		"codeElementType": "METHOD_INVOCATION",
+		"description": "extracted method invocation",
+		"codeElement": "ExpressionRenamingUtils.renameExpressionIfNeeded(_urlExpression,Optional.of(_baseColumnName),newColumnNames)"
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 51,
+		"endLine": 51,
+		"startColumn": 17,
+		"endColumn": 48,
+		"codeElementType": "RETURN_STATEMENT",
+		"description": "added statement in extracted method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 53,
+		"endLine": 53,
+		"startColumn": 13,
+		"endColumn": 100,
+		"codeElementType": "RETURN_STATEMENT",
+		"description": "added statement in extracted method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 55,
+		"endLine": 55,
+		"startColumn": 13,
+		"endColumn": 37,
+		"codeElementType": "RETURN_STATEMENT",
+		"description": "added statement in extracted method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 50,
+		"endLine": 52,
+		"startColumn": 87,
+		"endColumn": 14,
+		"codeElementType": "BLOCK",
+		"description": "added statement in extracted method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 50,
+		"endLine": 52,
+		"startColumn": 13,
+		"endColumn": 14,
+		"codeElementType": "IF_STATEMENT",
+		"description": "added statement in extracted method declaration",
+		"codeElement": null
+}]
+},
+{
+	"type": "Extract And Move Method",
+	"description": "Extract And Move Method public renameExpressionIfNeeded(expression String, baseColumnName Optional<String>, newColumnNames Map<String,String>) : Optional<String> extracted from public renameColumns(newColumnNames Map<String,String>) : AbstractOperation in class com.google.refine.operations.column.ColumnAdditionOperation & moved to class com.google.refine.operations.ExpressionRenamingUtils",
+	"leftSideLocations": [{
+		"filePath": "main/src/com/google/refine/operations/column/ColumnAdditionOperation.java",
+		"startLine": 162,
+		"endLine": 179,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "source method declaration before extraction",
+		"codeElement": "public renameColumns(newColumnNames Map<String,String>) : AbstractOperation"
+}, {
+		"filePath": "main/src/com/google/refine/operations/column/ColumnAdditionOperation.java",
+		"startLine": 166,
+		"endLine": 166,
+		"startColumn": 13,
+		"endColumn": 65,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "extracted code from source method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/column/ColumnAdditionOperation.java",
+		"startLine": 165,
+		"endLine": 171,
+		"startColumn": 9,
+		"endColumn": 10,
+		"codeElementType": "TRY_STATEMENT",
+		"description": "extracted code from source method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/column/ColumnAdditionOperation.java",
+		"startLine": 169,
+		"endLine": 171,
+		"startColumn": 11,
+		"endColumn": 10,
+		"codeElementType": "CATCH_CLAUSE",
+		"description": "extracted code from source method declaration",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 44,
+		"endLine": 57,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "extracted method declaration",
+		"codeElement": "public renameExpressionIfNeeded(expression String, baseColumnName Optional<String>, newColumnNames Map<String,String>) : Optional<String>"
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 49,
+		"endLine": 49,
+		"startColumn": 13,
+		"endColumn": 64,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "extracted code to extracted method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 48,
+		"endLine": 56,
+		"startColumn": 9,
+		"endColumn": 10,
+		"codeElementType": "TRY_STATEMENT",
+		"description": "extracted code to extracted method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 54,
+		"endLine": 56,
+		"startColumn": 11,
+		"endColumn": 10,
+		"codeElementType": "CATCH_CLAUSE",
+		"description": "extracted code to extracted method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/column/ColumnAdditionOperation.java",
+		"startLine": 163,
+		"endLine": 179,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "source method declaration after extraction",
+		"codeElement": "public renameColumns(newColumnNames Map<String,String>) : AbstractOperation"
+}, {
+		"filePath": "main/src/com/google/refine/operations/column/ColumnAdditionOperation.java",
+		"startLine": 165,
+		"endLine": 168,
+		"startColumn": 46,
+		"endColumn": 32,
+		"codeElementType": "METHOD_INVOCATION",
+		"description": "extracted method invocation",
+		"codeElement": "ExpressionRenamingUtils.renameExpressionIfNeeded(_expression,Optional.of(_baseColumnName),newColumnNames)"
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 51,
+		"endLine": 51,
+		"startColumn": 17,
+		"endColumn": 48,
+		"codeElementType": "RETURN_STATEMENT",
+		"description": "added statement in extracted method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 53,
+		"endLine": 53,
+		"startColumn": 13,
+		"endColumn": 100,
+		"codeElementType": "RETURN_STATEMENT",
+		"description": "added statement in extracted method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 55,
+		"endLine": 55,
+		"startColumn": 13,
+		"endColumn": 37,
+		"codeElementType": "RETURN_STATEMENT",
+		"description": "added statement in extracted method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 50,
+		"endLine": 52,
+		"startColumn": 87,
+		"endColumn": 14,
+		"codeElementType": "BLOCK",
+		"description": "added statement in extracted method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/operations/ExpressionRenamingUtils.java",
+		"startLine": 50,
+		"endLine": 52,
+		"startColumn": 13,
+		"endColumn": 14,
+		"codeElementType": "IF_STATEMENT",
+		"description": "added statement in extracted method declaration",
+		"codeElement": null
+}]
+}
+]
+}]
+}

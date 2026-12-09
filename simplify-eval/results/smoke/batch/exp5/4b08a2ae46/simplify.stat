@@ -1,0 +1,4 @@
+ .../java/com/google/refine/ProjectManager.java     |  3 +-
+ .../refine/model/recon/StandardReconConfig.java    | 45 ++++++++++------------
+ .../model/recon/StandardReconConfigTests.java      | 21 ++--------
+ 3 files changed, 25 insertions(+), 44 deletions(-)

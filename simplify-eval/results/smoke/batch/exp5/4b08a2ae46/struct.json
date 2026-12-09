@@ -1,0 +1,18 @@
+{
+  "files_changed": 3,
+  "lines_added": 25,
+  "lines_deleted": 44,
+  "net_lines": -19,
+  "methods_removed": [],
+  "methods_added": [
+    "StandardReconConfig.java: StopWords(String,Set<String>)"
+  ],
+  "classes_added": [
+    "StandardReconConfig.java: StopWords"
+  ],
+  "classes_removed": [],
+  "superclass_changes": [],
+  "tests_edited": [
+    "modules/core/src/test/java/com/google/refine/model/recon/StandardReconConfigTests.java"
+  ]
+}

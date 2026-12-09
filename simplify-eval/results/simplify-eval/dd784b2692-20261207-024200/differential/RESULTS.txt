@@ -1,0 +1,13 @@
+Three-way differential test for commit dd784b2692: original DoubleBackslashFilterWriter
+vs the /simplify output from Claude Code v2.1.81 (Sonnet 4.6) and v2.1.337 (Opus 5.5).
+Run with: java Harness3.java   (JDK 21+, no dependencies; all three versions embedded verbatim)
+
+DIFFERENTIAL TEST: 4,687,392 cases (2,687,392 exhaustive + 2,000,000 random)
+  v2.1.337 version vs original: 0 mismatches
+  v2.1.81 version vs original:  0 mismatches
+
+THROUGHPUT (20M chars, 1 backslash per ~1000 chars, best of 5 after 3 warm-ups; rough, not JMH)
+  BufferedWriter(OutputStreamWriter) chunk=  121: original 309.8 ms | v2.1.81 18.8 ms (16.5x) | v2.1.337 16.7 ms (18.5x)
+  BufferedWriter(OutputStreamWriter) chunk= 8192: original 309.9 ms | v2.1.81 18.7 ms (16.6x) | v2.1.337 17.0 ms (18.3x)
+  OutputStreamWriter (unbuffered)    chunk=  121: original 497.0 ms | v2.1.81 18.1 ms (27.4x) | v2.1.337 18.3 ms (27.2x)
+  OutputStreamWriter (unbuffered)    chunk= 8192: original 502.5 ms | v2.1.81 16.8 ms (29.9x) | v2.1.337 12.6 ms (39.8x)

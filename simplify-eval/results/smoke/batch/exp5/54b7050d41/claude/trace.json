@@ -1,0 +1,61 @@
+{
+  "claude_code_version": "2.1.337",
+  "model": "claude-opus-5-5",
+  "session_id": "2b13576d-e746-4f0a-bcdd-b851998cbd16",
+  "mcp_servers": [],
+  "outcome": "success",
+  "is_error": false,
+  "num_turns": 1,
+  "minutes": 0.1,
+  "cost_usd": 1.272,
+  "subagents": [
+    {
+      "description": "Reuse review of diff",
+      "report_file": "subagents/1-reuse-review-of-diff.md",
+      "transcript": "subagents/reuse-review-of-diff-aaa127ff90afd549d.jsonl",
+      "preview": "I found no real reuse problems in this diff. The new code doesn't rebuild anything the codebase already has.",
+      "models": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "description": "Simplification review of diff",
+      "report_file": "subagents/2-simplification-review-of-diff.md",
+      "transcript": "subagents/simplification-review-of-diff-a247e8a0450faea3c.jsonl",
+      "preview": "I found five simplification issues, all on lines the diff changed.",
+      "models": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "description": "Efficiency review of diff",
+      "report_file": "subagents/3-efficiency-review-of-diff.md",
+      "transcript": "subagents/efficiency-review-of-diff-aaf57931400d9ba96.jsonl",
+      "preview": "I found five efficiency issues in the changed lines. Nothing here affects correctness, and the changes are mostly sound: moving the `getSpreadsheetVersion()` lookups out of the per-row path is an improvement, and `String.format` only runs when an error is thrown.",
+      "models": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "description": "Altitude review of diff",
+      "report_file": "subagents/4-altitude-review-of-diff.md",
+      "transcript": "subagents/altitude-review-of-diff-a05fd63ffd1495ba1.jsonl",
+      "preview": "I found four altitude issues in this diff.",
+      "models": [
+        "claude-opus-5-5"
+      ]
+    }
+  ],
+  "models_main": [
+    "claude-opus-5-5"
+  ],
+  "models_reviewers": [
+    "claude-opus-5-5"
+  ],
+  "model_warnings": [],
+  "model_notes": [],
+  "tools_main": "Bash x6, Agent x4, Edit x4, Read x2, ScheduleWakeup x1",
+  "tools_sub": "Bash x13, Read x2",
+  "permission_denials": [],
+  "final_summary": "That was the reminder I set earlier, and it's no longer needed. All four agents finished and their fixes are already in the working tree.\n\nThere are four changes. In `XlsExporter`, the column-limit check now runs once per row instead of once per cell, and `getSpreadsheetVersion()` is called once instead of three times. Also in `XlsExporter`, the workbook is now closed in a `finally` block, so an export that fails a limit check doesn't leave temp files behind. In the Cypress test, a misnamed fixture is renamed.\n\nNone of this has been compiled or tested, because the Maven build needed approval and didn't run. Please run `mvn -pl main test` before committing. I set nothing else up to run later."
+}

@@ -1,0 +1,84 @@
+{
+"commits": [
+{
+	"repository": "https://github.com/OpenRefine/OpenRefine.git",
+	"sha1": "54b7050d418e5cdebdfbe1a57c50055ba2f1bacd",
+	"url": "https://github.com/OpenRefine/OpenRefine/commit/54b7050d418e5cdebdfbe1a57c50055ba2f1bacd",
+	"refactorings": [{
+	"type": "Assert Throws",
+	"description": "Assert Throws assertThrows(ExporterException.class,() -> SUT.export(project,options,engine,stream)) in method public test257Columns() : void from class com.google.refine.exporters.XlsExporterTests",
+	"leftSideLocations": [{
+		"filePath": "main/tests/server/src/com/google/refine/exporters/XlsExporterTests.java",
+		"startLine": 155,
+		"endLine": 155,
+		"startColumn": 9,
+		"endColumn": 54,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "original code",
+		"codeElement": "SUT.export(project,options,engine,stream);\n"
+}, {
+		"filePath": "main/tests/server/src/com/google/refine/exporters/XlsExporterTests.java",
+		"startLine": 151,
+		"endLine": 164,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "original method declaration",
+		"codeElement": "public test257Columns() : void"
+}],
+	"rightSideLocations": [{
+		"filePath": "main/tests/server/src/com/google/refine/exporters/XlsExporterTests.java",
+		"startLine": 155,
+		"endLine": 155,
+		"startColumn": 53,
+		"endColumn": 97,
+		"codeElementType": "LAMBDA_EXPRESSION_BODY",
+		"description": "assertThrows code",
+		"codeElement": "SUT.export(project,options,engine,stream)"
+}, {
+		"filePath": "main/tests/server/src/com/google/refine/exporters/XlsExporterTests.java",
+		"startLine": 152,
+		"endLine": 156,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "method declaration with introduced assertThrows",
+		"codeElement": "public test257Columns() : void"
+}]
+},
+{
+	"type": "Extract Superclass",
+	"description": "Extract Superclass com.google.refine.exporters.ExporterException from classes [com.google.refine.exporters.sql.SqlExporterException]",
+	"leftSideLocations": [{
+		"filePath": "main/src/com/google/refine/exporters/sql/SqlExporterException.java",
+		"startLine": 30,
+		"endLine": 42,
+		"startColumn": 0,
+		"endColumn": 2,
+		"codeElementType": "TYPE_DECLARATION",
+		"description": "original sub-type declaration",
+		"codeElement": "com.google.refine.exporters.sql.SqlExporterException"
+}],
+	"rightSideLocations": [{
+		"filePath": "main/src/com/google/refine/exporters/sql/SqlExporterException.java",
+		"startLine": 32,
+		"endLine": 43,
+		"startColumn": 0,
+		"endColumn": 2,
+		"codeElementType": "TYPE_DECLARATION",
+		"description": "sub-type declaration after extraction",
+		"codeElement": "com.google.refine.exporters.sql.SqlExporterException"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/exporters/ExporterException.java",
+		"startLine": 4,
+		"endLine": 14,
+		"startColumn": 0,
+		"endColumn": 2,
+		"codeElementType": "TYPE_DECLARATION",
+		"description": "extracted super-type declaration",
+		"codeElement": "com.google.refine.exporters.ExporterException"
+}]
+}
+]
+}]
+}

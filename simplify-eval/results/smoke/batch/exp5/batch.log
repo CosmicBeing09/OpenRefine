@@ -1,0 +1,73 @@
+=== batch started 2026-12-07 18:46:52 ===
+
+== Batch: 5 commit(s) in OpenRefine ==
+  Targets:      6d8f0c9279 4b08a2ae46 54b7050d41 91edfd4a82 8b578e4d33
+  Claude Code:  2.1.337 (Claude Code), model: claude-opus-5-5, effort: high, MCP: none
+  Limits:       1800s per commit, $5 per commit
+  RefactoringMiner: /Users/moul7361/Desktop/AI-Agents/tool/RefactoringMiner/build/distributions/RefactoringMiner-3.0.11/bin/RefactoringMiner
+  Checks:       lint + unit tests + smoke test
+  Branches:     each /simplify result saved as simplify/<commit>
+  Results:      /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5
+
+== [1/5] 6d8f0c9279 Improve safety of getIntElement() by adding null and bounds checks (#7553) ==
+  FAIL  /simplify exited with code 1 (see 6d8f0c9279/claude/simplify.stderr)
+
+== [2/5] 4b08a2ae46 Fix #7330: Make stop words editable via preferences (#7807) ==
+  FAIL  /simplify exited with code 1 (see 4b08a2ae46/claude/simplify.stderr)
+
+== [3/5] 54b7050d41 Improve exporter error reporting & XLS/XLSX error handling. Fixes #7368 & #352. (#7459) ==
+  FAIL  /simplify exited with code 1 (see 54b7050d41/claude/simplify.stderr)
+
+== [4/5] 91edfd4a82 Avoid name collisions of internal columns when applying recipes (#7236) ==
+=== batch started 2026-12-07 18:49:11 ===
+
+== Batch: 5 commit(s) in OpenRefine ==
+  Targets:      6d8f0c9279 4b08a2ae46 54b7050d41 91edfd4a82 8b578e4d33
+  Claude Code:  2.1.337 (Claude Code), model: claude-opus-5-5, effort: high, MCP: none
+  Limits:       1800s per commit, $5 per commit
+  RefactoringMiner: /Users/moul7361/Desktop/AI-Agents/tool/RefactoringMiner/build/distributions/RefactoringMiner-3.0.11/bin/RefactoringMiner
+  Checks:       lint + unit tests + smoke test
+  Branches:     each /simplify result saved as simplify/<commit>
+  Results:      /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5
+
+== [1/5] 6d8f0c9279 Improve safety of getIntElement() by adding null and bounds checks (#7553) ==
+  OK    /simplify finished in 1m36s
+  OK    Saved as branch simplify/6d8f0c9279
+  OK    2 files changed, 16 insertions(+), 33 deletions(-)
+  Before: lint pass | tests 23 run, 0 failed, 0 errors | smoke 16 passed, 0 failed
+  After:  lint pass | tests 23 run, 0 failed, 0 errors | smoke 16 passed, 0 failed
+  OK    Verdict: preserved
+
+== [2/5] 4b08a2ae46 Fix #7330: Make stop words editable via preferences (#7807) ==
+  OK    /simplify finished in 1m56s
+  OK    Saved as branch simplify/4b08a2ae46
+  OK    3 files changed, 25 insertions(+), 44 deletions(-)
+  Before: lint pass | tests 47 run, 0 failed, 0 errors | smoke 16 passed, 0 failed
+  After:  lint FAIL | tests build failed | smoke 4 passed, 1 failed
+  FAIL  Verdict: REGRESSION, fails lint
+
+== [3/5] 54b7050d41 Improve exporter error reporting & XLS/XLSX error handling. Fixes #7368 & #352. (#7459) ==
+  OK    /simplify finished in 21m10s
+  OK    Saved as branch simplify/54b7050d41
+  OK    2 files changed, 46 insertions(+), 43 deletions(-)
+  Before: lint pass | tests 66 run, 0 failed, 0 errors | smoke 16 passed, 0 failed
+  After:  lint pass | tests 66 run, 0 failed, 0 errors | smoke 16 passed, 0 failed
+  OK    Verdict: preserved
+
+== [4/5] 91edfd4a82 Avoid name collisions of internal columns when applying recipes (#7236) ==
+  OK    /simplify finished in 1m36s
+  OK    Saved as branch simplify/91edfd4a82
+  OK    2 files changed, 21 insertions(+), 20 deletions(-)
+  Before: lint pass | tests 54 run, 5 failed, 0 errors | smoke 16 passed, 0 failed
+  After:  lint FAIL | tests 54 run, 5 failed, 0 errors | smoke 16 passed, 0 failed
+  OK    Verdict: baseline already failing, fails lint
+
+== [5/5] 8b578e4d33 Add generalized support for Apache Compress formats (#7497) Fixes #2741 ==
+  OK    /simplify finished in 2m52s
+  OK    Saved as branch simplify/8b578e4d33
+  OK    2 files changed, 52 insertions(+), 70 deletions(-)
+  Before: lint pass | tests 33 run, 0 failed, 0 errors | smoke 16 passed, 0 failed
+  After:  lint FAIL | tests 33 run, 0 failed, 0 errors | smoke 16 passed, 0 failed
+  OK    Verdict: preserved, fails lint
+
+== Summary ==

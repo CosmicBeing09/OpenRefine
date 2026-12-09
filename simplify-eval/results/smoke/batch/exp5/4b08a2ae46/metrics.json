@@ -1,0 +1,68 @@
+{
+  "commit": "4b08a2ae46bf4aefffee38b6d2f22e37030e94b1",
+  "short": "4b08a2ae46",
+  "subject": "Fix #7330: Make stop words editable via preferences (#7807)",
+  "author": "DeepakJaiswar25",
+  "date": "2026-08-05",
+  "status": "done",
+  "verdict": "REGRESSION, fails lint",
+  "simplify_commit": "1134641a9e54dced403b143a22165aa8eb520fbb",
+  "branch": "simplify/4b08a2ae46",
+  "claude": {
+    "version": "2.1.337",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "main_models": [
+      "claude-opus-5-5"
+    ],
+    "reviewer_models": [
+      "claude-opus-5-5"
+    ],
+    "model_warnings": [],
+    "minutes": 0.9,
+    "cost_usd": 1.167,
+    "turns": 12,
+    "subagents": 4,
+    "permission_denials": 2,
+    "mcp_servers": []
+  },
+  "changes": {
+    "files_changed": 3,
+    "lines_added": 25,
+    "lines_deleted": 44,
+    "net_lines": -19,
+    "methods_removed": [],
+    "methods_added": [
+      "StandardReconConfig.java: StopWords(String,Set<String>)"
+    ],
+    "classes_added": [
+      "StandardReconConfig.java: StopWords"
+    ],
+    "classes_removed": [],
+    "superclass_changes": [],
+    "tests_edited": [
+      "modules/core/src/test/java/com/google/refine/model/recon/StandardReconConfigTests.java"
+    ]
+  },
+  "rm": {
+    "upstream": {
+      "count": 1,
+      "types": "Replace Attribute With Variable x1"
+    },
+    "simplify": {
+      "count": 7,
+      "types": "Inline Variable x3, Change Attribute Access Modifier x2, Change Attribute Type x1, Change Variable Type x1"
+    }
+  },
+  "checks": {
+    "enabled": true,
+    "lint_before": "pass",
+    "lint_after": "FAIL",
+    "tests_before": "47 run, 0 failed, 0 errors",
+    "tests_after": "build failed",
+    "smoke_before": "16 passed, 0 failed",
+    "smoke_after": "4 passed, 1 failed",
+    "modules": "modules/core",
+    "test_filter": "com/google/refine/*Test*.java,com/google/refine/model/recon/*Test*.java,com/google/refine/io/*Test*.java"
+  }
+}

@@ -1,0 +1,110 @@
+diff --git a/main/src/com/google/refine/exporters/CsvExporter.java b/main/src/com/google/refine/exporters/CsvExporter.java
+index 8a6979480..b2521a6a7 100644
+--- a/main/src/com/google/refine/exporters/CsvExporter.java
++++ b/main/src/com/google/refine/exporters/CsvExporter.java
+@@ -33,7 +33,6 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ 
+ package com.google.refine.exporters;
+ 
+-import java.io.FilterWriter;
+ import java.io.IOException;
+ import java.io.Writer;
+ import java.util.List;
+@@ -169,57 +168,51 @@ public class CsvExporter implements WriterExporter {
+      * Filter to work around the fact that the TSV writer doesn't offer a setting to avoid escaping backslashes, so we
+      * collapse doubled backslashes after the fact while leaving {@code \t}, {@code \n}, and {@code \r} alone.
+      */
+-    private static class DoubleBackslashFilterWriter extends FilterWriter {
++    private static class DoubleBackslashFilterWriter extends Writer {
+ 
+-        private boolean pendingBackslash = false;
++        private final Writer out;
++        private boolean pendingBackslash;
+ 
+         private DoubleBackslashFilterWriter(Writer out) {
+-            super(out);
+-        }
+-
+-        @Override
+-        public void write(int c) throws IOException {
+-            writeChar((char) c);
++            this.out = out;
+         }
+ 
++        /**
++         * All other write methods of {@link Writer} delegate here. Runs of characters are passed through in bulk; the
++         * first backslash of each pair is dropped.
++         */
+         @Override
+         public void write(char[] cbuf, int off, int len) throws IOException {
+-            for (int i = off; i < off + len; i++) {
+-                writeChar(cbuf[i]);
+-            }
+-        }
+-
+-        @Override
+-        public void write(String str, int off, int len) throws IOException {
+-            for (int i = off; i < off + len; i++) {
+-                writeChar(str.charAt(i));
++            int end = off + len;
++            int runStart = off;
++            for (int i = off; i < end; i++) {
++                if (cbuf[i] == '\\') {
++                    if (pendingBackslash) {
++                        // second of a pair: keep it as part of the current run
++                        pendingBackslash = false;
++                    } else {
++                        out.write(cbuf, runStart, i - runStart);
++                        pendingBackslash = true;
++                        runStart = i + 1;
++                    }
++                } else if (pendingBackslash) {
++                    // lone backslash, e.g. from an escaped \t, \n, or \r: emit it as-is
++                    flushPendingBackslash();
++                }
+             }
++            out.write(cbuf, runStart, end - runStart);
+         }
+ 
+         @Override
+         public void flush() throws IOException {
+             flushPendingBackslash();
+-            super.flush();
++            out.flush();
+         }
+ 
+         @Override
+         public void close() throws IOException {
+             flushPendingBackslash();
+-            super.close();
+-        }
+-
+-        private void writeChar(char c) throws IOException {
+-            if (c == '\\') {
+-                if (pendingBackslash) {
+-                    out.write('\\');
+-                    pendingBackslash = false;
+-                } else {
+-                    pendingBackslash = true;
+-                }
+-            } else {
+-                flushPendingBackslash();
+-                out.write(c);
+-            }
++            out.close();
+         }
+ 
+         private void flushPendingBackslash() throws IOException {
+diff --git a/main/tests/server/src/com/google/refine/exporters/TsvExporterTests.java b/main/tests/server/src/com/google/refine/exporters/TsvExporterTests.java
+index 82f1c13d4..abf9e42fd 100644
+--- a/main/tests/server/src/com/google/refine/exporters/TsvExporterTests.java
++++ b/main/tests/server/src/com/google/refine/exporters/TsvExporterTests.java
+@@ -164,8 +164,6 @@ public class TsvExporterTests extends RefineTest {
+         when(options.getProperty("options")).thenReturn("{\"lineSeparator\":\"\\\\\"}");
+         CreateGrid(3, 3);
+ 
+-        String testCell = "cell string";
+-        project.rows.get(1).cells.set(1, new Cell(testCell, null));
+         assertThrows(IOException.class, () -> SUT.export(project, options, engine, writer));
+     }
+ 

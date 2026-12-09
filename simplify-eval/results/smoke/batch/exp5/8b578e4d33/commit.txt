@@ -1,0 +1,19 @@
+commit 8b578e4d33b790947182e7b48810aad5b51ff296
+Author: Tom Morris
+Date:   Tue Oct 21 14:34:23 2025 -0400
+
+    Add generalized support for Apache Compress formats (#7497) Fixes #2741
+
+
+ main/tests/data/movies.7z                          | Bin 0 -> 4325 bytes
+ main/tests/data/movies.tar.gz                      | Bin 0 -> 4664 bytes
+ main/tests/data/persons.csv.Z                      |   1 +
+ main/tests/data/persons.csv.lzma                   | Bin 0 -> 65 bytes
+ main/tests/data/persons.csv.xz                     | Bin 0 -> 108 bytes
+ main/tests/data/persons.csv.zst                    | Bin 0 -> 63 bytes
+ .../refine/importing/ImportingUtilitiesTests.java  |  76 +++++++----
+ modules/core/pom.xml                               |  10 ++
+ .../importing/DefaultImportingController.java      |   5 +
+ .../refine/importing/ImportingUtilities.java       | 142 +++++++++++++--------
+ .../com/google/refine/io/FileProjectManager.java   |   7 +-
+ 11 files changed, 161 insertions(+), 80 deletions(-)

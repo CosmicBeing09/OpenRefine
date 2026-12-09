@@ -1,0 +1,18 @@
+commit 3f63cedb4bcc5c28164168187340e29470de9326
+Author: Copilot
+Date:   Thu Sep 3 18:42:35 2026 -0400
+
+    Preserve escaped backslash expressions across all susceptible operations during apply-operations renames (#7776)
+
+
+ .../commands/history/ApplyOperationsCommand.java   |  4 +
+ .../refine/operations/ExpressionRenamingUtils.java | 77 +++++++++++++++++++
+ .../refine/operations/cell/MassEditOperation.java  | 21 +++---
+ .../operations/cell/TextTransformOperation.java    | 14 ++--
+ .../ColumnAdditionByFetchingURLsOperation.java     | 14 ++--
+ .../operations/column/ColumnAdditionOperation.java | 14 ++--
+ .../history/ApplyOperationsCommandTests.java       | 88 ++++++++++++++++++++++
+ .../refine/operations/cell/MassOperationTests.java | 20 +++++
+ ...ColumnAdditionByFetchingURLsOperationTests.java | 36 ++++++++-
+ .../column/ColumnAdditionOperationTests.java       | 44 +++++++++--
+ 10 files changed, 293 insertions(+), 39 deletions(-)

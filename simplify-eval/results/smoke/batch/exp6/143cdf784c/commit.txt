@@ -1,0 +1,10 @@
+commit 143cdf784c09574df9a4d48f1415fc6679ee94cc
+Author: Devansh Patel
+Date:   Wed Sep 9 07:57:34 2026 +0530
+
+    Wikibase: Clean up unused constants and dead code in ItemRequiresScrutinizer (#7895)
+
+
+ .../qa/scrutinizers/ItemRequiresScrutinizer.java      | 19 ++++++-------------
+ .../qa/scrutinizers/ItemRequiresScrutinizerTest.java  |  6 +++++-
+ 2 files changed, 11 insertions(+), 14 deletions(-)

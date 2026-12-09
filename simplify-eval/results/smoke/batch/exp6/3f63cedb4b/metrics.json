@@ -1,0 +1,69 @@
+{
+  "commit": "3f63cedb4bcc5c28164168187340e29470de9326",
+  "short": "3f63cedb4b",
+  "subject": "Preserve escaped backslash expressions across all susceptible operations during apply-operations renames (#7776)",
+  "author": "Copilot",
+  "date": "2026-09-03",
+  "status": "done",
+  "verdict": "preserved",
+  "simplify_commit": "c57d1e253820482e32082f296c23168d7e69eb60",
+  "branch": "simplify/3f63cedb4b",
+  "claude": {
+    "version": "2.1.337",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "main_models": [
+      "claude-opus-5-5"
+    ],
+    "reviewer_models": [
+      "claude-opus-5-5"
+    ],
+    "model_warnings": [],
+    "minutes": 1.1,
+    "cost_usd": 2.015,
+    "turns": 19,
+    "subagents": 4,
+    "permission_denials": 2,
+    "mcp_servers": []
+  },
+  "changes": {
+    "files_changed": 6,
+    "lines_added": 50,
+    "lines_deleted": 82,
+    "net_lines": -32,
+    "methods_removed": [
+      "ExpressionRenamingUtils.java: renameExpressionIfNeeded(String,Optional<String>,Map<String,String>)",
+      "ExpressionRenamingUtils.java: requiresExpressionRename(Evaluable,Optional<String>,Map<String,String>)",
+      "ExpressionRenamingUtils.java: isBaseColumn(String,Optional<String>)",
+      "ExpressionRenamingUtils.java: isNonIdentityRename(String,Map<String,String>)"
+    ],
+    "methods_added": [
+      "ExpressionRenamingUtils.java: renameExpressionIfNeeded(String,String,Map<String,String>)"
+    ],
+    "classes_added": [],
+    "classes_removed": [],
+    "superclass_changes": [],
+    "tests_edited": []
+  },
+  "rm": {
+    "upstream": {
+      "count": 9,
+      "types": "Change Variable Type x6, Extract And Move Method x3"
+    },
+    "simplify": {
+      "count": 3,
+      "types": "Inline Method x1, Rename Variable x1, Change Parameter Type x1"
+    }
+  },
+  "checks": {
+    "enabled": true,
+    "lint_before": "pass",
+    "lint_after": "pass",
+    "tests_before": "215 run, 0 failed, 0 errors",
+    "tests_after": "215 run, 0 failed, 0 errors",
+    "smoke_before": "17 passed, 0 failed",
+    "smoke_after": "17 passed, 0 failed",
+    "modules": "main",
+    "test_filter": "com/google/refine/commands/history/*Test*.java,com/google/refine/operations/*Test*.java,com/google/refine/operations/cell/*Test*.java,com/google/refine/operations/column/*Test*.java"
+  }
+}

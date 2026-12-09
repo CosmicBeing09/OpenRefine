@@ -1,0 +1,65 @@
+diff --git a/extensions/wikibase/src/org/openrefine/wikibase/qa/scrutinizers/ItemRequiresScrutinizer.java b/extensions/wikibase/src/org/openrefine/wikibase/qa/scrutinizers/ItemRequiresScrutinizer.java
+index eb7a91394..3259e20c4 100644
+--- a/extensions/wikibase/src/org/openrefine/wikibase/qa/scrutinizers/ItemRequiresScrutinizer.java
++++ b/extensions/wikibase/src/org/openrefine/wikibase/qa/scrutinizers/ItemRequiresScrutinizer.java
+@@ -25,10 +25,7 @@ public class ItemRequiresScrutinizer extends EditScrutinizer {
+ 
+     public static final String newItemRequireValuesType = "new-item-requires-property-to-have-certain-values";
+     public static final String newItemRequirePropertyType = "new-item-requires-certain-other-statement";
+-    public static final String existingItemRequireValuesType = "existing-item-requires-property-to-have-certain-values";
+-    public static final String existingItemRequirePropertyType = "existing-item-requires-certain-other-statement";
+     public static final String newItemRequireValueswithSuggestedValueType = "new-item-requires-property-to-have-certain-values-with-suggested-value";
+-    public static final String existingItemRequireValueswithSuggestedValueType = "existing-item-requires-property-to-have-certain-values-with-suggested-value";
+ 
+     public String itemRequiresConstraintQid;
+     public String itemRequiresPropertyPid;
+@@ -108,12 +105,10 @@ public class ItemRequiresScrutinizer extends EditScrutinizer {
+                 PropertyIdValue itemRequiresPid = constraint.itemRequiresPid;
+                 List<Value> itemList = constraint.itemList;
+                 if (!propertyIdValueValueMap.containsKey(itemRequiresPid)) {
+-                    QAWarning issue = new QAWarning(update.isNew()
+-                            ? (constraint.itemList.size() == 1 ? newItemRequireValueswithSuggestedValueType : newItemRequirePropertyType)
+-                            : (constraint.itemList.size() == 1 ? existingItemRequireValueswithSuggestedValueType
+-                                    : existingItemRequirePropertyType),
++                    QAWarning issue = new QAWarning(
++                            constraint.itemList.size() == 1 ? newItemRequireValueswithSuggestedValueType : newItemRequirePropertyType,
+                             propertyId.getId() + itemRequiresPid.getId(),
+-                            update.isNew() ? QAWarning.Severity.WARNING : QAWarning.Severity.INFO, 1);
++                            QAWarning.Severity.WARNING, 1);
+                     issue.setProperty("property_entity", propertyId);
+                     issue.setProperty("added_property_entity", itemRequiresPid);
+                     issue.setProperty("example_entity", update.getEntityId());
+@@ -122,12 +117,10 @@ public class ItemRequiresScrutinizer extends EditScrutinizer {
+                     }
+                     addIssue(issue);
+                 } else if (raiseWarning(propertyIdValueValueMap, itemRequiresPid, itemList)) {
+-                    QAWarning issue = new QAWarning(update.isNew()
+-                            ? (constraint.itemList.size() == 1 ? newItemRequireValueswithSuggestedValueType : newItemRequireValuesType)
+-                            : (constraint.itemList.size() == 1 ? existingItemRequireValueswithSuggestedValueType
+-                                    : existingItemRequireValuesType),
++                    QAWarning issue = new QAWarning(
++                            constraint.itemList.size() == 1 ? newItemRequireValueswithSuggestedValueType : newItemRequireValuesType,
+                             propertyId.getId() + itemRequiresPid.getId(),
+-                            update.isNew() ? QAWarning.Severity.WARNING : QAWarning.Severity.INFO, 1);
++                            QAWarning.Severity.WARNING, 1);
+                     issue.setProperty("property_entity", propertyId);
+                     issue.setProperty("added_property_entity", itemRequiresPid);
+                     issue.setProperty("example_entity", update.getEntityId());
+diff --git a/extensions/wikibase/tests/src/org/openrefine/wikibase/qa/scrutinizers/ItemRequiresScrutinizerTest.java b/extensions/wikibase/tests/src/org/openrefine/wikibase/qa/scrutinizers/ItemRequiresScrutinizerTest.java
+index 45739cd45..7ec33bd09 100644
+--- a/extensions/wikibase/tests/src/org/openrefine/wikibase/qa/scrutinizers/ItemRequiresScrutinizerTest.java
++++ b/extensions/wikibase/tests/src/org/openrefine/wikibase/qa/scrutinizers/ItemRequiresScrutinizerTest.java
+@@ -41,8 +41,12 @@ public class ItemRequiresScrutinizerTest extends ScrutinizerTest {
+         return new ItemRequiresScrutinizer();
+     }
+ 
++    /**
++     * Verifies that edits on existing entities do not raise required statement constraint warnings (unlike new entities
++     * which raise warnings when required statements are missing).
++     */
+     @Test
+-    public void testExistingItemTrigger() {
++    public void testExistingItemDoesNotTriggerWarning() {
+         ItemIdValue idA = TestingData.existingId;
+         Snak mainSnak = Datamodel.makeValueSnak(propertyIdValue, itemValue);
+         Statement statement = new StatementImpl("P157", mainSnak, idA);

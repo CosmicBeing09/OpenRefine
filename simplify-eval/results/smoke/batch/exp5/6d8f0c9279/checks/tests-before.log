@@ -1,0 +1,453 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/opt/homebrew/Cellar/maven/3.9.11/libexec/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] Inspecting build with total of 4 modules...
+[INFO] Installing Nexus Staging features:
+[INFO]   ... total of 4 executions of maven-deploy-plugin replaced with nexus-staging-maven-plugin
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] OpenRefine                                                         [pom]
+[INFO] OpenRefine - core                                                  [jar]
+[INFO] OpenRefine - GREL                                                  [jar]
+[INFO] OpenRefine - main                                                  [jar]
+[INFO] 
+[INFO] ---------------------< org.openrefine:openrefine >----------------------
+[INFO] Building OpenRefine 3.10-SNAPSHOT                                  [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ openrefine ---
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ openrefine ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ openrefine ---
+[INFO] Processed 0 files in 00:00.000 (Already Sorted: 0, Needed Sorting: 0)
+[INFO] 
+[INFO] --- jacoco:0.8.14:prepare-agent (prepare-agent) @ openrefine ---
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14.pom (3.5 kB at 10 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/jacoco/org.jacoco.core/0.8.14/org.jacoco.core-0.8.14.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/jacoco/org.jacoco.core/0.8.14/org.jacoco.core-0.8.14.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/jacoco/org.jacoco.core/0.8.14/org.jacoco.core-0.8.14.pom (2.1 kB at 28 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/ow2/asm/asm/9.9/asm-9.9.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9/asm-9.9.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9/asm-9.9.pom (2.4 kB at 12 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/ow2/asm/asm-commons/9.9/asm-commons-9.9.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.9/asm-commons-9.9.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.9/asm-commons-9.9.pom (2.8 kB at 23 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/ow2/asm/asm-tree/9.9/asm-tree-9.9.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm-tree/9.9/asm-tree-9.9.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm-tree/9.9/asm-tree-9.9.pom (2.6 kB at 16 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/jacoco/org.jacoco.report/0.8.14/org.jacoco.report-0.8.14.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/jacoco/org.jacoco.report/0.8.14/org.jacoco.report-0.8.14.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/jacoco/org.jacoco.report/0.8.14/org.jacoco.report-0.8.14.pom (1.9 kB at 16 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/jacoco/org.jacoco.core/0.8.14/org.jacoco.core-0.8.14.jar
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/ow2/asm/asm/9.9/asm-9.9.jar
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/ow2/asm/asm-commons/9.9/asm-commons-9.9.jar
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/ow2/asm/asm-tree/9.9/asm-tree-9.9.jar
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/jacoco/org.jacoco.report/0.8.14/org.jacoco.report-0.8.14.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar (307 kB at 850 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/jacoco/org.jacoco.core/0.8.14/org.jacoco.core-0.8.14.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9/asm-9.9.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.9/asm-commons-9.9.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm-tree/9.9/asm-tree-9.9.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/jacoco/org.jacoco.report/0.8.14/org.jacoco.report-0.8.14.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/jacoco/org.jacoco.core/0.8.14/org.jacoco.core-0.8.14.jar (230 kB at 1.3 MB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.9/asm-commons-9.9.jar (74 kB at 174 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm-tree/9.9/asm-tree-9.9.jar (52 kB at 111 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/jacoco/org.jacoco.report/0.8.14/org.jacoco.report-0.8.14.jar (131 kB at 233 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9/asm-9.9.jar (126 kB at 222 kB/s)
+[INFO] surefireArgs set to -javaagent:/Users/moul7361/.m2/repository/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar=destfile=/Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/target/report/OpenRefine.exec,excludes=org/openrefine/messages/**/*
+[INFO] 
+[INFO] --- jacoco:0.8.14:report (default) @ openrefine ---
+[INFO] Skipping JaCoCo execution due to missing execution data file.
+[INFO] 
+[INFO] --- jacoco:0.8.14:merge (merge) @ openrefine ---
+[INFO] Skipping JaCoCo merge execution due to missing execution data files
+[INFO] 
+[INFO] ------------------------< org.openrefine:core >-------------------------
+[INFO] Building OpenRefine - core 3.10-SNAPSHOT                           [2/4]
+[INFO]   from modules/core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/commons-fileupload/commons-fileupload/1.5/commons-fileupload-1.5.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/commons-fileupload/commons-fileupload/1.5/commons-fileupload-1.5.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/commons-fileupload/commons-fileupload/1.5/commons-fileupload-1.5.pom (16 kB at 153 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/testng/testng/7.11.0/testng-7.11.0.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/testng/testng/7.11.0/testng-7.11.0.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/testng/testng/7.11.0/testng-7.11.0.pom (2.6 kB at 25 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/com/squareup/okhttp3/mockwebserver3/5.3.2/mockwebserver3-5.3.2.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/squareup/okhttp3/mockwebserver3/5.3.2/mockwebserver3-5.3.2.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/squareup/okhttp3/mockwebserver3/5.3.2/mockwebserver3-5.3.2.pom (1.9 kB at 9.1 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/com/squareup/okhttp3/okhttp-jvm/5.3.2/okhttp-jvm-5.3.2.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/squareup/okhttp3/okhttp-jvm/5.3.2/okhttp-jvm-5.3.2.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/squareup/okhttp3/okhttp-jvm/5.3.2/okhttp-jvm-5.3.2.pom (1.9 kB at 23 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/com/squareup/okio/okio-jvm/3.16.4/okio-jvm-3.16.4.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/squareup/okio/okio-jvm/3.16.4/okio-jvm-3.16.4.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/squareup/okio/okio-jvm/3.16.4/okio-jvm-3.16.4.pom (1.7 kB at 22 kB/s)
+[INFO] Artifact org.jetbrains.kotlin:kotlin-stdlib:pom:2.2.20 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [snapshots (https://central.sonatype.com/repository/maven-snapshots/, default, snapshots), jenkins-repo (https://repo.jenkins-ci.org/releases/, default, releases+snapshots), central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.jetbrains.kotlin:kotlin-stdlib:pom:2.2.20 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [snapshots (https://central.sonatype.com/repository/maven-snapshots/, default, snapshots), jenkins-repo (https://repo.jenkins-ci.org/releases/, default, releases+snapshots), central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/jetbrains/kotlin/kotlin-stdlib/2.2.20/kotlin-stdlib-2.2.20.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.2.20/kotlin-stdlib-2.2.20.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.2.20/kotlin-stdlib-2.2.20.pom (0 B at 0 B/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/mockito/mockito-core/5.20.0/mockito-core-5.20.0.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/mockito/mockito-core/5.20.0/mockito-core-5.20.0.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/mockito/mockito-core/5.20.0/mockito-core-5.20.0.pom (2.5 kB at 15 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/apache/logging/log4j/log4j-slf4j2-impl/2.25.2/log4j-slf4j2-impl-2.25.2.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-slf4j2-impl/2.25.2/log4j-slf4j2-impl-2.25.2.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-slf4j2-impl/2.25.2/log4j-slf4j2-impl-2.25.2.pom (5.1 kB at 19 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/commons-fileupload/commons-fileupload/1.5/commons-fileupload-1.5.jar
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/testng/testng/7.11.0/testng-7.11.0.jar
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/com/squareup/okhttp3/mockwebserver3/5.3.2/mockwebserver3-5.3.2.jar
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/jetbrains/kotlin/kotlin-stdlib/2.2.21/kotlin-stdlib-2.2.21.jar
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/com/squareup/okhttp3/okhttp-jvm/5.3.2/okhttp-jvm-5.3.2.jar
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/com/squareup/okio/okio-jvm/3.16.4/okio-jvm-3.16.4.jar
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/mockito/mockito-core/5.20.0/mockito-core-5.20.0.jar
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/apache/logging/log4j/log4j-slf4j2-impl/2.25.2/log4j-slf4j2-impl-2.25.2.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/commons-fileupload/commons-fileupload/1.5/commons-fileupload-1.5.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/commons-fileupload/commons-fileupload/1.5/commons-fileupload-1.5.jar (74 kB at 570 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/testng/testng/7.11.0/testng-7.11.0.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/squareup/okhttp3/mockwebserver3/5.3.2/mockwebserver3-5.3.2.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.2.21/kotlin-stdlib-2.2.21.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/squareup/okhttp3/okhttp-jvm/5.3.2/okhttp-jvm-5.3.2.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/squareup/okio/okio-jvm/3.16.4/okio-jvm-3.16.4.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/squareup/okhttp3/mockwebserver3/5.3.2/mockwebserver3-5.3.2.jar (73 kB at 131 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/squareup/okio/okio-jvm/3.16.4/okio-jvm-3.16.4.jar (383 kB at 690 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/mockito/mockito-core/5.20.0/mockito-core-5.20.0.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-slf4j2-impl/2.25.2/log4j-slf4j2-impl-2.25.2.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-slf4j2-impl/2.25.2/log4j-slf4j2-impl-2.25.2.jar (30 kB at 47 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/squareup/okhttp3/okhttp-jvm/5.3.2/okhttp-jvm-5.3.2.jar (868 kB at 998 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/testng/testng/7.11.0/testng-7.11.0.jar (992 kB at 1.1 MB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/mockito/mockito-core/5.20.0/mockito-core-5.20.0.jar (711 kB at 594 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.2.21/kotlin-stdlib-2.2.21.jar (1.8 MB at 1.3 MB/s)
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ core ---
+[INFO] Deleting /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/core/target
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ core ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ core ---
+[INFO] Processed 270 files in 00:00.574 (Already Sorted: 270, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ core ---
+[INFO] Copying 47 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ core ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 210 source files with javac [debug release 11] to target/classes
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/core/src/main/java/com/google/refine/commands/Command.java: Some input files use or override a deprecated API.
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/core/src/main/java/com/google/refine/commands/Command.java: Recompile with -Xlint:deprecation for details.
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/core/src/main/java/com/google/refine/ProjectMetadata.java: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/core/src/main/java/com/google/refine/ProjectMetadata.java uses unchecked or unsafe operations.
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/core/src/main/java/com/google/refine/ProjectMetadata.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ core ---
+[INFO] Building jar: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/core/target/openrefine-core.jar
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ core ---
+[INFO] Copying 6 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- jacoco:0.8.14:prepare-agent (prepare-agent) @ core ---
+[INFO] surefireArgs set to "-javaagent:/Users/moul7361/.m2/repository/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar=destfile=/Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/core/target/report/OpenRefine - core.exec,excludes=org/openrefine/messages/**/*"
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ core ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 61 source files with javac [debug release 11] to target/test-classes
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/core/src/test/java/com/google/refine/browsing/EngineConfigTests.java: Some input files use or override a deprecated API.
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/core/src/test/java/com/google/refine/browsing/EngineConfigTests.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- jar:3.5.0:test-jar (test-jar) @ core ---
+[INFO] Building jar: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/core/target/openrefine-core-tests.jar
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ core ---
+[INFO] Using auto detected provider org.apache.maven.surefire.testng.TestNGProvider
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/apache/maven/surefire/surefire-testng/3.5.4/surefire-testng-3.5.4.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-testng/3.5.4/surefire-testng-3.5.4.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-testng/3.5.4/surefire-testng-3.5.4.pom (3.9 kB at 23 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/apache/maven/surefire/surefire-providers/3.5.4/surefire-providers-3.5.4.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-providers/3.5.4/surefire-providers-3.5.4.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-providers/3.5.4/surefire-providers-3.5.4.pom (2.5 kB at 31 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/apache/maven/surefire/common-java5/3.5.4/common-java5-3.5.4.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/common-java5/3.5.4/common-java5-3.5.4.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/common-java5/3.5.4/common-java5-3.5.4.pom (3.1 kB at 31 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/apache/maven/surefire/surefire-testng-utils/3.5.4/surefire-testng-utils-3.5.4.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-testng-utils/3.5.4/surefire-testng-utils-3.5.4.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-testng-utils/3.5.4/surefire-testng-utils-3.5.4.pom (3.1 kB at 32 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/apache/maven/surefire/surefire-grouper/3.5.4/surefire-grouper-3.5.4.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-grouper/3.5.4/surefire-grouper-3.5.4.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-grouper/3.5.4/surefire-grouper-3.5.4.pom (3.7 kB at 38 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/apache/maven/surefire/surefire-testng/3.5.4/surefire-testng-3.5.4.jar
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/apache/maven/surefire/common-java5/3.5.4/common-java5-3.5.4.jar
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/apache/maven/surefire/surefire-testng-utils/3.5.4/surefire-testng-utils-3.5.4.jar
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/apache/maven/surefire/surefire-grouper/3.5.4/surefire-grouper-3.5.4.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-testng/3.5.4/surefire-testng-3.5.4.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-testng/3.5.4/surefire-testng-3.5.4.jar (47 kB at 295 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/common-java5/3.5.4/common-java5-3.5.4.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-testng-utils/3.5.4/surefire-testng-utils-3.5.4.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-grouper/3.5.4/surefire-grouper-3.5.4.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/common-java5/3.5.4/common-java5-3.5.4.jar (18 kB at 121 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-testng-utils/3.5.4/surefire-testng-utils-3.5.4.jar (13 kB at 56 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire-grouper/3.5.4/surefire-grouper-3.5.4.jar (41 kB at 125 kB/s)
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running TestSuite
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/moul7361/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.7/byte-buddy-agent-1.17.7.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+WARNING: Use of the three-letter time zone ID "JST" is deprecated and it will be removed in a future release
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.134 s -- in TestSuite
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.14:report (default) @ core ---
+[INFO] Loading execution data file /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/core/target/report/OpenRefine - core.exec
+[INFO] Analyzed bundle 'OpenRefine - core' with 310 classes
+[INFO] 
+[INFO] --- jacoco:0.8.14:merge (merge) @ core ---
+[INFO] Skipping JaCoCo merge execution due to missing execution data files
+[INFO] 
+[INFO] ------------------------< org.openrefine:grel >-------------------------
+[INFO] Building OpenRefine - GREL 3.10-SNAPSHOT                           [3/4]
+[INFO]   from modules/grel/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ grel ---
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ grel ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ grel ---
+[INFO] Processed 209 files in 00:00.134 (Already Sorted: 209, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ grel ---
+[INFO] Copying 186 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ grel ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 147 source files with javac [debug release 11] to target/classes
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/grel/src/main/java/com/google/refine/expr/functions/strings/Chomp.java: Some input files use or override a deprecated API.
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/grel/src/main/java/com/google/refine/expr/functions/strings/Chomp.java: Recompile with -Xlint:deprecation for details.
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/grel/src/main/java/com/google/refine/expr/functions/arrays/Zip.java: Some input files use unchecked or unsafe operations.
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/grel/src/main/java/com/google/refine/expr/functions/arrays/Zip.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ grel ---
+[INFO] Building jar: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/grel/target/openrefine-grel.jar
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ grel ---
+[INFO] skip non existing resourceDirectory /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/grel/src/test/resources
+[INFO] 
+[INFO] --- jacoco:0.8.14:prepare-agent (prepare-agent) @ grel ---
+[INFO] surefireArgs set to "-javaagent:/Users/moul7361/.m2/repository/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar=destfile=/Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/grel/target/report/OpenRefine - GREL.exec,excludes=org/openrefine/messages/**/*"
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ grel ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 66 source files with javac [debug release 11] to target/test-classes
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/grel/src/test/java/com/google/refine/grel/FunctionTests.java: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/grel/src/test/java/com/google/refine/grel/FunctionTests.java uses or overrides a deprecated API.
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/grel/src/test/java/com/google/refine/grel/FunctionTests.java: Recompile with -Xlint:deprecation for details.
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/grel/src/test/java/com/google/refine/expr/functions/CrossTests.java: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/grel/src/test/java/com/google/refine/expr/functions/CrossTests.java uses unchecked or unsafe operations.
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/grel/src/test/java/com/google/refine/expr/functions/CrossTests.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- jar:3.5.0:test-jar (test-jar) @ grel ---
+[INFO] Building jar: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/grel/target/openrefine-grel-tests.jar
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ grel ---
+[INFO] 
+[INFO] --- jacoco:0.8.14:report (default) @ grel ---
+[INFO] Skipping JaCoCo execution due to missing execution data file.
+[INFO] 
+[INFO] --- jacoco:0.8.14:merge (merge) @ grel ---
+[INFO] Skipping JaCoCo merge execution due to missing execution data files
+[INFO] 
+[INFO] ------------------------< org.openrefine:main >-------------------------
+[INFO] Building OpenRefine - main 3.10-SNAPSHOT                           [4/4]
+[INFO]   from main/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/marc4j/marc4j/2.9.6/marc4j-2.9.6.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/marc4j/marc4j/2.9.6/marc4j-2.9.6.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/marc4j/marc4j/2.9.6/marc4j-2.9.6.pom (3.3 kB at 28 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/apache/poi/poi/5.4.1/poi-5.4.1.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/poi/poi/5.4.1/poi-5.4.1.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/poi/poi/5.4.1/poi-5.4.1.pom (3.8 kB at 52 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/apache/poi/poi-ooxml/5.4.1/poi-ooxml-5.4.1.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/poi/poi-ooxml/5.4.1/poi-ooxml-5.4.1.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/poi/poi-ooxml/5.4.1/poi-ooxml-5.4.1.pom (7.2 kB at 74 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/apache/poi/poi-ooxml-lite/5.4.1/poi-ooxml-lite-5.4.1.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/poi/poi-ooxml-lite/5.4.1/poi-ooxml-lite-5.4.1.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/poi/poi-ooxml-lite/5.4.1/poi-ooxml-lite-5.4.1.pom (3.2 kB at 40 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/clojure/clojure/1.12.3/clojure-1.12.3.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/clojure/clojure/1.12.3/clojure-1.12.3.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/clojure/clojure/1.12.3/clojure-1.12.3.pom (10 kB at 98 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/apache/jena/jena-arq/4.10.0/jena-arq-4.10.0.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/jena/jena-arq/4.10.0/jena-arq-4.10.0.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/jena/jena-arq/4.10.0/jena-arq-4.10.0.pom (7.5 kB at 97 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/com/github/jsonld-java/jsonld-java/0.13.4/jsonld-java-0.13.4.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/github/jsonld-java/jsonld-java/0.13.4/jsonld-java-0.13.4.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/github/jsonld-java/jsonld-java/0.13.4/jsonld-java-0.13.4.pom (6.1 kB at 83 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/com/github/jsonld-java/jsonld-java-parent/0.13.4/jsonld-java-parent-0.13.4.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/github/jsonld-java/jsonld-java-parent/0.13.4/jsonld-java-parent-0.13.4.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/github/jsonld-java/jsonld-java-parent/0.13.4/jsonld-java-parent-0.13.4.pom (15 kB at 81 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/com/fasterxml/jackson/jackson-bom/2.11.4/jackson-bom-2.11.4.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-bom/2.11.4/jackson-bom-2.11.4.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-bom/2.11.4/jackson-bom-2.11.4.pom (15 kB at 32 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/apache/httpcomponents/httpclient-cache/4.5.14/httpclient-cache-4.5.14.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpclient-cache/4.5.14/httpclient-cache-4.5.14.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpclient-cache/4.5.14/httpclient-cache-4.5.14.pom (6.6 kB at 50 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/com/apicatalog/titanium-json-ld/1.3.2/titanium-json-ld-1.3.2.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/apicatalog/titanium-json-ld/1.3.2/titanium-json-ld-1.3.2.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/apicatalog/titanium-json-ld/1.3.2/titanium-json-ld-1.3.2.pom (1.6 kB at 15 kB/s)
+[INFO] Artifact com.google.protobuf:protobuf-bom:pom:3.24.3 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [snapshots (https://central.sonatype.com/repository/maven-snapshots/, default, snapshots), jenkins-repo (https://repo.jenkins-ci.org/releases/, default, releases+snapshots), central (https://repo.maven.apache.org/maven2, default, releases), apache.snapshots (https://repository.apache.org/snapshots, default, snapshots)]
+[INFO] Artifact com.google.protobuf:protobuf-bom:pom:3.24.3 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [snapshots (https://central.sonatype.com/repository/maven-snapshots/, default, snapshots), jenkins-repo (https://repo.jenkins-ci.org/releases/, default, releases+snapshots), central (https://repo.maven.apache.org/maven2, default, releases), apache.snapshots (https://repository.apache.org/snapshots, default, snapshots)]
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/com/google/protobuf/protobuf-bom/3.24.3/protobuf-bom-3.24.3.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-bom/3.24.3/protobuf-bom-3.24.3.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-bom/3.24.3/protobuf-bom-3.24.3.pom (0 B at 0 B/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/apache/thrift/libthrift/0.19.0/libthrift-0.19.0.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/thrift/libthrift/0.19.0/libthrift-0.19.0.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/thrift/libthrift/0.19.0/libthrift-0.19.0.pom (2.7 kB at 33 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/com/squareup/okhttp3/mockwebserver/5.3.2/mockwebserver-5.3.2.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/squareup/okhttp3/mockwebserver/5.3.2/mockwebserver-5.3.2.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/squareup/okhttp3/mockwebserver/5.3.2/mockwebserver-5.3.2.pom (2.2 kB at 28 kB/s)
+[INFO] Artifact org.apache.thrift:libthrift:jar:0.19.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [snapshots (https://central.sonatype.com/repository/maven-snapshots/, default, snapshots), jenkins-repo (https://repo.jenkins-ci.org/releases/, default, releases+snapshots), central (https://repo.maven.apache.org/maven2, default, releases), apache.snapshots (https://repository.apache.org/snapshots, default, snapshots)]
+[INFO] Artifact org.apache.thrift:libthrift:jar:0.19.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [snapshots (https://central.sonatype.com/repository/maven-snapshots/, default, snapshots), jenkins-repo (https://repo.jenkins-ci.org/releases/, default, releases+snapshots), central (https://repo.maven.apache.org/maven2, default, releases), apache.snapshots (https://repository.apache.org/snapshots, default, snapshots)]
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/marc4j/marc4j/2.9.6/marc4j-2.9.6.jar
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/apache/poi/poi/5.4.1/poi-5.4.1.jar
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/apache/poi/poi-ooxml/5.4.1/poi-ooxml-5.4.1.jar
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/apache/poi/poi-ooxml-lite/5.4.1/poi-ooxml-lite-5.4.1.jar
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/clojure/clojure/1.12.3/clojure-1.12.3.jar
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/apache/jena/jena-arq/4.10.0/jena-arq-4.10.0.jar
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/com/github/jsonld-java/jsonld-java/0.13.4/jsonld-java-0.13.4.jar
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/apache/thrift/libthrift/0.19.0/libthrift-0.19.0.jar
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/com/apicatalog/titanium-json-ld/1.3.2/titanium-json-ld-1.3.2.jar
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/apache/httpcomponents/httpclient-cache/4.5.14/httpclient-cache-4.5.14.jar
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/com/squareup/okhttp3/mockwebserver/5.3.2/mockwebserver-5.3.2.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/marc4j/marc4j/2.9.6/marc4j-2.9.6.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/marc4j/marc4j/2.9.6/marc4j-2.9.6.jar (583 kB at 1.6 MB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/poi/poi/5.4.1/poi-5.4.1.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/poi/poi-ooxml/5.4.1/poi-ooxml-5.4.1.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/poi/poi-ooxml-lite/5.4.1/poi-ooxml-lite-5.4.1.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/clojure/clojure/1.12.3/clojure-1.12.3.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/jena/jena-arq/4.10.0/jena-arq-4.10.0.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/poi/poi/5.4.1/poi-5.4.1.jar (3.0 MB at 3.8 MB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/github/jsonld-java/jsonld-java/0.13.4/jsonld-java-0.13.4.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/github/jsonld-java/jsonld-java/0.13.4/jsonld-java-0.13.4.jar (3.1 MB at 2.3 MB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpclient-cache/4.5.14/httpclient-cache-4.5.14.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/poi/poi-ooxml/5.4.1/poi-ooxml-5.4.1.jar (2.0 MB at 1.1 MB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/apicatalog/titanium-json-ld/1.3.2/titanium-json-ld-1.3.2.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpclient-cache/4.5.14/httpclient-cache-4.5.14.jar (164 kB at 89 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/thrift/libthrift/0.19.0/libthrift-0.19.0.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/thrift/libthrift/0.19.0/libthrift-0.19.0.jar (0 B at 0 B/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/squareup/okhttp3/mockwebserver/5.3.2/mockwebserver-5.3.2.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/apicatalog/titanium-json-ld/1.3.2/titanium-json-ld-1.3.2.jar (291 kB at 132 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/squareup/okhttp3/mockwebserver/5.3.2/mockwebserver-5.3.2.jar (30 kB at 13 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/poi/poi-ooxml-lite/5.4.1/poi-ooxml-lite-5.4.1.jar (6.0 MB at 1.9 MB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/jena/jena-arq/4.10.0/jena-arq-4.10.0.jar (3.8 MB at 1.1 MB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/clojure/clojure/1.12.3/clojure-1.12.3.jar (4.2 MB at 1.1 MB/s)
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ main ---
+[INFO] Deleting /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/main/target
+[INFO] 
+[INFO] --- git-commit-id:4.9.10:revision (get-the-git-infos) @ main ---
+[INFO] 
+[INFO] --- build-helper:3.6.1:add-source (default) @ main ---
+[INFO] Source directory: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/main/src added.
+[INFO] Source directory: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/main/target/generated-sources added.
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ main ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ main ---
+[INFO] Processed 285 files in 00:00.253 (Already Sorted: 285, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ main ---
+[INFO] Copying 159 resources from src to target/classes
+[INFO] Copying 94 resources from resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ main ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 161 source files with javac [debug release 11] to target/classes
+[WARNING] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/main/src/com/google/refine/importers/SeparatorBasedImporter.java:[191,66] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.Object for a varargs call
+  cast to java.lang.Object[] for a non-varargs call and to suppress this warning
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/main/src/com/google/refine/operations/cell/MassEditOperation.java: Some input files use or override a deprecated API.
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/main/src/com/google/refine/operations/cell/MassEditOperation.java: Recompile with -Xlint:deprecation for details.
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/main/src/com/google/refine/commands/expr/GetExpressionHistoryCommand.java: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/main/src/com/google/refine/commands/expr/GetExpressionHistoryCommand.java uses unchecked or unsafe operations.
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/main/src/com/google/refine/commands/expr/GetExpressionHistoryCommand.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ main ---
+[INFO] Building jar: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/main/webapp/WEB-INF/lib/openrefine-main.jar
+[INFO] 
+[INFO] --- dependency:3.9.0:copy-dependencies (default) @ main ---
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/codehaus/plexus/plexus-archiver/4.10.1/plexus-archiver-4.10.1.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-archiver/4.10.1/plexus-archiver-4.10.1.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-archiver/4.10.1/plexus-archiver-4.10.1.pom (7.0 kB at 30 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/codehaus/plexus/plexus-i18n/1.0.0/plexus-i18n-1.0.0.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-i18n/1.0.0/plexus-i18n-1.0.0.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-i18n/1.0.0/plexus-i18n-1.0.0.pom (2.8 kB at 27 kB/s)
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/codehaus/plexus/plexus-archiver/4.10.1/plexus-archiver-4.10.1.jar
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/apache/commons/commons-lang3/3.19.0/commons-lang3-3.19.0.jar
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/codehaus/plexus/plexus-i18n/1.0.0/plexus-i18n-1.0.0.jar
+[INFO] Downloading from jenkins-repo: https://repo.jenkins-ci.org/releases/org/apache/maven/resolver/maven-resolver-util/1.9.24/maven-resolver-util-1.9.24.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-archiver/4.10.1/plexus-archiver-4.10.1.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-archiver/4.10.1/plexus-archiver-4.10.1.jar (230 kB at 1.1 MB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.19.0/commons-lang3-3.19.0.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-i18n/1.0.0/plexus-i18n-1.0.0.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver-util/1.9.24/maven-resolver-util-1.9.24.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-i18n/1.0.0/plexus-i18n-1.0.0.jar (10 kB at 87 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/resolver/maven-resolver-util/1.9.24/maven-resolver-util-1.9.24.jar (196 kB at 895 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.19.0/commons-lang3-3.19.0.jar (709 kB at 1.7 MB/s)
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ main ---
+[INFO] Copying 54 resources from tests/data to target/test-classes
+[INFO] 
+[INFO] --- jacoco:0.8.14:prepare-agent (prepare-agent) @ main ---
+[INFO] surefireArgs set to "-javaagent:/Users/moul7361/.m2/repository/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar=destfile=/Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/main/target/report/OpenRefine - main.exec,excludes=org/marc4j/converter/impl/*CodeTableGenerated*:com/google/refine/clustering/binning/Metaphone3.class"
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ main ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 126 source files with javac [debug release 11] to target/test-classes
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/main/tests/server/src/com/google/refine/commands/cell/EditOneCellCommandTests.java: Some input files use or override a deprecated API.
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/main/tests/server/src/com/google/refine/commands/cell/EditOneCellCommandTests.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ main ---
+[INFO] Using auto detected provider org.apache.maven.surefire.testng.TestNGProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.google.refine.util.JSONUtilitiesTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.351 s -- in com.google.refine.util.JSONUtilitiesTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.14:report (default) @ main ---
+[INFO] Loading execution data file /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/main/target/report/OpenRefine - main.exec
+[INFO] Analyzed bundle 'OpenRefine - main' with 269 classes
+[INFO] 
+[INFO] --- jacoco:0.8.14:merge (merge) @ main ---
+[INFO] Loading execution data file /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/main/target/report/OpenRefine - main.exec
+[INFO] Writing merged execution data to /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/main/target/report/jacoco-merged.exec
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for OpenRefine 3.10-SNAPSHOT:
+[INFO] 
+[INFO] OpenRefine ......................................... SUCCESS [  4.412 s]
+[INFO] OpenRefine - core .................................. SUCCESS [ 11.241 s]
+[INFO] OpenRefine - GREL .................................. SUCCESS [  0.983 s]
+[INFO] OpenRefine - main .................................. SUCCESS [ 14.208 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  31.191 s
+[INFO] Finished at: 2026-12-07T18:51:47-07:00
+[INFO] ------------------------------------------------------------------------

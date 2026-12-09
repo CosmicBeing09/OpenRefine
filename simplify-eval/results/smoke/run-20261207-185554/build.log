@@ -1,0 +1,134 @@
+Using refine.ini for configuration
+Using NPM version 11.6.0
+
+> postinstall
+> node copy-dependencies.js
+
+node_modules/tablesorter/dist/js/jquery.tablesorter.js was copied to modules/core/3rdparty/tablesorter/jquery.tablesorter.js
+node_modules/tablesorter/dist/css/theme.blue.css was copied to modules/core/3rdparty/tablesorter/theme.blue.css
+node_modules/underscore/underscore.js was copied to modules/core/3rdparty/underscore.js
+node_modules/js-cookie/dist/js.cookie.js was copied to modules/core/3rdparty/js.cookie.js
+node_modules/jquery-migrate/dist/jquery-migrate.js was copied to modules/core/3rdparty/jquery-migrate.js
+node_modules/jquery/dist/jquery.js was copied to modules/core/3rdparty/jquery.js
+node_modules/select2/dist/css/select2.css was copied to modules/core/3rdparty/select2/select2.css
+node_modules/select2/dist/js/select2.js was copied to modules/core/3rdparty/select2/select2.js
+node_modules/@wikimedia/jquery.i18n/libs/CLDRPluralRuleParser/src/CLDRPluralRuleParser.js was copied to modules/core/3rdparty/jquery.i18n/CLDRPluralRuleParser.js
+node_modules/@wikimedia/jquery.i18n/src/languages/bs.js was copied to modules/core/3rdparty/jquery.i18n/languages/bs.js
+node_modules/@wikimedia/jquery.i18n/src/languages/dsb.js was copied to modules/core/3rdparty/jquery.i18n/languages/dsb.js
+node_modules/@wikimedia/jquery.i18n/src/languages/fi.js was copied to modules/core/3rdparty/jquery.i18n/languages/fi.js
+node_modules/@wikimedia/jquery.i18n/src/languages/ga.js was copied to modules/core/3rdparty/jquery.i18n/languages/ga.js
+node_modules/@wikimedia/jquery.i18n/src/languages/he.js was copied to modules/core/3rdparty/jquery.i18n/languages/he.js
+node_modules/@wikimedia/jquery.i18n/src/languages/hsb.js was copied to modules/core/3rdparty/jquery.i18n/languages/hsb.js
+node_modules/@wikimedia/jquery.i18n/src/languages/hu.js was copied to modules/core/3rdparty/jquery.i18n/languages/hu.js
+node_modules/@wikimedia/jquery.i18n/src/languages/hy.js was copied to modules/core/3rdparty/jquery.i18n/languages/hy.js
+node_modules/@wikimedia/jquery.i18n/src/languages/la.js was copied to modules/core/3rdparty/jquery.i18n/languages/la.js
+node_modules/@wikimedia/jquery.i18n/src/languages/ml.js was copied to modules/core/3rdparty/jquery.i18n/languages/ml.js
+node_modules/@wikimedia/jquery.i18n/src/languages/os.js was copied to modules/core/3rdparty/jquery.i18n/languages/os.js
+node_modules/@wikimedia/jquery.i18n/src/languages/ru.js was copied to modules/core/3rdparty/jquery.i18n/languages/ru.js
+node_modules/@wikimedia/jquery.i18n/src/languages/sl.js was copied to modules/core/3rdparty/jquery.i18n/languages/sl.js
+node_modules/@wikimedia/jquery.i18n/src/languages/uk.js was copied to modules/core/3rdparty/jquery.i18n/languages/uk.js
+node_modules/@wikimedia/jquery.i18n/src/jquery.i18n.emitter.bidi.js was copied to modules/core/3rdparty/jquery.i18n/jquery.i18n.emitter.bidi.js
+node_modules/@wikimedia/jquery.i18n/src/jquery.i18n.emitter.js was copied to modules/core/3rdparty/jquery.i18n/jquery.i18n.emitter.js
+node_modules/@wikimedia/jquery.i18n/src/jquery.i18n.fallbacks.js was copied to modules/core/3rdparty/jquery.i18n/jquery.i18n.fallbacks.js
+node_modules/@wikimedia/jquery.i18n/src/jquery.i18n.js was copied to modules/core/3rdparty/jquery.i18n/jquery.i18n.js
+node_modules/@wikimedia/jquery.i18n/src/jquery.i18n.language.js was copied to modules/core/3rdparty/jquery.i18n/jquery.i18n.language.js
+node_modules/@wikimedia/jquery.i18n/src/jquery.i18n.messagestore.js was copied to modules/core/3rdparty/jquery.i18n/jquery.i18n.messagestore.js
+node_modules/@wikimedia/jquery.i18n/src/jquery.i18n.parser.js was copied to modules/core/3rdparty/jquery.i18n/jquery.i18n.parser.js
+node_modules/jquery-ui/dist/jquery-ui.js was copied to modules/core/3rdparty/jquery-ui/jquery-ui.js
+node_modules/jquery-ui/dist/jquery-ui.min.js was copied to modules/core/3rdparty/jquery-ui/jquery-ui.min.js
+node_modules/jquery-ui/dist/themes/ui-lightness/jquery-ui.css was copied to modules/core/3rdparty/jquery-ui/css/ui-lightness/jquery-ui.css
+node_modules/jquery-ui/dist/themes/ui-lightness/jquery-ui.min.css was copied to modules/core/3rdparty/jquery-ui/css/ui-lightness/jquery-ui.min.css
+node_modules/jquery-ui/dist/themes/ui-lightness/theme.css was copied to modules/core/3rdparty/jquery-ui/css/ui-lightness/theme.css
+node_modules/jquery-ui/dist/themes/ui-lightness/images/ui-bg_diagonals-thick_18_b81900_40x40.png was copied to modules/core/3rdparty/jquery-ui/css/ui-lightness/images/ui-bg_diagonals-thick_18_b81900_40x40.png
+node_modules/jquery-ui/dist/themes/ui-lightness/images/ui-bg_diagonals-thick_20_666666_40x40.png was copied to modules/core/3rdparty/jquery-ui/css/ui-lightness/images/ui-bg_diagonals-thick_20_666666_40x40.png
+node_modules/jquery-ui/dist/themes/ui-lightness/images/ui-bg_glass_100_f6f6f6_1x400.png was copied to modules/core/3rdparty/jquery-ui/css/ui-lightness/images/ui-bg_glass_100_f6f6f6_1x400.png
+node_modules/jquery-ui/dist/themes/ui-lightness/images/ui-bg_glass_100_fdf5ce_1x400.png was copied to modules/core/3rdparty/jquery-ui/css/ui-lightness/images/ui-bg_glass_100_fdf5ce_1x400.png
+node_modules/jquery-ui/dist/themes/ui-lightness/images/ui-bg_glass_65_ffffff_1x400.png was copied to modules/core/3rdparty/jquery-ui/css/ui-lightness/images/ui-bg_glass_65_ffffff_1x400.png
+node_modules/jquery-ui/dist/themes/ui-lightness/images/ui-bg_gloss-wave_35_f6a828_500x100.png was copied to modules/core/3rdparty/jquery-ui/css/ui-lightness/images/ui-bg_gloss-wave_35_f6a828_500x100.png
+node_modules/jquery-ui/dist/themes/ui-lightness/images/ui-bg_highlight-soft_100_eeeeee_1x100.png was copied to modules/core/3rdparty/jquery-ui/css/ui-lightness/images/ui-bg_highlight-soft_100_eeeeee_1x100.png
+node_modules/jquery-ui/dist/themes/ui-lightness/images/ui-bg_highlight-soft_75_ffe45c_1x100.png was copied to modules/core/3rdparty/jquery-ui/css/ui-lightness/images/ui-bg_highlight-soft_75_ffe45c_1x100.png
+node_modules/jquery-ui/dist/themes/ui-lightness/images/ui-icons_222222_256x240.png was copied to modules/core/3rdparty/jquery-ui/css/ui-lightness/images/ui-icons_222222_256x240.png
+node_modules/jquery-ui/dist/themes/ui-lightness/images/ui-icons_228ef1_256x240.png was copied to modules/core/3rdparty/jquery-ui/css/ui-lightness/images/ui-icons_228ef1_256x240.png
+node_modules/jquery-ui/dist/themes/ui-lightness/images/ui-icons_ef8c08_256x240.png was copied to modules/core/3rdparty/jquery-ui/css/ui-lightness/images/ui-icons_ef8c08_256x240.png
+node_modules/jquery-ui/dist/themes/ui-lightness/images/ui-icons_ffd27a_256x240.png was copied to modules/core/3rdparty/jquery-ui/css/ui-lightness/images/ui-icons_ffd27a_256x240.png
+node_modules/jquery-ui/dist/themes/ui-lightness/images/ui-icons_ffffff_256x240.png was copied to modules/core/3rdparty/jquery-ui/css/ui-lightness/images/ui-icons_ffffff_256x240.png
+
+up to date, audited 9 packages in 789ms
+
+found 0 vulnerabilities
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/opt/homebrew/Cellar/maven/3.9.11/libexec/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] Inspecting build with total of 12 modules...
+[INFO] Installing Nexus Staging features:
+[INFO]   ... total of 12 executions of maven-deploy-plugin replaced with nexus-staging-maven-plugin
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] OpenRefine                                                         [pom]
+[INFO] OpenRefine - core                                                  [jar]
+[INFO] OpenRefine - GREL                                                  [jar]
+[INFO] OpenRefine - main                                                  [jar]
+[INFO] OpenRefine - server                                                [jar]
+[INFO] OpenRefine - extensions                                            [pom]
+[INFO] OpenRefine - Jython extension                                      [jar]
+[INFO] OpenRefine - Wikibase extension                                    [jar]
+[INFO] OpenRefine - Database extension                                    [jar]
+[INFO] OpenRefine - PC-axis extension                                     [jar]
+[INFO] OpenRefine - packaging                                             [pom]
+[INFO] OpenRefine Java JMH benchmarks                                     [jar]
+[INFO] 
+[INFO] ---------------------< org.openrefine:openrefine >----------------------
+[INFO] Building OpenRefine 3.10-SNAPSHOT                                 [1/12]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ openrefine ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ openrefine ---
+[INFO] Processed 0 files in 00:00.000 (Already Sorted: 0, Needed Sorting: 0)
+[INFO] 
+[INFO] ------------------------< org.openrefine:core >-------------------------
+[INFO] Building OpenRefine - core 3.10-SNAPSHOT                          [2/12]
+[INFO]   from modules/core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ core ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ core ---
+(line 749,col 5) Record Declarations are not supported.
+[INFO] Processed 271 files in 00:00.467 (Already Sorted: 271, Needed Sorting: 0)
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for OpenRefine 3.10-SNAPSHOT:
+[INFO] 
+[INFO] OpenRefine ......................................... SUCCESS [  0.176 s]
+[INFO] OpenRefine - core .................................. FAILURE [  0.489 s]
+[INFO] OpenRefine - GREL .................................. SKIPPED
+[INFO] OpenRefine - main .................................. SKIPPED
+[INFO] OpenRefine - server ................................ SKIPPED
+[INFO] OpenRefine - extensions ............................ SKIPPED
+[INFO] OpenRefine - Jython extension ...................... SKIPPED
+[INFO] OpenRefine - Wikibase extension .................... SKIPPED
+[INFO] OpenRefine - Database extension .................... SKIPPED
+[INFO] OpenRefine - PC-axis extension ..................... SKIPPED
+[INFO] OpenRefine - packaging ............................. SKIPPED
+[INFO] OpenRefine Java JMH benchmarks ..................... SKIPPED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.965 s
+[INFO] Finished at: 2026-12-07T18:55:57-07:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal net.revelc.code:impsort-maven-plugin:1.9.0:sort (sort-imports) on project core: Error reading file /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/4b08a2ae46-185258/modules/core/src/main/java/com/google/refine/model/recon/StandardReconConfig.java: file: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/4b08a2ae46-185258/modules/core/src/main/java/com/google/refine/model/recon/StandardReconConfig.java; reason: the Java file contained parse errors -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :core
+Error: Error while running maven task 'process-resources'

@@ -1,0 +1,33 @@
+{
+"commits": [
+{
+	"repository": "https://github.com/OpenRefine/OpenRefine.git",
+	"sha1": "dd784b269218bc2feef0c9c2ebe2292f28d0cf0c",
+	"url": "https://github.com/OpenRefine/OpenRefine/commit/dd784b269218bc2feef0c9c2ebe2292f28d0cf0c",
+	"refactorings": [{
+	"type": "Rename Method",
+	"description": "Rename Method public exportTsvWithComma() : void renamed to public exportTsvWithTab() : void in class com.google.refine.exporters.TsvExporterTests",
+	"leftSideLocations": [{
+		"filePath": "main/tests/server/src/com/google/refine/exporters/TsvExporterTests.java",
+		"startLine": 133,
+		"endLine": 144,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "original method declaration",
+		"codeElement": "public exportTsvWithComma() : void"
+}],
+	"rightSideLocations": [{
+		"filePath": "main/tests/server/src/com/google/refine/exporters/TsvExporterTests.java",
+		"startLine": 134,
+		"endLine": 145,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "renamed method declaration",
+		"codeElement": "public exportTsvWithTab() : void"
+}]
+}
+]
+}]
+}

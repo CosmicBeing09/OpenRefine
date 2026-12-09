@@ -1,0 +1,288 @@
+{
+"commits": [
+{
+	"repository": "https://github.com/OpenRefine/OpenRefine.git",
+	"sha1": "a4e1d3c95acc9f103f196610cb72cfdc427883ad",
+	"url": "https://github.com/OpenRefine/OpenRefine/commit/a4e1d3c95acc9f103f196610cb72cfdc427883ad",
+	"refactorings": [{
+	"type": "Extract Variable",
+	"description": "Extract Variable escapeChar : char in method public export(project Project, params Properties, engine Engine, writer Writer) : void from class com.google.refine.exporters.CsvExporter",
+	"leftSideLocations": [{
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 113,
+		"endLine": 113,
+		"startColumn": 17,
+		"endColumn": 96,
+		"codeElementType": "IF_STATEMENT_CONDITION",
+		"description": "statement with the initializer of the extracted variable",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 112,
+		"endLine": 112,
+		"startColumn": 18,
+		"endColumn": 70,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "extracted variable declaration",
+		"codeElement": "escapeChar : char"
+}, {
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 112,
+		"endLine": 112,
+		"startColumn": 13,
+		"endColumn": 71,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "statement with the name of the extracted variable",
+		"codeElement": null
+}]
+},
+{
+	"type": "Inline Method",
+	"description": "Inline Method private writeChar(c char) : void inlined to public write(cbuf char[], off int, len int) : void in class com.google.refine.exporters.CsvExporter.DoubleBackslashFilterWriter",
+	"leftSideLocations": [{
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 211,
+		"endLine": 223,
+		"startColumn": 9,
+		"endColumn": 10,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "inlined method declaration",
+		"codeElement": "private writeChar(c char) : void"
+}, {
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 214,
+		"endLine": 214,
+		"startColumn": 21,
+		"endColumn": 37,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "inlined code from inlined method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 220,
+		"endLine": 220,
+		"startColumn": 17,
+		"endColumn": 41,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "inlined code from inlined method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 215,
+		"endLine": 215,
+		"startColumn": 21,
+		"endColumn": 46,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "inlined code from inlined method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 221,
+		"endLine": 221,
+		"startColumn": 17,
+		"endColumn": 30,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "inlined code from inlined method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 213,
+		"endLine": 218,
+		"startColumn": 17,
+		"endColumn": 18,
+		"codeElementType": "IF_STATEMENT",
+		"description": "inlined code from inlined method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 212,
+		"endLine": 222,
+		"startColumn": 13,
+		"endColumn": 14,
+		"codeElementType": "IF_STATEMENT",
+		"description": "inlined code from inlined method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 213,
+		"endLine": 216,
+		"startColumn": 39,
+		"endColumn": 18,
+		"codeElementType": "BLOCK",
+		"description": "inlined code from inlined method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 212,
+		"endLine": 219,
+		"startColumn": 28,
+		"endColumn": 14,
+		"codeElementType": "BLOCK",
+		"description": "inlined code from inlined method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 185,
+		"endLine": 190,
+		"startColumn": 9,
+		"endColumn": 10,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "target method declaration before inline",
+		"codeElement": "public write(cbuf char[], off int, len int) : void"
+}, {
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 188,
+		"endLine": 188,
+		"startColumn": 17,
+		"endColumn": 35,
+		"codeElementType": "METHOD_INVOCATION",
+		"description": "inlined method invocation",
+		"codeElement": "writeChar(cbuf[i])"
+}, {
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 217,
+		"endLine": 217,
+		"startColumn": 21,
+		"endColumn": 45,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "deleted statement in inlined method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 216,
+		"endLine": 218,
+		"startColumn": 24,
+		"endColumn": 18,
+		"codeElementType": "BLOCK",
+		"description": "deleted statement in inlined method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 219,
+		"endLine": 222,
+		"startColumn": 20,
+		"endColumn": 14,
+		"codeElementType": "BLOCK",
+		"description": "deleted statement in inlined method declaration",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 192,
+		"endLine": 213,
+		"startColumn": 9,
+		"endColumn": 10,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "target method declaration after inline",
+		"codeElement": "public write(cbuf char[], off int, len int) : void"
+}, {
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 205,
+		"endLine": 205,
+		"startColumn": 25,
+		"endColumn": 41,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "inlined code in target method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 209,
+		"endLine": 209,
+		"startColumn": 21,
+		"endColumn": 45,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "inlined code in target method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 203,
+		"endLine": 203,
+		"startColumn": 21,
+		"endColumn": 58,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "inlined code in target method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 201,
+		"endLine": 201,
+		"startColumn": 21,
+		"endColumn": 61,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "inlined code in target method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 207,
+		"endLine": 210,
+		"startColumn": 24,
+		"endColumn": 18,
+		"codeElementType": "IF_STATEMENT",
+		"description": "inlined code in target method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 200,
+		"endLine": 210,
+		"startColumn": 17,
+		"endColumn": 18,
+		"codeElementType": "IF_STATEMENT",
+		"description": "inlined code in target method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 207,
+		"endLine": 210,
+		"startColumn": 46,
+		"endColumn": 18,
+		"codeElementType": "BLOCK",
+		"description": "inlined code in target method declaration",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 200,
+		"endLine": 207,
+		"startColumn": 38,
+		"endColumn": 18,
+		"codeElementType": "BLOCK",
+		"description": "inlined code in target method declaration",
+		"codeElement": null
+}]
+},
+{
+	"type": "Extract Variable",
+	"description": "Extract Variable end : int in method public write(cbuf char[], off int, len int) : void from class com.google.refine.exporters.CsvExporter.DoubleBackslashFilterWriter",
+	"leftSideLocations": [{
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 187,
+		"endLine": 189,
+		"startColumn": 13,
+		"endColumn": 14,
+		"codeElementType": "FOR_STATEMENT",
+		"description": "statement with the initializer of the extracted variable",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 197,
+		"endLine": 197,
+		"startColumn": 17,
+		"endColumn": 32,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "extracted variable declaration",
+		"codeElement": "end : int"
+}, {
+		"filePath": "main/src/com/google/refine/exporters/CsvExporter.java",
+		"startLine": 199,
+		"endLine": 211,
+		"startColumn": 13,
+		"endColumn": 14,
+		"codeElementType": "FOR_STATEMENT",
+		"description": "statement with the name of the extracted variable",
+		"codeElement": null
+}]
+}
+]
+}]
+}

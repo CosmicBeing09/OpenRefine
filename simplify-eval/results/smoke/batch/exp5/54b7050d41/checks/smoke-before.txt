@@ -1,0 +1,38 @@
+
+== Preflight ==
+        Repo:   /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/54b7050d41-185558
+        Commit: 54b7050d4
+  PASS  Java 25.0.1 (/Users/moul7361/Library/Java/JavaVirtualMachines/openjdk-25.0.1/Contents/Home/bin/java)
+  PASS  Apache Maven 3.9.11 (/opt/homebrew/bin/mvn)
+  PASS  Node v24.9.0 / npm 11.6.0
+  PASS  Port 3333 is free
+
+== Build (./refine build); the first run can take several minutes ==
+  PASS  Build succeeded in 21s
+  PASS  Compiled server classes present
+
+== Start server at http://127.0.0.1:3333 (throwaway data directory) ==
+        Data dir: /var/folders/3x/tkgtdqtn2zgc266m0pv63yyc0000gp/T//openrefine-smoke-data.0saz6b
+  PASS  Server is up after 2s
+
+== HTTP API checks ==
+  PASS  Home page loads (GET /)
+  PASS  Version endpoint reports 3.10-SNAPSHOT [TRUNK]
+  PASS  CSRF token issued
+  PASS  Project created from CSV upload (id 2567524130722)
+  PASS  Project metadata readable (name 'smoke-test')
+  PASS  Rows read back (3 rows)
+  PASS  GREL transform applied (value.toUppercase() on 'name')
+  PASS  CSV export matches (header plus transformed rows)
+  PASS  Project deleted
+
+== Server log ==
+  WARN  4 line(s) mention an exception in server.log; first few:
+        | 2026-12-08T02:18:03.011728Z main ERROR Could not create plugin of type class org.apache.logging.log4j.core.appender.ConsoleAppender for element Console: java.lang.NullPointerException: Cannot invoke "org.apache.logging.log4j.core.config.plugins.util.PluginType.getElementName()" because "childType" is null
+        | java.lang.NullPointerException: Cannot invoke "org.apache.logging.log4j.core.config.plugins.util.PluginType.getElementName()" because "childType" is null
+        | 2026-12-08T02:18:03.012733Z main ERROR Unable to invoke factory method in class org.apache.logging.log4j.core.appender.ConsoleAppender for element Console: java.lang.IllegalStateException: No factory method found for class org.apache.logging.log4j.core.appender.ConsoleAppender
+        | java.lang.IllegalStateException: No factory method found for class org.apache.logging.log4j.core.appender.ConsoleAppender
+
+== Summary ==
+        16 passed, 0 failed, 1 warnings
+        Logs: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/run-20261207-191740

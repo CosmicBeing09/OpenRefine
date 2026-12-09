@@ -1,0 +1,504 @@
+{
+"commits": [
+{
+	"repository": "https://github.com/OpenRefine/OpenRefine.git",
+	"sha1": "06b7d8cc5bdb637c4777b6bff25766b891212f21",
+	"url": "https://github.com/OpenRefine/OpenRefine/commit/06b7d8cc5bdb637c4777b6bff25766b891212f21",
+	"refactorings": [{
+	"type": "Rename Method",
+	"description": "Rename Method private explode7zip(rawDataDir File, archiveFileRecord ObjectNode, fileRecords ArrayNode, progress Progress, fc FileChannel) : void renamed to private explodeRandomAccessArchive(rawDataDir File, archiveFileRecord ObjectNode, fileRecords ArrayNode, progress Progress, entries Iterable<E>, openEntry IOFunction<E,InputStream>) : void in class com.google.refine.importing.ImportingUtilities",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 843,
+		"endLine": 859,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "original method declaration",
+		"codeElement": "private explode7zip(rawDataDir File, archiveFileRecord ObjectNode, fileRecords ArrayNode, progress Progress, fc FileChannel) : void"
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 819,
+		"endLine": 837,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "renamed method declaration",
+		"codeElement": "private explodeRandomAccessArchive(rawDataDir File, archiveFileRecord ObjectNode, fileRecords ArrayNode, progress Progress, entries Iterable<E>, openEntry IOFunction<E,InputStream>) : void"
+}]
+},
+{
+	"type": "Rename Method",
+	"description": "Rename Method private explodeArchiveFromInputStream(rawDataDir File, archiveFileRecord ObjectNode, fileRecords ArrayNode, progress Progress, archiveInputStream ArchiveInputStream) : void renamed to private explodeArchiveStream(rawDataDir File, archiveFileRecord ObjectNode, fileRecords ArrayNode, progress Progress, format String, in InputStream) : void in class com.google.refine.importing.ImportingUtilities",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 861,
+		"endLine": 871,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "original method declaration",
+		"codeElement": "private explodeArchiveFromInputStream(rawDataDir File, archiveFileRecord ObjectNode, fileRecords ArrayNode, progress Progress, archiveInputStream ArchiveInputStream) : void"
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 839,
+		"endLine": 854,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "renamed method declaration",
+		"codeElement": "private explodeArchiveStream(rawDataDir File, archiveFileRecord ObjectNode, fileRecords ArrayNode, progress Progress, format String, in InputStream) : void"
+}]
+},
+{
+	"type": "Change Variable Type",
+	"description": "Change Variable Type zf : SevenZFile to openEntry : IOFunction<E,InputStream> in method private explodeRandomAccessArchive(rawDataDir File, archiveFileRecord ObjectNode, fileRecords ArrayNode, progress Progress, entries Iterable<E>, openEntry IOFunction<E,InputStream>) : void from class com.google.refine.importing.ImportingUtilities",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 845,
+		"endLine": 845,
+		"startColumn": 25,
+		"endColumn": 99,
+		"codeElementType": "VARIABLE_DECLARATION_EXPRESSION",
+		"description": "original variable declaration",
+		"codeElement": "zf : SevenZFile"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 851,
+		"endLine": 855,
+		"startColumn": 21,
+		"endColumn": 22,
+		"codeElementType": "TRY_STATEMENT",
+		"description": "statement referencing the original variable",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 823,
+		"endLine": 823,
+		"startColumn": 76,
+		"endColumn": 112,
+		"codeElementType": "SINGLE_VARIABLE_DECLARATION",
+		"description": "changed-type variable declaration",
+		"codeElement": "openEntry : IOFunction<E,InputStream>"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 830,
+		"endLine": 834,
+		"startColumn": 17,
+		"endColumn": 18,
+		"codeElementType": "TRY_STATEMENT",
+		"description": "statement referencing the variable with changed type",
+		"codeElement": null
+}]
+},
+{
+	"type": "Change Variable Type",
+	"description": "Change Variable Type entry : SevenZArchiveEntry to entry : E in method private explodeRandomAccessArchive(rawDataDir File, archiveFileRecord ObjectNode, fileRecords ArrayNode, progress Progress, entries Iterable<E>, openEntry IOFunction<E,InputStream>) : void from class com.google.refine.importing.ImportingUtilities",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 846,
+		"endLine": 846,
+		"startColumn": 18,
+		"endColumn": 42,
+		"codeElementType": "SINGLE_VARIABLE_DECLARATION",
+		"description": "original variable declaration",
+		"codeElement": "entry : SevenZArchiveEntry"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 852,
+		"endLine": 853,
+		"startColumn": 25,
+		"endColumn": 63,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "statement referencing the original variable",
+		"codeElement": null
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 850,
+		"endLine": 856,
+		"startColumn": 17,
+		"endColumn": 18,
+		"codeElementType": "IF_STATEMENT",
+		"description": "statement referencing the original variable",
+		"codeElement": null
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 851,
+		"endLine": 855,
+		"startColumn": 21,
+		"endColumn": 22,
+		"codeElementType": "TRY_STATEMENT",
+		"description": "statement referencing the original variable",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 825,
+		"endLine": 825,
+		"startColumn": 14,
+		"endColumn": 21,
+		"codeElementType": "SINGLE_VARIABLE_DECLARATION",
+		"description": "changed-type variable declaration",
+		"codeElement": "entry : E"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 831,
+		"endLine": 832,
+		"startColumn": 21,
+		"endColumn": 59,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "statement referencing the variable with changed type",
+		"codeElement": null
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 829,
+		"endLine": 835,
+		"startColumn": 13,
+		"endColumn": 14,
+		"codeElementType": "IF_STATEMENT",
+		"description": "statement referencing the variable with changed type",
+		"codeElement": null
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 830,
+		"endLine": 834,
+		"startColumn": 17,
+		"endColumn": 18,
+		"codeElementType": "TRY_STATEMENT",
+		"description": "statement referencing the variable with changed type",
+		"codeElement": null
+}]
+},
+{
+	"type": "Parameterize Variable",
+	"description": "Parameterize Variable zf : SevenZFile to openEntry : IOFunction<E,InputStream> in method private explodeRandomAccessArchive(rawDataDir File, archiveFileRecord ObjectNode, fileRecords ArrayNode, progress Progress, entries Iterable<E>, openEntry IOFunction<E,InputStream>) : void from class com.google.refine.importing.ImportingUtilities",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 845,
+		"endLine": 845,
+		"startColumn": 25,
+		"endColumn": 99,
+		"codeElementType": "VARIABLE_DECLARATION_EXPRESSION",
+		"description": "original variable declaration",
+		"codeElement": "zf : SevenZFile"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 851,
+		"endLine": 855,
+		"startColumn": 21,
+		"endColumn": 22,
+		"codeElementType": "TRY_STATEMENT",
+		"description": "statement referencing the original variable",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 823,
+		"endLine": 823,
+		"startColumn": 76,
+		"endColumn": 112,
+		"codeElementType": "SINGLE_VARIABLE_DECLARATION",
+		"description": "renamed variable declaration",
+		"codeElement": "openEntry : IOFunction<E,InputStream>"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 830,
+		"endLine": 834,
+		"startColumn": 17,
+		"endColumn": 18,
+		"codeElementType": "TRY_STATEMENT",
+		"description": "statement referencing the renamed variable",
+		"codeElement": null
+}]
+},
+{
+	"type": "Add Parameter",
+	"description": "Add Parameter entries : Iterable<E> in method private explodeRandomAccessArchive(rawDataDir File, archiveFileRecord ObjectNode, fileRecords ArrayNode, progress Progress, entries Iterable<E>, openEntry IOFunction<E,InputStream>) : void from class com.google.refine.importing.ImportingUtilities",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 843,
+		"endLine": 859,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "original method declaration",
+		"codeElement": "private explode7zip(rawDataDir File, archiveFileRecord ObjectNode, fileRecords ArrayNode, progress Progress, fc FileChannel) : void"
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 823,
+		"endLine": 823,
+		"startColumn": 55,
+		"endColumn": 74,
+		"codeElementType": "SINGLE_VARIABLE_DECLARATION",
+		"description": "added parameter",
+		"codeElement": "entries : Iterable<E>"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 819,
+		"endLine": 837,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "method declaration with added parameter",
+		"codeElement": "private explodeRandomAccessArchive(rawDataDir File, archiveFileRecord ObjectNode, fileRecords ArrayNode, progress Progress, entries Iterable<E>, openEntry IOFunction<E,InputStream>) : void"
+}]
+},
+{
+	"type": "Remove Parameter",
+	"description": "Remove Parameter fc : FileChannel in method private explode7zip(rawDataDir File, archiveFileRecord ObjectNode, fileRecords ArrayNode, progress Progress, fc FileChannel) : void from class com.google.refine.importing.ImportingUtilities",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 843,
+		"endLine": 843,
+		"startColumn": 126,
+		"endColumn": 140,
+		"codeElementType": "SINGLE_VARIABLE_DECLARATION",
+		"description": "removed parameter",
+		"codeElement": "fc : FileChannel"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 843,
+		"endLine": 859,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "original method declaration",
+		"codeElement": "private explode7zip(rawDataDir File, archiveFileRecord ObjectNode, fileRecords ArrayNode, progress Progress, fc FileChannel) : void"
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 819,
+		"endLine": 837,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "method declaration with removed parameter",
+		"codeElement": "private explodeRandomAccessArchive(rawDataDir File, archiveFileRecord ObjectNode, fileRecords ArrayNode, progress Progress, entries Iterable<E>, openEntry IOFunction<E,InputStream>) : void"
+}]
+},
+{
+	"type": "Localize Parameter",
+	"description": "Localize Parameter archiveInputStream : ArchiveInputStream to archiveInputStream : ArchiveInputStream<?> in method private explodeArchiveStream(rawDataDir File, archiveFileRecord ObjectNode, fileRecords ArrayNode, progress Progress, format String, in InputStream) : void from class com.google.refine.importing.ImportingUtilities",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 862,
+		"endLine": 862,
+		"startColumn": 32,
+		"endColumn": 69,
+		"codeElementType": "SINGLE_VARIABLE_DECLARATION",
+		"description": "original variable declaration",
+		"codeElement": "archiveInputStream : ArchiveInputStream"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 866,
+		"endLine": 867,
+		"startColumn": 17,
+		"endColumn": 45,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "statement referencing the original variable",
+		"codeElement": null
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 864,
+		"endLine": 870,
+		"startColumn": 9,
+		"endColumn": 10,
+		"codeElementType": "WHILE_STATEMENT",
+		"description": "statement referencing the original variable",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 844,
+		"endLine": 844,
+		"startColumn": 36,
+		"endColumn": 120,
+		"codeElementType": "VARIABLE_DECLARATION_EXPRESSION",
+		"description": "renamed variable declaration",
+		"codeElement": "archiveInputStream : ArchiveInputStream<?>"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 848,
+		"endLine": 849,
+		"startColumn": 21,
+		"endColumn": 49,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "statement referencing the renamed variable",
+		"codeElement": null
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 846,
+		"endLine": 852,
+		"startColumn": 13,
+		"endColumn": 14,
+		"codeElementType": "WHILE_STATEMENT",
+		"description": "statement referencing the renamed variable",
+		"codeElement": null
+}]
+},
+{
+	"type": "Change Variable Type",
+	"description": "Change Variable Type archiveInputStream : ArchiveInputStream to archiveInputStream : ArchiveInputStream<?> in method private explodeArchiveStream(rawDataDir File, archiveFileRecord ObjectNode, fileRecords ArrayNode, progress Progress, format String, in InputStream) : void from class com.google.refine.importing.ImportingUtilities",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 862,
+		"endLine": 862,
+		"startColumn": 32,
+		"endColumn": 69,
+		"codeElementType": "SINGLE_VARIABLE_DECLARATION",
+		"description": "original variable declaration",
+		"codeElement": "archiveInputStream : ArchiveInputStream"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 866,
+		"endLine": 867,
+		"startColumn": 17,
+		"endColumn": 45,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "statement referencing the original variable",
+		"codeElement": null
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 864,
+		"endLine": 870,
+		"startColumn": 9,
+		"endColumn": 10,
+		"codeElementType": "WHILE_STATEMENT",
+		"description": "statement referencing the original variable",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 844,
+		"endLine": 844,
+		"startColumn": 36,
+		"endColumn": 120,
+		"codeElementType": "VARIABLE_DECLARATION_EXPRESSION",
+		"description": "changed-type variable declaration",
+		"codeElement": "archiveInputStream : ArchiveInputStream<?>"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 848,
+		"endLine": 849,
+		"startColumn": 21,
+		"endColumn": 49,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "statement referencing the variable with changed type",
+		"codeElement": null
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 846,
+		"endLine": 852,
+		"startColumn": 13,
+		"endColumn": 14,
+		"codeElementType": "WHILE_STATEMENT",
+		"description": "statement referencing the variable with changed type",
+		"codeElement": null
+}]
+},
+{
+	"type": "Add Parameter",
+	"description": "Add Parameter format : String in method private explodeArchiveStream(rawDataDir File, archiveFileRecord ObjectNode, fileRecords ArrayNode, progress Progress, format String, in InputStream) : void from class com.google.refine.importing.ImportingUtilities",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 861,
+		"endLine": 871,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "original method declaration",
+		"codeElement": "private explodeArchiveFromInputStream(rawDataDir File, archiveFileRecord ObjectNode, fileRecords ArrayNode, progress Progress, archiveInputStream ArchiveInputStream) : void"
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 843,
+		"endLine": 843,
+		"startColumn": 32,
+		"endColumn": 45,
+		"codeElementType": "SINGLE_VARIABLE_DECLARATION",
+		"description": "added parameter",
+		"codeElement": "format : String"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 839,
+		"endLine": 854,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "method declaration with added parameter",
+		"codeElement": "private explodeArchiveStream(rawDataDir File, archiveFileRecord ObjectNode, fileRecords ArrayNode, progress Progress, format String, in InputStream) : void"
+}]
+},
+{
+	"type": "Add Parameter",
+	"description": "Add Parameter in : InputStream in method private explodeArchiveStream(rawDataDir File, archiveFileRecord ObjectNode, fileRecords ArrayNode, progress Progress, format String, in InputStream) : void from class com.google.refine.importing.ImportingUtilities",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 861,
+		"endLine": 871,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "original method declaration",
+		"codeElement": "private explodeArchiveFromInputStream(rawDataDir File, archiveFileRecord ObjectNode, fileRecords ArrayNode, progress Progress, archiveInputStream ArchiveInputStream) : void"
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 843,
+		"endLine": 843,
+		"startColumn": 47,
+		"endColumn": 61,
+		"codeElementType": "SINGLE_VARIABLE_DECLARATION",
+		"description": "added parameter",
+		"codeElement": "in : InputStream"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 839,
+		"endLine": 854,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "method declaration with added parameter",
+		"codeElement": "private explodeArchiveStream(rawDataDir File, archiveFileRecord ObjectNode, fileRecords ArrayNode, progress Progress, format String, in InputStream) : void"
+}]
+},
+{
+	"type": "Add Thrown Exception Type",
+	"description": "Add Thrown Exception Type ArchiveException in method private explodeArchiveStream(rawDataDir File, archiveFileRecord ObjectNode, fileRecords ArrayNode, progress Progress, format String, in InputStream) : void from class com.google.refine.importing.ImportingUtilities",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 861,
+		"endLine": 871,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "original method declaration",
+		"codeElement": "private explodeArchiveFromInputStream(rawDataDir File, archiveFileRecord ObjectNode, fileRecords ArrayNode, progress Progress, archiveInputStream ArchiveInputStream) : void"
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 843,
+		"endLine": 843,
+		"startColumn": 83,
+		"endColumn": 99,
+		"codeElementType": "TYPE",
+		"description": "added thrown exception type",
+		"codeElement": "ArchiveException"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java",
+		"startLine": 839,
+		"endLine": 854,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "method declaration with added thrown exception type",
+		"codeElement": "private explodeArchiveStream(rawDataDir File, archiveFileRecord ObjectNode, fileRecords ArrayNode, progress Progress, format String, in InputStream) : void"
+}]
+}
+]
+}]
+}

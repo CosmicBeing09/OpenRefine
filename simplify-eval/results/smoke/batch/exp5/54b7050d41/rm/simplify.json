@@ -1,0 +1,78 @@
+{
+"commits": [
+{
+	"repository": "https://github.com/OpenRefine/OpenRefine.git",
+	"sha1": "240de4bc7f6ccc314467c3d554163bbcea6ceb60",
+	"url": "https://github.com/OpenRefine/OpenRefine/commit/240de4bc7f6ccc314467c3d554163bbcea6ceb60",
+	"refactorings": [{
+	"type": "Extract Variable",
+	"description": "Extract Variable version : SpreadsheetVersion in method public export(project Project, params Properties, engine Engine, outputStream OutputStream) : void from class com.google.refine.exporters.XlsExporter",
+	"leftSideLocations": [{
+		"filePath": "main/src/com/google/refine/exporters/XlsExporter.java",
+		"startLine": 78,
+		"endLine": 78,
+		"startColumn": 9,
+		"endColumn": 66,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "statement with the initializer of the extracted variable",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/exporters/XlsExporter.java",
+		"startLine": 79,
+		"endLine": 79,
+		"startColumn": 9,
+		"endColumn": 72,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "statement with the initializer of the extracted variable",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/exporters/XlsExporter.java",
+		"startLine": 80,
+		"endLine": 80,
+		"startColumn": 9,
+		"endColumn": 78,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "statement with the initializer of the extracted variable",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "main/src/com/google/refine/exporters/XlsExporter.java",
+		"startLine": 78,
+		"endLine": 78,
+		"startColumn": 34,
+		"endColumn": 67,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "extracted variable declaration",
+		"codeElement": "version : SpreadsheetVersion"
+}, {
+		"filePath": "main/src/com/google/refine/exporters/XlsExporter.java",
+		"startLine": 79,
+		"endLine": 79,
+		"startColumn": 9,
+		"endColumn": 50,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "statement with the name of the extracted variable",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/exporters/XlsExporter.java",
+		"startLine": 80,
+		"endLine": 80,
+		"startColumn": 9,
+		"endColumn": 56,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "statement with the name of the extracted variable",
+		"codeElement": null
+}, {
+		"filePath": "main/src/com/google/refine/exporters/XlsExporter.java",
+		"startLine": 81,
+		"endLine": 81,
+		"startColumn": 9,
+		"endColumn": 62,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "statement with the name of the extracted variable",
+		"codeElement": null
+}]
+}
+]
+}]
+}

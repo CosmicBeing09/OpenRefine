@@ -1,0 +1,23 @@
+{
+  "files_changed": 2,
+  "lines_added": 16,
+  "lines_deleted": 33,
+  "net_lines": -17,
+  "methods_removed": [
+    "JSONUtilitiesTest.java: testGetIntElement_NullArray()",
+    "JSONUtilitiesTest.java: testGetIntElement_NegativeIndex()",
+    "JSONUtilitiesTest.java: testGetIntElement_IndexOutOfBounds()",
+    "JSONUtilitiesTest.java: testGetIntElement_ValidIndex()"
+  ],
+  "methods_added": [
+    "JSONUtilitiesTest.java: intElementCases()",
+    "JSONUtilitiesTest.java: testGetIntElement(ArrayNode,int,int)",
+    "JSONUtilitiesTest.java: array(String)"
+  ],
+  "classes_added": [],
+  "classes_removed": [],
+  "superclass_changes": [],
+  "tests_edited": [
+    "main/tests/server/src/test/java/com/google/refine/util/JSONUtilitiesTest.java"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "commit": "eede678f5d57c21688de28ff83c50f5065ba87d4",
+  "short": "eede678f5d",
+  "subject": "Wikibase: Skip quantity amounts with extreme exponents",
+  "author": "Arne Malaka",
+  "date": "2026-09-20",
+  "status": "done",
+  "verdict": "preserved",
+  "simplify_commit": "2472491f9b7858689d4cb02802ecf792b89570d6",
+  "branch": "simplify/eede678f5d",
+  "claude": {
+    "version": "2.1.337",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "main_models": [
+      "claude-opus-5-5"
+    ],
+    "reviewer_models": [
+      "claude-opus-5-5"
+    ],
+    "model_warnings": [],
+    "minutes": 0.3,
+    "cost_usd": 0.818,
+    "turns": 6,
+    "subagents": 4,
+    "permission_denials": 1,
+    "mcp_servers": []
+  },
+  "changes": {
+    "files_changed": 1,
+    "lines_added": 10,
+    "lines_deleted": 4,
+    "net_lines": 6,
+    "methods_removed": [],
+    "methods_added": [],
+    "classes_added": [],
+    "classes_removed": [],
+    "superclass_changes": [],
+    "tests_edited": []
+  },
+  "rm": {
+    "upstream": {
+      "count": 0,
+      "types": ""
+    },
+    "simplify": {
+      "count": 2,
+      "types": "Extract Variable x1, Extract Attribute x1"
+    }
+  },
+  "checks": {
+    "enabled": true,
+    "lint_before": "pass",
+    "lint_after": "pass",
+    "tests_before": "204 run, 0 failed, 0 errors",
+    "tests_after": "204 run, 0 failed, 0 errors",
+    "smoke_before": "17 passed, 0 failed",
+    "smoke_after": "17 passed, 0 failed",
+    "modules": "extensions/wikibase",
+    "test_filter": "org/openrefine/wikibase/schema/*Test*.java"
+  }
+}

@@ -1,0 +1,208 @@
+diff --git a/main/src/com/google/refine/commands/history/ApplyOperationsCommand.java b/main/src/com/google/refine/commands/history/ApplyOperationsCommand.java
+index f2c976be6..1e52d9538 100644
+--- a/main/src/com/google/refine/commands/history/ApplyOperationsCommand.java
++++ b/main/src/com/google/refine/commands/history/ApplyOperationsCommand.java
+@@ -93,10 +93,7 @@ public class ApplyOperationsCommand extends Command {
+             if (renamesJson != null) {
+                 renames = ParsingUtilities.mapper.readValue(renamesJson, new TypeReference<Map<String, String>>() {
+                 });
+-                // Filter to remove identity renames
+-                renames = renames.entrySet().stream()
+-                        .filter(entry -> !entry.getKey().equals(entry.getValue()))
+-                        .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
++                renames.entrySet().removeIf(entry -> entry.getKey().equals(entry.getValue()));
+             }
+ 
+             Recipe recipe = ParsingUtilities.mapper.readValue(jsonString, Recipe.class);
+diff --git a/main/src/com/google/refine/operations/ExpressionRenamingUtils.java b/main/src/com/google/refine/operations/ExpressionRenamingUtils.java
+index f55fa6234..be95bdda8 100644
+--- a/main/src/com/google/refine/operations/ExpressionRenamingUtils.java
++++ b/main/src/com/google/refine/operations/ExpressionRenamingUtils.java
+@@ -41,13 +41,23 @@ public final class ExpressionRenamingUtils {
+     private ExpressionRenamingUtils() {
+     }
+ 
++    /**
++     * Renames the column dependencies of an expression, leaving its source untouched unless a column other than the
++     * base column is actually renamed.
++     *
++     * @return the (possibly) renamed expression, or empty if the expression could not be parsed or renamed
++     */
+     public static Optional<String> renameExpressionIfNeeded(
+             String expression,
+-            Optional<String> baseColumnName,
++            String baseColumnName,
+             Map<String, String> newColumnNames) {
+         try {
+             Evaluable evaluable = MetaParser.parse(expression);
+-            if (!requiresExpressionRename(evaluable, baseColumnName, newColumnNames)) {
++            Optional<Set<String>> dependencies = evaluable.getColumnDependencies(Optional.of(baseColumnName));
++            boolean needsRename = dependencies.isPresent() && dependencies.get().stream()
++                    .anyMatch(column -> !column.equals(baseColumnName)
++                            && !column.equals(newColumnNames.getOrDefault(column, column)));
++            if (!needsRename) {
+                 return Optional.of(expression);
+             }
+             return Optional.of(evaluable.renameColumnDependencies(newColumnNames).getFullSource());
+@@ -55,23 +65,4 @@ public final class ExpressionRenamingUtils {
+             return Optional.empty();
+         }
+     }
+-
+-    private static boolean requiresExpressionRename(
+-            Evaluable evaluable,
+-            Optional<String> baseColumnName,
+-            Map<String, String> newColumnNames) throws ParsingException {
+-        Optional<Set<String>> dependencies = evaluable.getColumnDependencies(baseColumnName);
+-        return dependencies.isPresent() && dependencies.get().stream()
+-                .filter(columnName -> !isBaseColumn(columnName, baseColumnName))
+-                .anyMatch(columnName -> isNonIdentityRename(columnName, newColumnNames));
+-    }
+-
+-    private static boolean isBaseColumn(String columnName, Optional<String> baseColumnName) {
+-        return baseColumnName.isPresent() && baseColumnName.get().equals(columnName);
+-    }
+-
+-    private static boolean isNonIdentityRename(String columnName, Map<String, String> newColumnNames) {
+-        String newName = newColumnNames.get(columnName);
+-        return newName != null && !newName.equals(columnName);
+-    }
+ }
+diff --git a/main/src/com/google/refine/operations/cell/MassEditOperation.java b/main/src/com/google/refine/operations/cell/MassEditOperation.java
+index ea8b85b66..ece93e51a 100644
+--- a/main/src/com/google/refine/operations/cell/MassEditOperation.java
++++ b/main/src/com/google/refine/operations/cell/MassEditOperation.java
+@@ -165,18 +165,13 @@ public class MassEditOperation extends EngineDependentMassCellOperation {
+ 
+     @Override
+     public AbstractOperation renameColumns(Map<String, String> newColumnNames) {
+-        Optional<String> renamedExpression = ExpressionRenamingUtils.renameExpressionIfNeeded(
+-                _expression,
+-                Optional.of(_columnName),
+-                newColumnNames);
+-        if (renamedExpression.isEmpty()) {
+-            return this;
+-        }
+-        return new MassEditOperation(
+-                getEngineConfig().renameColumnDependencies(newColumnNames),
+-                newColumnNames.getOrDefault(_columnName, _columnName),
+-                renamedExpression.get(),
+-                _edits);
++        return ExpressionRenamingUtils.renameExpressionIfNeeded(_expression, _columnName, newColumnNames)
++                .map(renamedExpression -> new MassEditOperation(
++                        getEngineConfig().renameColumnDependencies(newColumnNames),
++                        newColumnNames.getOrDefault(_columnName, _columnName),
++                        renamedExpression,
++                        _edits))
++                .orElse(this);
+     }
+ 
+     @Override
+diff --git a/main/src/com/google/refine/operations/cell/TextTransformOperation.java b/main/src/com/google/refine/operations/cell/TextTransformOperation.java
+index 099e348a9..e516408c8 100644
+--- a/main/src/com/google/refine/operations/cell/TextTransformOperation.java
++++ b/main/src/com/google/refine/operations/cell/TextTransformOperation.java
+@@ -146,20 +146,15 @@ public class TextTransformOperation extends EngineDependentMassCellOperation {
+ 
+     @Override
+     public TextTransformOperation renameColumns(Map<String, String> newColumnNames) {
+-        Optional<String> renamedExpression = ExpressionRenamingUtils.renameExpressionIfNeeded(
+-                _expression,
+-                Optional.of(_columnName),
+-                newColumnNames);
+-        if (renamedExpression.isEmpty()) {
+-            return this;
+-        }
+-        return new TextTransformOperation(
+-                _engineConfig.renameColumnDependencies(newColumnNames),
+-                newColumnNames.getOrDefault(_columnName, _columnName),
+-                renamedExpression.get(),
+-                _onError,
+-                _repeat,
+-                _repeatCount);
++        return ExpressionRenamingUtils.renameExpressionIfNeeded(_expression, _columnName, newColumnNames)
++                .map(renamedExpression -> new TextTransformOperation(
++                        _engineConfig.renameColumnDependencies(newColumnNames),
++                        newColumnNames.getOrDefault(_columnName, _columnName),
++                        renamedExpression,
++                        _onError,
++                        _repeat,
++                        _repeatCount))
++                .orElse(this);
+     }
+ 
+     @Override
+diff --git a/main/src/com/google/refine/operations/column/ColumnAdditionByFetchingURLsOperation.java b/main/src/com/google/refine/operations/column/ColumnAdditionByFetchingURLsOperation.java
+index 83a2d0ba9..922f886a8 100644
+--- a/main/src/com/google/refine/operations/column/ColumnAdditionByFetchingURLsOperation.java
++++ b/main/src/com/google/refine/operations/column/ColumnAdditionByFetchingURLsOperation.java
+@@ -231,23 +231,18 @@ public class ColumnAdditionByFetchingURLsOperation extends EngineDependentOperat
+ 
+     @Override
+     public ColumnAdditionByFetchingURLsOperation renameColumns(Map<String, String> newColumnNames) {
+-        Optional<String> renamedExpression = ExpressionRenamingUtils.renameExpressionIfNeeded(
+-                _urlExpression,
+-                Optional.of(_baseColumnName),
+-                newColumnNames);
+-        if (renamedExpression.isEmpty()) {
+-            return this;
+-        }
+-        return new ColumnAdditionByFetchingURLsOperation(
+-                _engineConfig.renameColumnDependencies(newColumnNames),
+-                newColumnNames.getOrDefault(_baseColumnName, _baseColumnName),
+-                renamedExpression.get(),
+-                _onError,
+-                newColumnNames.getOrDefault(_newColumnName, _newColumnName),
+-                _columnInsertIndex,
+-                _delay,
+-                _cacheResponses,
+-                _httpHeadersJson);
++        return ExpressionRenamingUtils.renameExpressionIfNeeded(_urlExpression, _baseColumnName, newColumnNames)
++                .map(renamedExpression -> new ColumnAdditionByFetchingURLsOperation(
++                        _engineConfig.renameColumnDependencies(newColumnNames),
++                        newColumnNames.getOrDefault(_baseColumnName, _baseColumnName),
++                        renamedExpression,
++                        _onError,
++                        newColumnNames.getOrDefault(_newColumnName, _newColumnName),
++                        _columnInsertIndex,
++                        _delay,
++                        _cacheResponses,
++                        _httpHeadersJson))
++                .orElse(this);
+     }
+ 
+     @Override
+diff --git a/main/src/com/google/refine/operations/column/ColumnAdditionOperation.java b/main/src/com/google/refine/operations/column/ColumnAdditionOperation.java
+index 2ffde7885..4bcf83630 100644
+--- a/main/src/com/google/refine/operations/column/ColumnAdditionOperation.java
++++ b/main/src/com/google/refine/operations/column/ColumnAdditionOperation.java
+@@ -162,20 +162,15 @@ public class ColumnAdditionOperation extends EngineDependentOperation {
+ 
+     @Override
+     public AbstractOperation renameColumns(Map<String, String> newColumnNames) {
+-        Optional<String> renamedExpression = ExpressionRenamingUtils.renameExpressionIfNeeded(
+-                _expression,
+-                Optional.of(_baseColumnName),
+-                newColumnNames);
+-        if (renamedExpression.isEmpty()) {
+-            return this;
+-        }
+-        return new ColumnAdditionOperation(
+-                getEngineConfig().renameColumnDependencies(newColumnNames),
+-                newColumnNames.getOrDefault(_baseColumnName, _baseColumnName),
+-                renamedExpression.get(),
+-                _onError,
+-                newColumnNames.getOrDefault(_newColumnName, _newColumnName),
+-                _columnInsertIndex);
++        return ExpressionRenamingUtils.renameExpressionIfNeeded(_expression, _baseColumnName, newColumnNames)
++                .map(renamedExpression -> new ColumnAdditionOperation(
++                        getEngineConfig().renameColumnDependencies(newColumnNames),
++                        newColumnNames.getOrDefault(_baseColumnName, _baseColumnName),
++                        renamedExpression,
++                        _onError,
++                        newColumnNames.getOrDefault(_newColumnName, _newColumnName),
++                        _columnInsertIndex))
++                .orElse(this);
+     }
+ 
+     @Override

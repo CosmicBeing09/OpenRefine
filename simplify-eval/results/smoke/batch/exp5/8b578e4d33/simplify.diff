@@ -1,0 +1,213 @@
+diff --git a/main/tests/server/src/com/google/refine/importing/ImportingUtilitiesTests.java b/main/tests/server/src/com/google/refine/importing/ImportingUtilitiesTests.java
+index 17fb879eb..debf5e845 100644
+--- a/main/tests/server/src/com/google/refine/importing/ImportingUtilitiesTests.java
++++ b/main/tests/server/src/com/google/refine/importing/ImportingUtilitiesTests.java
+@@ -323,7 +323,7 @@ public class ImportingUtilitiesTests extends ImporterTest {
+     }
+ 
+     /**
+-     * This tests both exploding a zip or 7z archive into it's constituent files as well as importing them all (both)
++     * This tests both exploding an archive (zip, 7z, tar.gz) into its constituent files as well as importing them all (both)
+      * and making sure that the recording of archive names and file names works correctly.
+      * <p>
+      * It's kind of a lot to have in one test, but it's a sequence of steps that need to be done in order.
+@@ -342,7 +342,6 @@ public class ImportingUtilitiesTests extends ImporterTest {
+         ObjectNode fileRecord = ParsingUtilities.mapper.createObjectNode();
+         JSONUtilities.safePut(fileRecord, "origin", "upload");
+         JSONUtilities.safePut(fileRecord, "declaredEncoding", "UTF-8");
+-
+         JSONUtilities.safePut(fileRecord, "declaredMimeType", mimeType);
+         JSONUtilities.safePut(fileRecord, "fileName", filename);
+         JSONUtilities.safePut(fileRecord, "location", tmp.getName());
+diff --git a/modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java b/modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java
+index 769dda94f..c926c6d2a 100644
+--- a/modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java
++++ b/modules/core/src/main/java/com/google/refine/importing/ImportingUtilities.java
+@@ -57,7 +57,6 @@ import java.util.Arrays;
+ import java.util.Collections;
+ import java.util.Comparator;
+ import java.util.HashMap;
+-import java.util.Iterator;
+ import java.util.List;
+ import java.util.Map;
+ import java.util.Properties;
+@@ -74,10 +73,7 @@ import org.apache.commons.compress.archivers.ArchiveEntry;
+ import org.apache.commons.compress.archivers.ArchiveException;
+ import org.apache.commons.compress.archivers.ArchiveInputStream;
+ import org.apache.commons.compress.archivers.ArchiveStreamFactory;
+-import org.apache.commons.compress.archivers.StreamingNotSupportedException;
+-import org.apache.commons.compress.archivers.sevenz.SevenZArchiveEntry;
+ import org.apache.commons.compress.archivers.sevenz.SevenZFile;
+-import org.apache.commons.compress.archivers.zip.ZipArchiveEntry;
+ import org.apache.commons.compress.archivers.zip.ZipFile;
+ import org.apache.commons.compress.compressors.CompressorException;
+ import org.apache.commons.compress.compressors.CompressorInputStream;
+@@ -90,6 +86,7 @@ import org.apache.commons.fileupload.servlet.ServletFileUpload;
+ import org.apache.commons.fileupload.util.Streams;
+ import org.apache.commons.io.FileSystem;
+ import org.apache.commons.io.FilenameUtils;
++import org.apache.commons.io.function.IOFunction;
+ import org.apache.hc.client5.http.ClientProtocolException;
+ import org.apache.hc.core5.http.ClassicHttpResponse;
+ import org.apache.hc.core5.http.ContentType;
+@@ -736,16 +733,14 @@ public class ImportingUtilities {
+                 return true;
+             }
+             is.reset();
+-            is.mark(100);
+-            try (CompressorInputStream ignored = new CompressorStreamFactory().createCompressorInputStream(is)) {
++            // Signature detection only - no need to construct a decoder just to answer yes/no
++            try {
++                CompressorStreamFactory.detect(is);
+                 return true;
+             } catch (CompressorException e) {
+-                // Not technically compressed, but binary formats as well (e.g. zip)
+-                is.reset();
+-                try (ArchiveInputStream ignored = new ArchiveStreamFactory().createArchiveInputStream(is)) {
+-                    return true;
+-                } catch (StreamingNotSupportedException e1) {
+-                    // This is a recognized archive format, but one that doesn't support streaming
++                // Not technically compressed, but binary formats as well (e.g. zip, 7z)
++                try {
++                    ArchiveStreamFactory.detect(is);
+                     return true;
+                 } catch (ArchiveException ex) {
+                     return false;
+@@ -778,16 +773,12 @@ public class ImportingUtilities {
+                 final BufferedInputStream is = new BufferedInputStream(fis)) {
+             is.mark(100);
+             try ( // Use a CompressorStreamFactory configured to decompress concatenated streams
+-                    BufferedInputStream in = new BufferedInputStream(new CompressorStreamFactory(true).createCompressorInputStream(is));) {
+-                try {
+-                    try (ArchiveInputStream archiveInputStream = new ArchiveStreamFactory().createArchiveInputStream(in)) {
+-                        explodeArchiveFromInputStream(rawDataDir, archiveFileRecord, fileRecords, progress, archiveInputStream);
+-                    }
+-                    return true;
+-                } catch (ArchiveException e) {
+-                    // Not a recognized archive type
+-                    return false;
+-                }
++                    BufferedInputStream in = new BufferedInputStream(new CompressorStreamFactory(true).createCompressorInputStream(is))) {
++                explodeArchiveStream(rawDataDir, archiveFileRecord, fileRecords, progress, ArchiveStreamFactory.detect(in), in);
++                return true;
++            } catch (ArchiveException e) {
++                // Compressed, but not a recognized archive type
++                return false;
+             } catch (CompressorException e) {
+                 // Only a few archive types are compressed, so this isn't unexpected
+                 is.reset();
+@@ -800,76 +791,68 @@ public class ImportingUtilities {
+                 }
+                 try (FileChannel fc = fis.getChannel()) {
+                     if (ArchiveStreamFactory.ZIP.equals(format)) {
+-                        explodeZip(rawDataDir, archiveFileRecord, fileRecords, progress, fc);
++                        // Apache Compress docs recommend ZipFile over ZipArchiveInputStream (what the factory returns)
++                        try (ZipFile zf = new ZipFile.Builder().setSeekableByteChannel(fc.position(0)).get()) {
++                            explodeRandomAccessArchive(rawDataDir, archiveFileRecord, fileRecords, progress,
++                                    () -> zf.getEntries().asIterator(), zf::getInputStream);
++                        }
+                     } else if (ArchiveStreamFactory.SEVEN_Z.equals(format)) {
+-                        explode7zip(rawDataDir, archiveFileRecord, fileRecords, progress, fc);
++                        // 7z doesn't support streaming at all
++                        try (SevenZFile zf = new SevenZFile.Builder().setSeekableByteChannel(fc.position(0)).get()) {
++                            explodeRandomAccessArchive(rawDataDir, archiveFileRecord, fileRecords, progress,
++                                    zf.getEntries(), zf::getInputStream);
++                        }
+                     } else {
+                         // Not one of our two special cases, so just go through generic archive extraction
+-                        is.reset();
+-                        try (ArchiveInputStream archiveInputStream = new ArchiveStreamFactory().createArchiveInputStream(is)) {
+-                            explodeArchiveFromInputStream(rawDataDir, archiveFileRecord, fileRecords, progress, archiveInputStream);
++                        try {
++                            explodeArchiveStream(rawDataDir, archiveFileRecord, fileRecords, progress, format, is);
++                        } catch (ArchiveException ex) {
++                            throw new IOException("Error expanding archive: " + file, ex);
+                         }
+                     }
+                     return true;
+-                } catch (ArchiveException ex) {
+-                    throw new IOException("Error expanding archive: " + file, ex);
+                 }
+             }
+         }
+     }
+ 
+-    /*
+-     * Apache Compress docs recommend using ZipFile over ZipArchiveInputStream, which is what ArchiveStreamFactory
+-     * returns, so we handle it separately
++    /**
++     * Extracts all entries from an archive which supports random access to its entries (e.g. ZipFile, SevenZFile).
+      */
+-    private static void explodeZip(File rawDataDir, ObjectNode archiveFileRecord, ArrayNode fileRecords, Progress progress, FileChannel fc)
++    private static <E extends ArchiveEntry> void explodeRandomAccessArchive(File rawDataDir, ObjectNode archiveFileRecord,
++            ArrayNode fileRecords, Progress progress, Iterable<E> entries, IOFunction<E, InputStream> openEntry)
+             throws IOException {
+-        try (ZipFile zf = new ZipFile.Builder().setSeekableByteChannel(fc.position(0)).get()) {
+-            for (Iterator<ZipArchiveEntry> it = zf.getEntries().asIterator(); it.hasNext();) {
+-                ZipArchiveEntry entry = it.next();
+-                if (progress.isCanceled()) {
+-                    break;
+-                }
+-                if (!entry.isDirectory()) {
+-                    ObjectNode fileRecord2 = processArchiveEntry(rawDataDir, archiveFileRecord, progress, entry.getName(),
+-                            zf.getInputStream(entry));
++        for (E entry : entries) {
++            if (progress.isCanceled()) {
++                break;
++            }
++            if (!entry.isDirectory()) {
++                try (InputStream entryStream = openEntry.apply(entry)) {
++                    ObjectNode fileRecord2 = processArchiveEntry(rawDataDir, archiveFileRecord, progress,
++                            entry.getName(), entryStream);
+                     JSONUtilities.append(fileRecords, fileRecord2);
+                 }
+             }
+         }
+     }
+ 
+-    // SevenZFile requires a SeekableByteChannel like ZipFile, but has slightly different methods
+-    private static void explode7zip(File rawDataDir, ObjectNode archiveFileRecord, ArrayNode fileRecords, Progress progress, FileChannel fc)
+-            throws IOException {
+-        try (SevenZFile zf = new SevenZFile.Builder().setSeekableByteChannel(fc.position(0)).get()) {
+-            for (SevenZArchiveEntry entry : zf.getEntries()) {
+-                if (progress.isCanceled()) {
+-                    break;
+-                }
+-                if (!entry.isDirectory()) {
+-                    try (InputStream entryStream = zf.getInputStream(entry)) {
+-                        ObjectNode fileRecord2 = processArchiveEntry(rawDataDir, archiveFileRecord, progress,
+-                                entry.getName(), entryStream);
+-                        JSONUtilities.append(fileRecords, fileRecord2);
+-                    }
++    /**
++     * Extracts all entries from a streamable archive of an already-detected format.
++     */
++    private static void explodeArchiveStream(File rawDataDir, ObjectNode archiveFileRecord, ArrayNode fileRecords,
++            Progress progress, String format, InputStream in) throws IOException, ArchiveException {
++        try (ArchiveInputStream<?> archiveInputStream = new ArchiveStreamFactory().createArchiveInputStream(format, in)) {
++            ArchiveEntry te;
++            while (!progress.isCanceled() && (te = archiveInputStream.getNextEntry()) != null) {
++                if (!te.isDirectory()) {
++                    ObjectNode fileRecord2 = processArchiveEntry(rawDataDir, archiveFileRecord, progress, te.getName(),
++                            archiveInputStream);
++                    JSONUtilities.append(fileRecords, fileRecord2);
+                 }
+             }
+         }
+     }
+ 
+-    private static void explodeArchiveFromInputStream(File rawDataDir, ObjectNode archiveFileRecord, ArrayNode fileRecords,
+-            Progress progress, ArchiveInputStream archiveInputStream) throws IOException {
+-        ArchiveEntry te;
+-        while (!progress.isCanceled() && (te = archiveInputStream.getNextEntry()) != null) {
+-            if (!te.isDirectory()) {
+-                ObjectNode fileRecord2 = processArchiveEntry(rawDataDir, archiveFileRecord, progress, te.getName(),
+-                        archiveInputStream);
+-                JSONUtilities.append(fileRecords, fileRecord2);
+-            }
+-        }
+-    }
+-
+     private static ObjectNode processArchiveEntry(File rawDataDir, ObjectNode archiveFileRecord, Progress progress, String entryName,
+             InputStream archiveInputStream) throws IOException {
+         File tmpFile = allocateFile(rawDataDir, entryName);

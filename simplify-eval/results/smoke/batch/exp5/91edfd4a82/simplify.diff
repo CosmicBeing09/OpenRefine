@@ -1,0 +1,102 @@
+diff --git a/main/src/com/google/refine/commands/history/ApplyOperationsCommand.java b/main/src/com/google/refine/commands/history/ApplyOperationsCommand.java
+index b82828339..8c9e00223 100644
+--- a/main/src/com/google/refine/commands/history/ApplyOperationsCommand.java
++++ b/main/src/com/google/refine/commands/history/ApplyOperationsCommand.java
+@@ -39,7 +39,6 @@ import java.util.List;
+ import java.util.Map;
+ import java.util.Properties;
+ import java.util.Set;
+-import java.util.stream.Collectors;
+ 
+ import javax.servlet.ServletException;
+ import javax.servlet.http.HttpServletRequest;
+@@ -102,9 +101,7 @@ public class ApplyOperationsCommand extends Command {
+             }
+ 
+             // deduplicate internal column names to make sure they don't conflict with the ones in the project
+-            if (!recipe.getInternalColumns().isEmpty()) {
+-                recipe = recipe.avoidInternalColumnCollisions(project.columnModel.getColumnNames().stream().collect(Collectors.toSet()));
+-            }
++            recipe = recipe.avoidInternalColumnCollisions(project.columnModel.getColumnNames());
+ 
+             // check all required columns are present
+             Set<String> requiredColumns = recipe.getRequiredColumns();
+diff --git a/modules/core/src/main/java/com/google/refine/operations/Recipe.java b/modules/core/src/main/java/com/google/refine/operations/Recipe.java
+index d5e938e1d..ffebf8c81 100644
+--- a/modules/core/src/main/java/com/google/refine/operations/Recipe.java
++++ b/modules/core/src/main/java/com/google/refine/operations/Recipe.java
+@@ -1,6 +1,7 @@
+ 
+ package com.google.refine.operations;
+ 
++import java.util.Collection;
+ import java.util.HashMap;
+ import java.util.HashSet;
+ import java.util.List;
+@@ -117,10 +118,11 @@ public class Recipe {
+                     }
+                 }
+                 currentColumnNames.get().addAll(columnsDiff.get().getAddedColumnNames());
+-                Set<String> newInternalColumns = new HashSet<>(columnsDiff.get().getDeletedColumns());
+-                newInternalColumns.retainAll(newColumns);
+-                internalColumns.addAll(newInternalColumns);
+-                newColumns.removeAll(newInternalColumns);
++                for (String deletedColumn : columnsDiff.get().getDeletedColumns()) {
++                    if (newColumns.remove(deletedColumn)) {
++                        internalColumns.add(deletedColumn);
++                    }
++                }
+                 newColumns.addAll(columnsDiff.get().getAddedColumnNames());
+             }
+         }
+@@ -157,7 +159,7 @@ public class Recipe {
+ 
+     /**
+      * Computes the set of columns created throughout the recipe, but which get deleted before the end of the recipe.
+-     * This is an under-approximation: if certain operations in the list fail to expose their impac on the set of
++     * This is an under-approximation: if certain operations in the list fail to expose their impact on the set of
+      * columns, then the columns created at this stage will be omitted from the return value.
+      * 
+      * @return a set of internal column names
+@@ -190,28 +192,30 @@ public class Recipe {
+      * number at the end of the column such that there is no conflict anymore.
+      * 
+      * @param projectColumnNames
+-     *            the set of column names in the project
+-     * @return a new version of the recipe, where any conflicting internal column names have been deduplicated.
++     *            the column names in the project
++     * @return a new version of the recipe, where any conflicting internal column names have been deduplicated, or
++     *         this recipe if there is no conflict.
+      */
+-    public Recipe avoidInternalColumnCollisions(Set<String> projectColumnNames) {
++    public Recipe avoidInternalColumnCollisions(Collection<String> projectColumnNames) {
+         Set<String> allColumns = new HashSet<>(projectColumnNames);
+         allColumns.addAll(getNewColumns());
+ 
+         Set<String> conflictingInternal = new HashSet<>(getInternalColumns());
+         conflictingInternal.retainAll(allColumns);
++        if (conflictingInternal.isEmpty()) {
++            return this;
++        }
+         allColumns.addAll(getInternalColumns());
+ 
+         Map<String, String> rename = new HashMap<>();
+         for (String conflicting : conflictingInternal) {
+-            int deduplicatingNumber = 1;
+-            String newName;
+-            do {
+-                deduplicatingNumber++;
+-                newName = String.format("%s_%d", conflicting, deduplicatingNumber);
+-            } while (allColumns.contains(newName));
+-            rename.put(conflicting, newName);
++            int suffix = 2;
++            while (allColumns.contains(conflicting + "_" + suffix)) {
++                suffix++;
++            }
++            rename.put(conflicting, conflicting + "_" + suffix);
+         }
+-        return this.renameColumns(rename);
++        return renameColumns(rename);
+     }
+ 
+     @Override

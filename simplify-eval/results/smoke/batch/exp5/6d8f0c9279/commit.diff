@@ -1,0 +1,69 @@
+diff --git a/main/tests/server/src/test/java/com/google/refine/util/JSONUtilitiesTest.java b/main/tests/server/src/test/java/com/google/refine/util/JSONUtilitiesTest.java
+new file mode 100644
+index 000000000..09b584617
+--- /dev/null
++++ b/main/tests/server/src/test/java/com/google/refine/util/JSONUtilitiesTest.java
+@@ -0,0 +1,42 @@
++
++package com.google.refine.util;
++
++import static org.testng.Assert.assertEquals;
++
++import com.fasterxml.jackson.databind.node.ArrayNode;
++import com.fasterxml.jackson.databind.node.JsonNodeFactory;
++import org.testng.annotations.Test;
++
++public class JSONUtilitiesTest {
++
++    @Test
++    public void testGetIntElement_NullArray() {
++        int result = JSONUtilities.getIntElement(null, 0, 99);
++        assertEquals(result, 99);
++    }
++
++    @Test
++    public void testGetIntElement_NegativeIndex() {
++        ArrayNode array = JsonNodeFactory.instance.arrayNode();
++        array.add(10);
++        array.add(20);
++        int result = JSONUtilities.getIntElement(array, -1, 99);
++        assertEquals(result, 99);
++    }
++
++    @Test
++    public void testGetIntElement_IndexOutOfBounds() {
++        ArrayNode array = JsonNodeFactory.instance.arrayNode();
++        array.add(10);
++        int result = JSONUtilities.getIntElement(array, 5, 99);
++        assertEquals(result, 99);
++    }
++
++    @Test
++    public void testGetIntElement_ValidIndex() {
++        ArrayNode array = JsonNodeFactory.instance.arrayNode();
++        array.add(42);
++        int result = JSONUtilities.getIntElement(array, 0, 99);
++        assertEquals(result, 42);
++    }
++}
+diff --git a/modules/core/src/main/java/com/google/refine/util/JSONUtilities.java b/modules/core/src/main/java/com/google/refine/util/JSONUtilities.java
+index 08ea39a35..ba59e8871 100644
+--- a/modules/core/src/main/java/com/google/refine/util/JSONUtilities.java
++++ b/modules/core/src/main/java/com/google/refine/util/JSONUtilities.java
+@@ -143,10 +143,13 @@ public class JSONUtilities {
+     }
+ 
+     static public int getIntElement(ArrayNode a, int i, int def) {
+-        if (a.get(i) != null) {
+-            return a.get(i).asInt(def);
++        // Check for null array or invalid index
++        if (a == null || i < 0 || i >= a.size()) {
++            return def;
+         }
+-        return def;
++
++        JsonNode value = a.get(i);
++        return value != null ? value.asInt(def) : def;
+     }
+ 
+     static public void append(ArrayNode sheetRecords, ObjectNode sheetRecord) {

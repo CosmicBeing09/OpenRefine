@@ -1,0 +1,14 @@
+{
+  "files_changed": 2,
+  "lines_added": 46,
+  "lines_deleted": 43,
+  "net_lines": 3,
+  "methods_removed": [],
+  "methods_added": [],
+  "classes_added": [],
+  "classes_removed": [],
+  "superclass_changes": [],
+  "tests_edited": [
+    "main/tests/cypress/cypress/e2e/project/project-header/export_project.cy.js"
+  ]
+}

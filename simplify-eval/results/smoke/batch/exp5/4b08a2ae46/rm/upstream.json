@@ -1,0 +1,51 @@
+{
+"commits": [
+{
+	"repository": "https://github.com/OpenRefine/OpenRefine.git",
+	"sha1": "4b08a2ae46bf4aefffee38b6d2f22e37030e94b1",
+	"url": "https://github.com/OpenRefine/OpenRefine/commit/4b08a2ae46bf4aefffee38b6d2f22e37030e94b1",
+	"refactorings": [{
+	"type": "Replace Attribute With Variable",
+	"description": "Replace Attribute With Variable s_stopWords : Set<String> to stopWords : Set<String> in method protected breakWords(s String) : Set<String> from class com.google.refine.model.recon.StandardReconConfig",
+	"leftSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/model/recon/StandardReconConfig.java",
+		"startLine": 742,
+		"endLine": 742,
+		"startColumn": 40,
+		"endColumn": 75,
+		"codeElementType": "FIELD_DECLARATION",
+		"description": "original variable declaration",
+		"codeElement": "s_stopWords : Set<String>"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/model/recon/StandardReconConfig.java",
+		"startLine": 761,
+		"endLine": 763,
+		"startColumn": 13,
+		"endColumn": 14,
+		"codeElementType": "IF_STATEMENT",
+		"description": "statement referencing the original variable",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "modules/core/src/main/java/com/google/refine/model/recon/StandardReconConfig.java",
+		"startLine": 778,
+		"endLine": 778,
+		"startColumn": 21,
+		"endColumn": 47,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "renamed variable declaration",
+		"codeElement": "stopWords : Set<String>"
+}, {
+		"filePath": "modules/core/src/main/java/com/google/refine/model/recon/StandardReconConfig.java",
+		"startLine": 781,
+		"endLine": 783,
+		"startColumn": 13,
+		"endColumn": 14,
+		"codeElementType": "IF_STATEMENT",
+		"description": "statement referencing the renamed variable",
+		"codeElement": null
+}]
+}
+]
+}]
+}

@@ -1,0 +1,12 @@
+commit 91edfd4a8259d585e0af99a770fc8f176c98a2cc
+Author: Antonin Delpeuch
+Date:   Fri Apr 25 14:23:27 2025 +0200
+
+    Avoid name collisions of internal columns when applying recipes (#7236)
+
+
+ .../commands/history/ApplyOperationsCommand.java   | 15 ++++
+ .../history/ApplyOperationsCommandTests.java       | 54 ++++++++++++
+ .../java/com/google/refine/operations/Recipe.java  | 54 +++++++++++-
+ .../com/google/refine/operations/RecipeTests.java  | 97 +++++++++++++++++++++-
+ 4 files changed, 215 insertions(+), 5 deletions(-)

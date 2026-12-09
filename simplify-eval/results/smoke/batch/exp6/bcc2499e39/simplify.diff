@@ -1,0 +1,171 @@
+diff --git a/main/src/com/google/refine/commands/browsing/GetScatterplotCommand.java b/main/src/com/google/refine/commands/browsing/GetScatterplotCommand.java
+index 0e4558f96..5adad1091 100644
+--- a/main/src/com/google/refine/commands/browsing/GetScatterplotCommand.java
++++ b/main/src/com/google/refine/commands/browsing/GetScatterplotCommand.java
+@@ -52,6 +52,8 @@ import com.google.refine.browsing.Engine;
+ import com.google.refine.browsing.FilteredRows;
+ import com.google.refine.browsing.facets.ScatterplotDrawingRowVisitor;
+ import com.google.refine.browsing.facets.ScatterplotFacet;
++import com.google.refine.browsing.facets.ScatterplotFacet.LinLog;
++import com.google.refine.browsing.facets.ScatterplotFacet.Rotation;
+ import com.google.refine.browsing.util.NumericBinIndex;
+ import com.google.refine.commands.Command;
+ import com.google.refine.expr.Evaluable;
+@@ -102,11 +104,11 @@ public class GetScatterplotCommand extends Command {
+         @JsonProperty(ScatterplotFacet.DOT)
+         double dot = 100;
+         @JsonProperty(ScatterplotFacet.DIM_X)
+-        public ScatterplotFacet.LinLog dim_x = ScatterplotFacet.LinLog.LIN;
++        public LinLog dim_x = LinLog.LIN;
+         @JsonProperty(ScatterplotFacet.DIM_Y)
+-        public ScatterplotFacet.LinLog dim_y = ScatterplotFacet.LinLog.LIN;
++        public LinLog dim_y = LinLog.LIN;
+         @JsonProperty(ScatterplotFacet.ROTATION)
+-        public ScatterplotFacet.Rotation rotation = ScatterplotFacet.Rotation.NO_ROTATION;
++        public Rotation rotation = Rotation.NO_ROTATION;
+         @JsonProperty(ScatterplotFacet.COLOR)
+         public String color_str = "000000"; // TODO: Can this be simplified to set color directly (if we keep it)?
+         @JsonProperty(ScatterplotFacet.BASE_COLOR)
+diff --git a/main/tests/cypress/cypress/e2e/project/grid/column/facet/scatterplot-facet.cy.js b/main/tests/cypress/cypress/e2e/project/grid/column/facet/scatterplot-facet.cy.js
+index 0ed689eb8..1c1756112 100644
+--- a/main/tests/cypress/cypress/e2e/project/grid/column/facet/scatterplot-facet.cy.js
++++ b/main/tests/cypress/cypress/e2e/project/grid/column/facet/scatterplot-facet.cy.js
+@@ -21,6 +21,11 @@ function getScatterplotFilteredCount(projectId, openRefineUrl, csrfToken, facetC
+         ey: 'value',
+         l: 150,
+         dot: 1,
++        // Fixed rectangular selection: left half of the plot
++        from_x: 0.0,
++        to_x: 0.5,
++        from_y: 0.0,
++        to_y: 1.0,
+         ...facetConfig,
+       },
+     ],
+@@ -103,28 +108,16 @@ describe(__filename, function () {
+         const csrfToken = tokenResp.body.token;
+ 
+         getScatterplotFilteredCount(projectId, openRefineUrl, csrfToken, {
+-          from_x: 0.0,
+-          to_x: 0.5,
+-          from_y: 0.0,
+-          to_y: 1.0,
+           dim_x: 'lin',
+           dim_y: 'lin',
+         }).as('noRotationCount');
+ 
+         getScatterplotFilteredCount(projectId, openRefineUrl, csrfToken, {
+-          from_x: 0.0,
+-          to_x: 0.5,
+-          from_y: 0.0,
+-          to_y: 1.0,
+           dim_x: 'log',
+           dim_y: 'log',
+         }).as('logCount');
+ 
+         getScatterplotFilteredCount(projectId, openRefineUrl, csrfToken, {
+-          from_x: 0.0,
+-          to_x: 0.5,
+-          from_y: 0.0,
+-          to_y: 1.0,
+           dim_x: 'lin',
+           dim_y: 'lin',
+           r: 'cw',
+diff --git a/modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotDrawingRowVisitor.java b/modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotDrawingRowVisitor.java
+index 3430bbd2e..b19b02ede 100644
+--- a/modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotDrawingRowVisitor.java
++++ b/modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotDrawingRowVisitor.java
+@@ -45,6 +45,8 @@ import java.awt.image.RenderedImage;
+ 
+ import com.google.refine.browsing.RecordVisitor;
+ import com.google.refine.browsing.RowVisitor;
++import com.google.refine.browsing.facets.ScatterplotFacet.LinLog;
++import com.google.refine.browsing.facets.ScatterplotFacet.Rotation;
+ import com.google.refine.model.Cell;
+ import com.google.refine.model.Project;
+ import com.google.refine.model.Record;
+@@ -54,8 +56,8 @@ public class ScatterplotDrawingRowVisitor implements RowVisitor, RecordVisitor {
+ 
+     int col_x;
+     int col_y;
+-    ScatterplotFacet.LinLog dim_x;
+-    ScatterplotFacet.LinLog dim_y;
++    LinLog dim_x;
++    LinLog dim_y;
+ 
+     double l;
+     double dot;
+@@ -72,8 +74,7 @@ public class ScatterplotDrawingRowVisitor implements RowVisitor, RecordVisitor {
+ 
+     public ScatterplotDrawingRowVisitor(
+             int col_x, int col_y, double min_x, double max_x, double min_y, double max_y,
+-            int size, ScatterplotFacet.LinLog dim_x, ScatterplotFacet.LinLog dim_y, ScatterplotFacet.Rotation rotation, double dot,
+-            Color color) {
++            int size, LinLog dim_x, LinLog dim_y, Rotation rotation, double dot, Color color) {
+         this.col_x = col_x;
+         this.col_y = col_y;
+         this.min_x = min_x;
+diff --git a/modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotFacet.java b/modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotFacet.java
+index 82e0ed64a..f8163906a 100644
+--- a/modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotFacet.java
++++ b/modules/core/src/main/java/com/google/refine/browsing/facets/ScatterplotFacet.java
+@@ -78,7 +78,7 @@ public class ScatterplotFacet implements Facet {
+ 
+     // @formatter:off
+     public enum LinLog {
+-        @JsonInclude(Include.ALWAYS) @JsonEnumDefaultValue @JsonProperty("lin") LIN,
++        @JsonEnumDefaultValue @JsonProperty("lin") LIN,
+         @JsonProperty("log") LOG;
+     }
+ 
+@@ -134,10 +134,10 @@ public class ScatterplotFacet implements Facet {
+         @JsonProperty(DIM_Y)
+         protected LinLog dim_y = LinLog.LIN;
+ 
+-        @JsonProperty(value = ROTATION)
++        @JsonProperty(ROTATION)
+         protected Rotation rotation = Rotation.NO_ROTATION; // Default value "none" if missing
+ 
+-        @JsonProperty(value = ROTATION)
++        @JsonProperty(ROTATION)
+         @JsonInclude(Include.NON_NULL)
+         public Rotation getRotation() {
+             // Don't serialize default value
+@@ -345,7 +345,7 @@ public class ScatterplotFacet implements Facet {
+         return config.dim_x;
+     }
+ 
+-    @JsonProperty(value = DIM_Y)
++    @JsonProperty(DIM_Y)
+     public LinLog getDimY() {
+         return config.dim_y;
+     }
+@@ -355,10 +355,10 @@ public class ScatterplotFacet implements Facet {
+         return config.dot;
+     }
+ 
+-    @JsonProperty(value = ROTATION)
++    @JsonProperty(ROTATION)
+     @JsonInclude(Include.NON_NULL)
+     public Rotation getRotation() {
+-        return config.rotation == Rotation.NO_ROTATION ? null : config.rotation;
++        return config.getRotation();
+     }
+ 
+     @JsonProperty(COLOR)
+@@ -640,12 +640,9 @@ public class ScatterplotFacet implements Facet {
+     private static double scale(double value, double min, double max, LinLog dim, double size) {
+         double relative = value - min;
+         double range = max - min;
+-        if (dim == LinLog.LOG) {
+-            value = Math.log10(relative + 1) * size / Math.log10(range + 1);
+-        } else {
+-            value = relative * size / range;
+-        }
+-        return value;
++        return dim == LinLog.LOG
++                ? Math.log10(relative + 1) * size / Math.log10(range + 1)
++                : relative * size / range;
+     }
+ 
+ }

@@ -1,0 +1,2 @@
+Preparing worktree (detached HEAD 54b7050d4)
+HEAD is now at 54b7050d4 Improve exporter error reporting & XLS/XLSX error handling. Fixes #7368 & #352. (#7459)

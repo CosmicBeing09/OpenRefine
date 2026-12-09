@@ -1,0 +1,64 @@
+{
+  "commit": "54b7050d418e5cdebdfbe1a57c50055ba2f1bacd",
+  "short": "54b7050d41",
+  "subject": "Improve exporter error reporting & XLS/XLSX error handling. Fixes #7368 & #352. (#7459)",
+  "author": "Tom Morris",
+  "date": "2025-09-26",
+  "status": "done",
+  "verdict": "preserved",
+  "simplify_commit": "240de4bc7f6ccc314467c3d554163bbcea6ceb60",
+  "branch": "simplify/54b7050d41",
+  "claude": {
+    "version": "2.1.337",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "main_models": [
+      "claude-opus-5-5"
+    ],
+    "reviewer_models": [
+      "claude-opus-5-5"
+    ],
+    "model_warnings": [],
+    "minutes": 0.1,
+    "cost_usd": 1.272,
+    "turns": 1,
+    "subagents": 4,
+    "permission_denials": 0,
+    "mcp_servers": []
+  },
+  "changes": {
+    "files_changed": 2,
+    "lines_added": 46,
+    "lines_deleted": 43,
+    "net_lines": 3,
+    "methods_removed": [],
+    "methods_added": [],
+    "classes_added": [],
+    "classes_removed": [],
+    "superclass_changes": [],
+    "tests_edited": [
+      "main/tests/cypress/cypress/e2e/project/project-header/export_project.cy.js"
+    ]
+  },
+  "rm": {
+    "upstream": {
+      "count": 2,
+      "types": "Assert Throws x1, Extract Superclass x1"
+    },
+    "simplify": {
+      "count": 1,
+      "types": "Extract Variable x1"
+    }
+  },
+  "checks": {
+    "enabled": true,
+    "lint_before": "pass",
+    "lint_after": "pass",
+    "tests_before": "66 run, 0 failed, 0 errors",
+    "tests_after": "66 run, 0 failed, 0 errors",
+    "smoke_before": "16 passed, 0 failed",
+    "smoke_after": "16 passed, 0 failed",
+    "modules": "main,modules/core",
+    "test_filter": "com/google/refine/commands/project/*Test*.java,com/google/refine/exporters/*Test*.java,com/google/refine/exporters/sql/*Test*.java"
+  }
+}

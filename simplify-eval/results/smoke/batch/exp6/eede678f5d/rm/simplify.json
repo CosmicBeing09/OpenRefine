@@ -1,0 +1,75 @@
+{
+"commits": [
+{
+	"repository": "https://github.com/OpenRefine/OpenRefine.git",
+	"sha1": "2472491f9b7858689d4cb02802ecf792b89570d6",
+	"url": "https://github.com/OpenRefine/OpenRefine/commit/2472491f9b7858689d4cb02802ecf792b89570d6",
+	"refactorings": [{
+	"type": "Extract Variable",
+	"description": "Extract Variable scale : int in method public evaluate(ctxt ExpressionContext) : QuantityValue from class org.openrefine.wikibase.schema.WbQuantityExpr",
+	"leftSideLocations": [{
+		"filePath": "extensions/wikibase/src/org/openrefine/wikibase/schema/WbQuantityExpr.java",
+		"startLine": 95,
+		"endLine": 97,
+		"startColumn": 13,
+		"endColumn": 14,
+		"codeElementType": "IF_STATEMENT",
+		"description": "statement with the initializer of the extracted variable",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "extensions/wikibase/src/org/openrefine/wikibase/schema/WbQuantityExpr.java",
+		"startLine": 100,
+		"endLine": 100,
+		"startColumn": 17,
+		"endColumn": 45,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "extracted variable declaration",
+		"codeElement": "scale : int"
+}, {
+		"filePath": "extensions/wikibase/src/org/openrefine/wikibase/schema/WbQuantityExpr.java",
+		"startLine": 101,
+		"endLine": 103,
+		"startColumn": 13,
+		"endColumn": 14,
+		"codeElementType": "IF_STATEMENT",
+		"description": "statement with the name of the extracted variable",
+		"codeElement": null
+}]
+},
+{
+	"type": "Extract Attribute",
+	"description": "Extract Attribute private MAX_ABS_SCALE : int in class org.openrefine.wikibase.schema.WbQuantityExpr",
+	"leftSideLocations": [{
+		"filePath": "extensions/wikibase/src/org/openrefine/wikibase/schema/WbQuantityExpr.java",
+		"startLine": 95,
+		"endLine": 97,
+		"startColumn": 13,
+		"endColumn": 14,
+		"codeElementType": "IF_STATEMENT",
+		"description": "statement with the initializer of the extracted attribute",
+		"codeElement": null
+}],
+	"rightSideLocations": [{
+		"filePath": "extensions/wikibase/src/org/openrefine/wikibase/schema/WbQuantityExpr.java",
+		"startLine": 52,
+		"endLine": 52,
+		"startColumn": 30,
+		"endColumn": 50,
+		"codeElementType": "FIELD_DECLARATION",
+		"description": "extracted attribute declaration",
+		"codeElement": "private MAX_ABS_SCALE : int"
+}, {
+		"filePath": "extensions/wikibase/src/org/openrefine/wikibase/schema/WbQuantityExpr.java",
+		"startLine": 101,
+		"endLine": 103,
+		"startColumn": 13,
+		"endColumn": 14,
+		"codeElementType": "IF_STATEMENT",
+		"description": "statement with the name of the extracted attribute",
+		"codeElement": null
+}]
+}
+]
+}]
+}

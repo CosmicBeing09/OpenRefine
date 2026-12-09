@@ -1,0 +1,15 @@
+commit bcc2499e3986b564d45ae721aded8fe6ce0b32fb
+Author: Tom Morris
+Date:   Sat Oct 10 18:20:06 2026 -0400
+
+    Fix scatterplot facet. Fixes #4926 (#7668)
+
+
+ .../commands/browsing/GetScatterplotCommand.java   |  50 ++----
+ .../grid/column/facet/scatterplot-facet.cy.js      | 100 +++++++++++-
+ .../browsing/facets/ScatterplotFacetTests.java     | 167 +++++++++++--------
+ .../browsing/ScatterplotDrawCommandTests.java      |  15 +-
+ .../facets/ScatterplotDrawingRowVisitor.java       |   7 +-
+ .../refine/browsing/facets/ScatterplotFacet.java   | 176 ++++++++++-----------
+ pom.xml                                            |   1 +
+ 7 files changed, 305 insertions(+), 211 deletions(-)

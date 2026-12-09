@@ -1,0 +1,47 @@
+
+== Preflight ==
+        Repo:   /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/4b08a2ae46-185258
+        Commit: 1134641a9
+  PASS  Java 25.0.1 (/Users/moul7361/Library/Java/JavaVirtualMachines/openjdk-25.0.1/Contents/Home/bin/java)
+  PASS  Apache Maven 3.9.11 (/opt/homebrew/bin/mvn)
+  PASS  Node v24.9.0 / npm 11.6.0
+  PASS  Port 3333 is free
+
+== Build (./refine build); the first run can take several minutes ==
+  FAIL  Build failed after 3s; last lines of build.log:
+        | [INFO] 
+        | [INFO] OpenRefine ......................................... SUCCESS [  0.176 s]
+        | [INFO] OpenRefine - core .................................. FAILURE [  0.489 s]
+        | [INFO] OpenRefine - GREL .................................. SKIPPED
+        | [INFO] OpenRefine - main .................................. SKIPPED
+        | [INFO] OpenRefine - server ................................ SKIPPED
+        | [INFO] OpenRefine - extensions ............................ SKIPPED
+        | [INFO] OpenRefine - Jython extension ...................... SKIPPED
+        | [INFO] OpenRefine - Wikibase extension .................... SKIPPED
+        | [INFO] OpenRefine - Database extension .................... SKIPPED
+        | [INFO] OpenRefine - PC-axis extension ..................... SKIPPED
+        | [INFO] OpenRefine - packaging ............................. SKIPPED
+        | [INFO] OpenRefine Java JMH benchmarks ..................... SKIPPED
+        | [INFO] ------------------------------------------------------------------------
+        | [INFO] BUILD FAILURE
+        | [INFO] ------------------------------------------------------------------------
+        | [INFO] Total time:  0.965 s
+        | [INFO] Finished at: 2026-12-07T18:55:57-07:00
+        | [INFO] ------------------------------------------------------------------------
+        | [ERROR] Failed to execute goal net.revelc.code:impsort-maven-plugin:1.9.0:sort (sort-imports) on project core: Error reading file /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/4b08a2ae46-185258/modules/core/src/main/java/com/google/refine/model/recon/StandardReconConfig.java: file: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/4b08a2ae46-185258/modules/core/src/main/java/com/google/refine/model/recon/StandardReconConfig.java; reason: the Java file contained parse errors -> [Help 1]
+        | [ERROR] 
+        | [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+        | [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+        | [ERROR] 
+        | [ERROR] For more information about the errors and possible solutions, please read the following articles:
+        | [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+        | [ERROR] 
+        | [ERROR] After correcting the problems, you can resume the build with the command
+        | [ERROR]   mvn <args> -rf :core
+        | Error: Error while running maven task 'process-resources'
+
+== Summary ==
+        4 passed, 1 failed, 0 warnings
+        Logs: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/run-20261207-185554
+
+SMOKE TEST FAILED

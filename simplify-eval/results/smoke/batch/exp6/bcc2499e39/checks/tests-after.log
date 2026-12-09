@@ -1,0 +1,259 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/opt/homebrew/Cellar/maven/3.9.11/libexec/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] Inspecting build with total of 4 modules...
+[INFO] Installing Nexus Staging features:
+[INFO]   ... total of 4 executions of maven-deploy-plugin replaced with nexus-staging-maven-plugin
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] OpenRefine                                                         [pom]
+[INFO] OpenRefine - core                                                  [jar]
+[INFO] OpenRefine - GREL                                                  [jar]
+[INFO] OpenRefine - main                                                  [jar]
+[INFO] 
+[INFO] ---------------------< org.openrefine:openrefine >----------------------
+[INFO] Building OpenRefine 3.10-SNAPSHOT                                  [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ openrefine ---
+[INFO] Deleting /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/target
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ openrefine ---
+[INFO] 
+[INFO] --- impsort:1.13.0:sort (sort-imports) @ openrefine ---
+[INFO] Processed 0 files in 00:00.001 (Already Sorted: 0, Needed Sorting: 0)
+[INFO] 
+[INFO] --- jacoco:0.8.15:prepare-agent (prepare-agent) @ openrefine ---
+[INFO] surefireArgs set to -javaagent:/Users/moul7361/.m2/repository/org/jacoco/org.jacoco.agent/0.8.15/org.jacoco.agent-0.8.15-runtime.jar=destfile=/Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/target/report/OpenRefine.exec,excludes=org/openrefine/messages/**/*
+[INFO] 
+[INFO] --- jacoco:0.8.15:report (default) @ openrefine ---
+[INFO] Skipping JaCoCo execution due to missing execution data file.
+[INFO] 
+[INFO] --- jacoco:0.8.15:merge (merge) @ openrefine ---
+[INFO] Loading execution data file /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/main/target/report/OpenRefine - main.exec
+[INFO] Loading execution data file /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/main/target/report/jacoco-merged.exec
+[INFO] Writing merged execution data to /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/target/report/jacoco-merged.exec
+[INFO] 
+[INFO] ------------------------< org.openrefine:core >-------------------------
+[INFO] Building OpenRefine - core 3.10-SNAPSHOT                           [2/4]
+[INFO]   from modules/core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ core ---
+[INFO] Deleting /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/modules/core/target
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ core ---
+[INFO] 
+[INFO] --- impsort:1.13.0:sort (sort-imports) @ core ---
+[INFO] Processed 272 files in 00:00.540 (Already Sorted: 272, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ core ---
+[INFO] Copying 47 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ core ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 211 source files with javac [debug release 21] to target/classes
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/modules/core/src/main/java/com/google/refine/commands/Command.java: Some input files use or override a deprecated API.
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/modules/core/src/main/java/com/google/refine/commands/Command.java: Recompile with -Xlint:deprecation for details.
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/modules/core/src/main/java/com/google/refine/ProjectMetadata.java: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/modules/core/src/main/java/com/google/refine/ProjectMetadata.java uses unchecked or unsafe operations.
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/modules/core/src/main/java/com/google/refine/ProjectMetadata.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ core ---
+[INFO] Building jar: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/modules/core/target/openrefine-core.jar
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ core ---
+[INFO] Copying 6 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- jacoco:0.8.15:prepare-agent (prepare-agent) @ core ---
+[INFO] surefireArgs set to "-javaagent:/Users/moul7361/.m2/repository/org/jacoco/org.jacoco.agent/0.8.15/org.jacoco.agent-0.8.15-runtime.jar=destfile=/Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/modules/core/target/report/OpenRefine - core.exec,excludes=org/openrefine/messages/**/*"
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ core ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 62 source files with javac [debug release 21] to target/test-classes
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/modules/core/src/test/java/com/google/refine/browsing/EngineConfigTests.java: Some input files use or override a deprecated API.
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/modules/core/src/test/java/com/google/refine/browsing/EngineConfigTests.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- jar:3.5.1:test-jar (test-jar) @ core ---
+[INFO] Building jar: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/modules/core/target/openrefine-core-tests.jar
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ core ---
+[INFO] 
+[INFO] --- jacoco:0.8.15:report (default) @ core ---
+[INFO] Skipping JaCoCo execution due to missing execution data file.
+[INFO] 
+[INFO] --- jacoco:0.8.15:merge (merge) @ core ---
+[INFO] Loading execution data file /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/main/target/report/OpenRefine - main.exec
+[INFO] Loading execution data file /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/main/target/report/jacoco-merged.exec
+[INFO] Writing merged execution data to /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/modules/core/target/report/jacoco-merged.exec
+[INFO] 
+[INFO] ------------------------< org.openrefine:grel >-------------------------
+[INFO] Building OpenRefine - GREL 3.10-SNAPSHOT                           [3/4]
+[INFO]   from modules/grel/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ grel ---
+[INFO] Deleting /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/modules/grel/target
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ grel ---
+[INFO] 
+[INFO] --- impsort:1.13.0:sort (sort-imports) @ grel ---
+[INFO] Processed 209 files in 00:00.156 (Already Sorted: 209, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ grel ---
+[INFO] Copying 186 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ grel ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 147 source files with javac [debug release 21] to target/classes
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/modules/grel/src/main/java/com/google/refine/expr/functions/strings/Chomp.java: Some input files use or override a deprecated API.
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/modules/grel/src/main/java/com/google/refine/expr/functions/strings/Chomp.java: Recompile with -Xlint:deprecation for details.
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/modules/grel/src/main/java/com/google/refine/expr/functions/arrays/Zip.java: Some input files use unchecked or unsafe operations.
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/modules/grel/src/main/java/com/google/refine/expr/functions/arrays/Zip.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ grel ---
+[INFO] Building jar: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/modules/grel/target/openrefine-grel.jar
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ grel ---
+[INFO] skip non existing resourceDirectory /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/modules/grel/src/test/resources
+[INFO] 
+[INFO] --- jacoco:0.8.15:prepare-agent (prepare-agent) @ grel ---
+[INFO] surefireArgs set to "-javaagent:/Users/moul7361/.m2/repository/org/jacoco/org.jacoco.agent/0.8.15/org.jacoco.agent-0.8.15-runtime.jar=destfile=/Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/modules/grel/target/report/OpenRefine - GREL.exec,excludes=org/openrefine/messages/**/*"
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ grel ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 66 source files with javac [debug release 21] to target/test-classes
+[WARNING] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/modules/grel/src/test/java/com/google/refine/grel/FunctionTests.java:[92,51] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/modules/grel/src/test/java/com/google/refine/grel/FunctionTests.java:[112,50] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[WARNING] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/modules/grel/src/test/java/com/google/refine/grel/FunctionTests.java:[113,50] Integer(int) in java.lang.Integer has been deprecated and marked for removal
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/modules/grel/src/test/java/com/google/refine/expr/functions/CrossTests.java: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/modules/grel/src/test/java/com/google/refine/expr/functions/CrossTests.java uses unchecked or unsafe operations.
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/modules/grel/src/test/java/com/google/refine/expr/functions/CrossTests.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- jar:3.5.1:test-jar (test-jar) @ grel ---
+[INFO] Building jar: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/modules/grel/target/openrefine-grel-tests.jar
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ grel ---
+[INFO] 
+[INFO] --- jacoco:0.8.15:report (default) @ grel ---
+[INFO] Skipping JaCoCo execution due to missing execution data file.
+[INFO] 
+[INFO] --- jacoco:0.8.15:merge (merge) @ grel ---
+[INFO] Loading execution data file /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/main/target/report/OpenRefine - main.exec
+[INFO] Loading execution data file /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/main/target/report/jacoco-merged.exec
+[INFO] Writing merged execution data to /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/modules/grel/target/report/jacoco-merged.exec
+[INFO] 
+[INFO] ------------------------< org.openrefine:main >-------------------------
+[INFO] Building OpenRefine - main 3.10-SNAPSHOT                           [4/4]
+[INFO]   from main/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ main ---
+[INFO] Deleting /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/main/target
+[INFO] Deleting /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/main/webapp/WEB-INF/lib
+[INFO] 
+[INFO] --- git-commit-id:4.9.10:revision (get-the-git-infos) @ main ---
+[INFO] 
+[INFO] --- build-helper:3.6.2:add-source (default) @ main ---
+[INFO] Source directory: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/main/src added.
+[INFO] Source directory: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/main/target/generated-sources added.
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ main ---
+[INFO] 
+[INFO] --- impsort:1.13.0:sort (sort-imports) @ main ---
+[INFO] Processed 285 files in 00:00.317 (Already Sorted: 285, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ main ---
+[INFO] Copying 160 resources from src to target/classes
+[INFO] Copying 94 resources from resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ main ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 162 source files with javac [debug release 21] to target/classes
+[WARNING] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/main/src/com/google/refine/importers/SeparatorBasedImporter.java:[193,66] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.Object for a varargs call
+  cast to java.lang.Object[] for a non-varargs call and to suppress this warning
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/main/src/com/google/refine/operations/cell/MassEditOperation.java: Some input files use or override a deprecated API.
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/main/src/com/google/refine/operations/cell/MassEditOperation.java: Recompile with -Xlint:deprecation for details.
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/main/src/com/google/refine/commands/expr/GetExpressionHistoryCommand.java: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/main/src/com/google/refine/commands/expr/GetExpressionHistoryCommand.java uses unchecked or unsafe operations.
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/main/src/com/google/refine/commands/expr/GetExpressionHistoryCommand.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ main ---
+[INFO] Building jar: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/main/webapp/WEB-INF/lib/openrefine-main.jar
+[INFO] 
+[INFO] --- dependency:3.11.0:copy-dependencies (default) @ main ---
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ main ---
+[INFO] Copying 55 resources from tests/data to target/test-classes
+[INFO] 
+[INFO] --- jacoco:0.8.15:prepare-agent (prepare-agent) @ main ---
+[INFO] surefireArgs set to "-javaagent:/Users/moul7361/.m2/repository/org/jacoco/org.jacoco.agent/0.8.15/org.jacoco.agent-0.8.15-runtime.jar=destfile=/Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/main/target/report/OpenRefine - main.exec,excludes=org/marc4j/converter/impl/*CodeTableGenerated*:com/google/refine/clustering/binning/Metaphone3.class"
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ main ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 125 source files with javac [debug release 21] to target/test-classes
+[WARNING] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/main/tests/server/src/com/google/refine/commands/cell/EditOneCellCommandTests.java:[82,22] Long(long) in java.lang.Long has been deprecated and marked for removal
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/main/tests/server/src/com/google/refine/commands/expr/ExpressionCommandTestBase.java: Some input files use or override a deprecated API.
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/main/tests/server/src/com/google/refine/commands/expr/ExpressionCommandTestBase.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ main ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] TestNG is present. Adding per default org.junit.support:testng-engine:1.1.0
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.google.refine.commands.browsing.GetClusteringFunctionsAndDistancesCommandTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/moul7361/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.7/byte-buddy-agent-1.17.7.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.532 s -- in com.google.refine.commands.browsing.GetClusteringFunctionsAndDistancesCommandTest
+[INFO] Running com.google.refine.browsing.facets.NominalFacetChoiceTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.google.refine.browsing.facets.NominalFacetChoiceTests
+[INFO] Running com.google.refine.commands.browsing.ComputeClustersCommandTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.109 s -- in com.google.refine.commands.browsing.ComputeClustersCommandTests
+[INFO] Running com.google.refine.commands.browsing.ComputeFacetsCommandTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.google.refine.commands.browsing.ComputeFacetsCommandTests
+[INFO] Running com.google.refine.browsing.facets.RangeFacetTests
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.027 s -- in com.google.refine.browsing.facets.RangeFacetTests
+[INFO] Running com.google.refine.browsing.facets.ScatterplotFacetTests
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.043 s -- in com.google.refine.browsing.facets.ScatterplotFacetTests
+[INFO] Running com.google.refine.browsing.facets.ListFacetTests
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in com.google.refine.browsing.facets.ListFacetTests
+[INFO] Running com.google.refine.browsing.facets.TimeRangeFacetTests
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in com.google.refine.browsing.facets.TimeRangeFacetTests
+[INFO] Running com.google.refine.browsing.facets.TextSearchFacetTests
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in com.google.refine.browsing.facets.TextSearchFacetTests
+[INFO] Running com.google.refine.commands.browsing.ScatterplotDrawCommandTests
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.google.refine.commands.browsing.ScatterplotDrawCommandTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 41, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.15:report (default) @ main ---
+[INFO] Loading execution data file /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/main/target/report/OpenRefine - main.exec
+[INFO] Analyzed bundle 'OpenRefine - main' with 270 classes
+[INFO] 
+[INFO] --- jacoco:0.8.15:merge (merge) @ main ---
+[INFO] Loading execution data file /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/main/target/report/OpenRefine - main.exec
+[INFO] Writing merged execution data to /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6/worktrees/bcc2499e39-031719/main/target/report/jacoco-merged.exec
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for OpenRefine 3.10-SNAPSHOT:
+[INFO] 
+[INFO] OpenRefine ......................................... SUCCESS [  0.265 s]
+[INFO] OpenRefine - core .................................. SUCCESS [  2.367 s]
+[INFO] OpenRefine - GREL .................................. SUCCESS [  0.950 s]
+[INFO] OpenRefine - main .................................. SUCCESS [  4.510 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.396 s
+[INFO] Finished at: 2026-12-08T03:20:25-07:00
+[INFO] ------------------------------------------------------------------------

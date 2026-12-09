@@ -1,0 +1,12 @@
+commit 4b08a2ae46bf4aefffee38b6d2f22e37030e94b1
+Author: DeepakJaiswar25
+Date:   Wed Aug 5 01:17:39 2026 -0500
+
+    Fix #7330: Make stop words editable via preferences (#7807)
+
+
+ .../java/com/google/refine/ProjectManager.java     |  1 +
+ .../refine/model/recon/StandardReconConfig.java    | 44 ++++++++++++++++------
+ .../google/refine/io/FileProjectManagerTests.java  |  3 +-
+ .../model/recon/StandardReconConfigTests.java      | 37 ++++++++++++++++++
+ 4 files changed, 72 insertions(+), 13 deletions(-)

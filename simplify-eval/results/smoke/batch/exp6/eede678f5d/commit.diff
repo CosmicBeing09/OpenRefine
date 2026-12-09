@@ -1,0 +1,48 @@
+diff --git a/extensions/wikibase/src/org/openrefine/wikibase/schema/WbQuantityExpr.java b/extensions/wikibase/src/org/openrefine/wikibase/schema/WbQuantityExpr.java
+index 87a2170a0..eae3f40a3 100644
+--- a/extensions/wikibase/src/org/openrefine/wikibase/schema/WbQuantityExpr.java
++++ b/extensions/wikibase/src/org/openrefine/wikibase/schema/WbQuantityExpr.java
+@@ -89,6 +89,13 @@ public class WbQuantityExpr implements WbExpression<QuantityValue> {
+         try {
+             parsedAmount = new BigDecimal(originalAmount);
+ 
++            // amounts with extreme exponents (e.g. "1E+2147483647") are stored
++            // compactly by BigDecimal, but expanding them with toPlainString()
++            // below would exhaust memory: treat them as invalid amounts instead
++            if (parsedAmount.scale() > 1000 || parsedAmount.scale() < -1000) {
++                throw new NumberFormatException();
++            }
++
+             if (originalAmount.contains("E")) {
+                 // engineering notation: we derive the precision from
+                 // the expression (feature!)
+diff --git a/extensions/wikibase/tests/src/org/openrefine/wikibase/schema/WbQuantityExprTest.java b/extensions/wikibase/tests/src/org/openrefine/wikibase/schema/WbQuantityExprTest.java
+index 4ba493fac..df0b729e4 100644
+--- a/extensions/wikibase/tests/src/org/openrefine/wikibase/schema/WbQuantityExprTest.java
++++ b/extensions/wikibase/tests/src/org/openrefine/wikibase/schema/WbQuantityExprTest.java
+@@ -112,6 +112,25 @@ public class WbQuantityExprTest extends WbExpressionTest<QuantityValue> {
+         assertEquals("38450", val.getUpperBound().toString());
+     }
+ 
++    @Test
++    public void testExtremeExponent() {
++        setRow("1E+2147483647");
++        isSkipped(exprWithoutUnit);
++    }
++
++    @Test
++    public void testExtremeNegativeExponent() {
++        setRow("1E-2000000000");
++        isSkipped(exprWithoutUnit);
++    }
++
++    @Test
++    public void testLargeValidExponent() throws SkipSchemaExpressionException, QAWarningException {
++        setRow("1.5E+100");
++        QuantityValue val = exprWithoutUnit.evaluate(ctxt);
++        assertEquals(0, new BigDecimal("1.5E+100").compareTo(val.getNumericValue()));
++    }
++
+     @Test
+     public void testValidate() throws ModelException {
+         ColumnModel columnModel = new ColumnModel();

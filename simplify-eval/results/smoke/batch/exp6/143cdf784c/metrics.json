@@ -1,0 +1,62 @@
+{
+  "commit": "143cdf784c09574df9a4d48f1415fc6679ee94cc",
+  "short": "143cdf784c",
+  "subject": "Wikibase: Clean up unused constants and dead code in ItemRequiresScrutinizer (#7895)",
+  "author": "Devansh Patel",
+  "date": "2026-09-09",
+  "status": "done",
+  "verdict": "preserved",
+  "simplify_commit": "f0236d9849d505941e6cffcf05fb0d1e66072b1e",
+  "branch": "simplify/143cdf784c",
+  "claude": {
+    "version": "2.1.337",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "main_models": [
+      "claude-opus-5-5"
+    ],
+    "reviewer_models": [
+      "claude-opus-5-5"
+    ],
+    "model_warnings": [],
+    "minutes": 0.5,
+    "cost_usd": 1.323,
+    "turns": 7,
+    "subagents": 4,
+    "permission_denials": 2,
+    "mcp_servers": []
+  },
+  "changes": {
+    "files_changed": 2,
+    "lines_added": 19,
+    "lines_deleted": 38,
+    "net_lines": -19,
+    "methods_removed": [],
+    "methods_added": [],
+    "classes_added": [],
+    "classes_removed": [],
+    "superclass_changes": [],
+    "tests_edited": []
+  },
+  "rm": {
+    "upstream": {
+      "count": 1,
+      "types": "Rename Method x1"
+    },
+    "simplify": {
+      "count": 2,
+      "types": "Extract Variable x2"
+    }
+  },
+  "checks": {
+    "enabled": true,
+    "lint_before": "pass",
+    "lint_after": "pass",
+    "tests_before": "112 run, 0 failed, 0 errors",
+    "tests_after": "112 run, 0 failed, 0 errors",
+    "smoke_before": "17 passed, 0 failed",
+    "smoke_after": "17 passed, 0 failed",
+    "modules": "extensions/wikibase",
+    "test_filter": "org/openrefine/wikibase/qa/scrutinizers/*Test*.java"
+  }
+}

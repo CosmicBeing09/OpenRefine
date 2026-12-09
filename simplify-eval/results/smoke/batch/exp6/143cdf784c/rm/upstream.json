@@ -1,0 +1,33 @@
+{
+"commits": [
+{
+	"repository": "https://github.com/OpenRefine/OpenRefine.git",
+	"sha1": "143cdf784c09574df9a4d48f1415fc6679ee94cc",
+	"url": "https://github.com/OpenRefine/OpenRefine/commit/143cdf784c09574df9a4d48f1415fc6679ee94cc",
+	"refactorings": [{
+	"type": "Rename Method",
+	"description": "Rename Method public testExistingItemTrigger() : void renamed to public testExistingItemDoesNotTriggerWarning() : void in class org.openrefine.wikibase.qa.scrutinizers.ItemRequiresScrutinizerTest",
+	"leftSideLocations": [{
+		"filePath": "extensions/wikibase/tests/src/org/openrefine/wikibase/qa/scrutinizers/ItemRequiresScrutinizerTest.java",
+		"startLine": 44,
+		"endLine": 65,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "original method declaration",
+		"codeElement": "public testExistingItemTrigger() : void"
+}],
+	"rightSideLocations": [{
+		"filePath": "extensions/wikibase/tests/src/org/openrefine/wikibase/qa/scrutinizers/ItemRequiresScrutinizerTest.java",
+		"startLine": 44,
+		"endLine": 69,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "renamed method declaration",
+		"codeElement": "public testExistingItemDoesNotTriggerWarning() : void"
+}]
+}
+]
+}]
+}

@@ -1,0 +1,5 @@
+HTTP/1.1 302 Found
+Date: Tue, 08 Dec 2026 02:18:04 GMT
+Location: http://127.0.0.1:3333/project?project=2567524130722
+Content-Length: 0
+

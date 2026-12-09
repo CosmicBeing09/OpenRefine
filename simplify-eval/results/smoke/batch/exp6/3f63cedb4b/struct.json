@@ -1,0 +1,19 @@
+{
+  "files_changed": 6,
+  "lines_added": 50,
+  "lines_deleted": 82,
+  "net_lines": -32,
+  "methods_removed": [
+    "ExpressionRenamingUtils.java: renameExpressionIfNeeded(String,Optional<String>,Map<String,String>)",
+    "ExpressionRenamingUtils.java: requiresExpressionRename(Evaluable,Optional<String>,Map<String,String>)",
+    "ExpressionRenamingUtils.java: isBaseColumn(String,Optional<String>)",
+    "ExpressionRenamingUtils.java: isNonIdentityRename(String,Map<String,String>)"
+  ],
+  "methods_added": [
+    "ExpressionRenamingUtils.java: renameExpressionIfNeeded(String,String,Map<String,String>)"
+  ],
+  "classes_added": [],
+  "classes_removed": [],
+  "superclass_changes": [],
+  "tests_edited": []
+}

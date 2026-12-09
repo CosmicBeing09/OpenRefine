@@ -1,0 +1,213 @@
+diff --git a/main/src/com/google/refine/exporters/CsvExporter.java b/main/src/com/google/refine/exporters/CsvExporter.java
+index a2bff10eb..8a6979480 100644
+--- a/main/src/com/google/refine/exporters/CsvExporter.java
++++ b/main/src/com/google/refine/exporters/CsvExporter.java
+@@ -33,6 +33,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ 
+ package com.google.refine.exporters;
+ 
++import java.io.FilterWriter;
+ import java.io.IOException;
+ import java.io.Writer;
+ import java.util.List;
+@@ -45,7 +46,6 @@ import com.univocity.parsers.common.AbstractWriter;
+ import com.univocity.parsers.csv.CsvFormat;
+ import com.univocity.parsers.csv.CsvWriter;
+ import com.univocity.parsers.csv.CsvWriterSettings;
+-import com.univocity.parsers.tsv.TsvFormat;
+ import com.univocity.parsers.tsv.TsvWriter;
+ import com.univocity.parsers.tsv.TsvWriterSettings;
+ import org.slf4j.Logger;
+@@ -58,8 +58,6 @@ import com.google.refine.util.ParsingUtilities;
+ public class CsvExporter implements WriterExporter {
+ 
+     static CsvFormat DEFAULT_FORMAT = new CsvWriterSettings().getFormat();
+-    static TsvFormat TSV_FORMAT = new TsvWriterSettings().getFormat();
+-    static char DEFAULT_SEPARATOR = DEFAULT_FORMAT.getDelimiter();
+     static String DEFAULT_LINE_ENDING = DEFAULT_FORMAT.getLineSeparatorString();
+ 
+     final static Logger logger = LoggerFactory.getLogger("CsvExporter");
+@@ -94,7 +92,7 @@ public class CsvExporter implements WriterExporter {
+                 options = ParsingUtilities.mapper.readValue(optionsString, Configuration.class);
+             } catch (IOException e) {
+                 // Ignore and keep options null.
+-                e.printStackTrace();
++                logger.warn("Invalid options string ignored: {}", optionsString, e);
+             }
+         }
+         if (options.separator == null) {
+@@ -112,10 +110,14 @@ public class CsvExporter implements WriterExporter {
+         AbstractWriter csvWriter;
+         if ("\t".equals(separator)) {
+             TsvWriterSettings tsvSettings = new TsvWriterSettings();
++            if (lineSeparator.contains(String.valueOf(tsvSettings.getFormat().getEscapeChar()))) {
++                throw new IOException("Line separator cannot contain the escape character (\\)");
++            }
+             tsvSettings.setIgnoreLeadingWhitespaces(false);
+             tsvSettings.setIgnoreTrailingWhitespaces(false);
+             tsvSettings.getFormat().setLineSeparator(lineSeparator);
+-            csvWriter = new TsvWriter(writer, tsvSettings);
++            // TODO: We need an export setting to control whether we escape output
++            csvWriter = new TsvWriter(new DoubleBackslashFilterWriter(writer), tsvSettings);
+         } else {
+             CsvWriterSettings settings = new CsvWriterSettings();
+             settings.setIgnoreLeadingWhitespaces(false);
+@@ -141,6 +143,7 @@ public class CsvExporter implements WriterExporter {
+ 
+             @Override
+             public void endFile() {
++                csvWriter.flush();
+             }
+ 
+             @Override
+@@ -161,4 +164,70 @@ public class CsvExporter implements WriterExporter {
+     public String getContentType() {
+         return "text/plain";
+     }
++
++    /**
++     * Filter to work around the fact that the TSV writer doesn't offer a setting to avoid escaping backslashes, so we
++     * collapse doubled backslashes after the fact while leaving {@code \t}, {@code \n}, and {@code \r} alone.
++     */
++    private static class DoubleBackslashFilterWriter extends FilterWriter {
++
++        private boolean pendingBackslash = false;
++
++        private DoubleBackslashFilterWriter(Writer out) {
++            super(out);
++        }
++
++        @Override
++        public void write(int c) throws IOException {
++            writeChar((char) c);
++        }
++
++        @Override
++        public void write(char[] cbuf, int off, int len) throws IOException {
++            for (int i = off; i < off + len; i++) {
++                writeChar(cbuf[i]);
++            }
++        }
++
++        @Override
++        public void write(String str, int off, int len) throws IOException {
++            for (int i = off; i < off + len; i++) {
++                writeChar(str.charAt(i));
++            }
++        }
++
++        @Override
++        public void flush() throws IOException {
++            flushPendingBackslash();
++            super.flush();
++        }
++
++        @Override
++        public void close() throws IOException {
++            flushPendingBackslash();
++            super.close();
++        }
++
++        private void writeChar(char c) throws IOException {
++            if (c == '\\') {
++                if (pendingBackslash) {
++                    out.write('\\');
++                    pendingBackslash = false;
++                } else {
++                    pendingBackslash = true;
++                }
++            } else {
++                flushPendingBackslash();
++                out.write(c);
++            }
++        }
++
++        private void flushPendingBackslash() throws IOException {
++            if (pendingBackslash) {
++                out.write('\\');
++                pendingBackslash = false;
++            }
++        }
++    }
++
+ }
+diff --git a/main/tests/server/src/com/google/refine/exporters/CsvExporterTests.java b/main/tests/server/src/com/google/refine/exporters/CsvExporterTests.java
+index bbe8f0357..24b577fe7 100644
+--- a/main/tests/server/src/com/google/refine/exporters/CsvExporterTests.java
++++ b/main/tests/server/src/com/google/refine/exporters/CsvExporterTests.java
+@@ -209,22 +209,6 @@ public class CsvExporterTests extends RefineTest {
+                 ",row2cell1,row2cell2\n");
+     }
+ 
+-    // all date type cells are in unified format
+-    /**
+-     * @Ignore
+-     * @Test public void exportDateColumnsPreVersion28(){ CreateGrid(1,2); Calendar calendar = Calendar.getInstance();
+-     *       Date date = new Date();
+-     * 
+-     *       when(options.getProperty("printColumnHeader")).thenReturn("false"); project.rows.get(0).cells.set(0, new
+-     *       Cell(calendar, null)); project.rows.get(0).cells.set(1, new Cell(date, null));
+-     * 
+-     *       try { SUT.export(project, options, engine, writer); } catch (IOException e) { Assert.fail(); }
+-     * 
+-     *       String expectedOutput = ParsingUtilities.instantToLocalDateTimeString(calendar.toInstant()) + "," +
+-     *       ParsingUtilities.instantToLocalDateTimeString(date.toInstant()) + "\n";
+-     * 
+-     *       assertEqualsSystemLineEnding(writer.toString(), expectedOutput); }
+-     */
+     // helper methods
+ 
+     protected void CreateColumns(int noOfColumns) {
+diff --git a/main/tests/server/src/com/google/refine/exporters/TsvExporterTests.java b/main/tests/server/src/com/google/refine/exporters/TsvExporterTests.java
+index 5ceb13410..82f1c13d4 100644
+--- a/main/tests/server/src/com/google/refine/exporters/TsvExporterTests.java
++++ b/main/tests/server/src/com/google/refine/exporters/TsvExporterTests.java
+@@ -37,6 +37,7 @@ import static org.mockito.Mockito.mock;
+ import static org.mockito.Mockito.times;
+ import static org.mockito.Mockito.verify;
+ import static org.mockito.Mockito.when;
++import static org.testng.Assert.assertThrows;
+ 
+ import java.io.IOException;
+ import java.io.StringWriter;
+@@ -131,7 +132,7 @@ public class TsvExporterTests extends RefineTest {
+     }
+ 
+     @Test
+-    public void exportTsvWithComma() throws IOException {
++    public void exportTsvWithTab() throws IOException {
+         CreateGrid(3, 3);
+ 
+         project.rows.get(1).cells.set(1, new Cell("with\t tab", null));
+@@ -143,6 +144,31 @@ public class TsvExporterTests extends RefineTest {
+                 "row2cell0\trow2cell1\trow2cell2\n");
+     }
+ 
++    @Test
++    public void exportTsvWithBackslash() throws IOException {
++        CreateGrid(3, 3);
++
++        String testCell = "cell has a \\ backslash";
++        project.rows.get(1).cells.set(1, new Cell(testCell, null));
++        SUT.export(project, options, engine, writer);
++
++        assertEqualsSystemLineEnding(writer.toString(), "column0\tcolumn1\tcolumn2\n" +
++                "row0cell0\trow0cell1\trow0cell2\n" +
++                "row1cell0\t" + testCell + "\trow1cell2\n" +
++                "row2cell0\trow2cell1\trow2cell2\n");
++    }
++
++    @Test
++    public void exportTsvWithBackslashLineSeparator() throws IOException {
++        // 4 backslashes = 1 output after Java and JSON parsing
++        when(options.getProperty("options")).thenReturn("{\"lineSeparator\":\"\\\\\"}");
++        CreateGrid(3, 3);
++
++        String testCell = "cell string";
++        project.rows.get(1).cells.set(1, new Cell(testCell, null));
++        assertThrows(IOException.class, () -> SUT.export(project, options, engine, writer));
++    }
++
+     @Test
+     public void exportTsvWithQuote() throws IOException {
+         CreateGrid(3, 3);

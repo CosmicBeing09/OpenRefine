@@ -1,0 +1,33 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/opt/homebrew/Cellar/maven/3.9.11/libexec/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] Inspecting build with total of 1 modules...
+[INFO] Installing Nexus Staging features:
+[INFO]   ... total of 1 executions of maven-deploy-plugin replaced with nexus-staging-maven-plugin
+[INFO] 
+[INFO] ------------------------< org.openrefine:core >-------------------------
+[INFO] Building OpenRefine - core 3.10-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- formatter:2.17.1:validate (default-cli) @ core ---
+[INFO] Processed 272 files in 766ms (Formatted: 0, Unchanged: 272, Failed: 0, Readonly: 0)
+[INFO] 
+[INFO] --- impsort:1.9.0:check (default-cli) @ core ---
+(line 749,col 5) Record Declarations are not supported.
+[INFO] Processed 271 files in 00:00.131 (Already Sorted: 271, Needed Sorting: 0)
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.498 s
+[INFO] Finished at: 2026-12-07T18:55:52-07:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal net.revelc.code:impsort-maven-plugin:1.9.0:check (default-cli) on project core: Error reading file /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/4b08a2ae46-185258/modules/core/src/main/java/com/google/refine/model/recon/StandardReconConfig.java: file: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/4b08a2ae46-185258/modules/core/src/main/java/com/google/refine/model/recon/StandardReconConfig.java; reason: the Java file contained parse errors -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

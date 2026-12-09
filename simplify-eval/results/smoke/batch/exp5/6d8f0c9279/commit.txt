@@ -1,0 +1,10 @@
+commit 6d8f0c92794ac7419a9e9aa99310b23fef68006e
+Author: Dhyan Patel
+Date:   Fri Dec 12 02:14:19 2025 +0530
+
+    Improve safety of getIntElement() by adding null and bounds checks (#7553)
+
+
+ .../com/google/refine/util/JSONUtilitiesTest.java  | 42 ++++++++++++++++++++++
+ .../java/com/google/refine/util/JSONUtilities.java |  9 +++--
+ 2 files changed, 48 insertions(+), 3 deletions(-)

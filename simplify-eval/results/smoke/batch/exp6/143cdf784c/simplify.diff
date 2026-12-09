@@ -1,0 +1,90 @@
+diff --git a/extensions/wikibase/module/langs/translation-en.json b/extensions/wikibase/module/langs/translation-en.json
+index 644f5c2fe..57ed1c13e 100644
+--- a/extensions/wikibase/module/langs/translation-en.json
++++ b/extensions/wikibase/module/langs/translation-en.json
+@@ -210,12 +210,6 @@
+     "warnings-messages/new-item-requires-property-to-have-certain-values-with-suggested-value/body": "Property {added_property_entity} must have value set as {item_entity}, such as on item {example_entity}.",
+     "warnings-messages/new-item-requires-certain-other-statement/title": "{property_entity} requires statement with property {added_property_entity}.",
+     "warnings-messages/new-item-requires-certain-other-statement/body": "This property is expected to have another statement with property {added_property_entity} such as on item {example_entity}.",
+-    "warnings-messages/existing-item-requires-property-to-have-certain-values/title": "{property_entity} requires property {added_property_entity} to have certain values.",
+-    "warnings-messages/existing-item-requires-property-to-have-certain-values/body": "Property {added_property_entity} doesn't have appropriate values such as on item {example_entity}. If the item already has statements with property {added_property_entity} and with appropriate values in {wikibase_name}, then this warning can be ignored.",
+-    "warnings-messages/existing-item-requires-property-to-have-certain-values-with-suggested-value/title": "{property_entity} requires property {added_property_entity} with value set to {item_entity}.",
+-    "warnings-messages/existing-item-requires-property-to-have-certain-values-with-suggested-value/body": "On entities such as {example_entity}, property {added_property_entity} must have a value set to {item_entity}. If the entity already has statements with property {added_property_entity} and with appropriate values in {wikibase_name}, then this warning can be ignored.",
+-    "warnings-messages/existing-item-requires-certain-other-statement/title": "{property_entity} requires statement with property {added_property_entity}.",
+-    "warnings-messages/existing-item-requires-certain-other-statement/body": "This property is expected to have another statement with property {added_property_entity} such as on item {example_entity}. If the item already has statements with property {added_property_entity} in {wikibase_name}, then this warning can be ignored.",
+     "warnings-messages/values-should-not-be-used-as-qualifier/title": "Invalid value for qualifier {qualifier_entity} on statement {statement_entity}",
+     "warnings-messages/values-should-not-be-used-as-qualifier/body": "On items such as {example_entity}, an invalid value for qualifier {qualifier_entity} was supplied on statement {statement_entity}.",
+     "warnings-messages/no-references-provided/title": "{property_entity} requires at least one reference.",
+diff --git a/extensions/wikibase/src/org/openrefine/wikibase/qa/scrutinizers/ItemRequiresScrutinizer.java b/extensions/wikibase/src/org/openrefine/wikibase/qa/scrutinizers/ItemRequiresScrutinizer.java
+index 3259e20c4..3770d0016 100644
+--- a/extensions/wikibase/src/org/openrefine/wikibase/qa/scrutinizers/ItemRequiresScrutinizer.java
++++ b/extensions/wikibase/src/org/openrefine/wikibase/qa/scrutinizers/ItemRequiresScrutinizer.java
+@@ -84,17 +84,9 @@ public class ItemRequiresScrutinizer extends EditScrutinizer {
+         Map<PropertyIdValue, Set<Value>> propertyIdValueValueMap = new HashMap<>();
+         for (Statement statement : update.getAddedStatements()) {
+             Snak mainSnak = statement.getClaim().getMainSnak();
+-            PropertyIdValue pid = mainSnak.getPropertyId();
+-            Set<Value> values;
+             if (mainSnak instanceof ValueSnak) {
+-                Value value = ((ValueSnak) mainSnak).getValue();
+-                if (propertyIdValueValueMap.containsKey(pid)) {
+-                    values = propertyIdValueValueMap.get(pid);
+-                } else {
+-                    values = new HashSet<>();
+-                }
+-                values.add(value);
+-                propertyIdValueValueMap.put(pid, values);
++                propertyIdValueValueMap.computeIfAbsent(mainSnak.getPropertyId(), k -> new HashSet<>())
++                        .add(((ValueSnak) mainSnak).getValue());
+             }
+         }
+ 
+@@ -104,31 +96,26 @@ public class ItemRequiresScrutinizer extends EditScrutinizer {
+                 ItemRequiresConstraint constraint = new ItemRequiresConstraint(statement);
+                 PropertyIdValue itemRequiresPid = constraint.itemRequiresPid;
+                 List<Value> itemList = constraint.itemList;
++                String type;
+                 if (!propertyIdValueValueMap.containsKey(itemRequiresPid)) {
+-                    QAWarning issue = new QAWarning(
+-                            constraint.itemList.size() == 1 ? newItemRequireValueswithSuggestedValueType : newItemRequirePropertyType,
+-                            propertyId.getId() + itemRequiresPid.getId(),
+-                            QAWarning.Severity.WARNING, 1);
+-                    issue.setProperty("property_entity", propertyId);
+-                    issue.setProperty("added_property_entity", itemRequiresPid);
+-                    issue.setProperty("example_entity", update.getEntityId());
+-                    if (constraint.itemList.size() == 1) {
+-                        issue.setProperty("item_entity", (ItemIdValue) constraint.itemList.get(0));
+-                    }
+-                    addIssue(issue);
++                    type = newItemRequirePropertyType;
+                 } else if (raiseWarning(propertyIdValueValueMap, itemRequiresPid, itemList)) {
+-                    QAWarning issue = new QAWarning(
+-                            constraint.itemList.size() == 1 ? newItemRequireValueswithSuggestedValueType : newItemRequireValuesType,
+-                            propertyId.getId() + itemRequiresPid.getId(),
+-                            QAWarning.Severity.WARNING, 1);
+-                    issue.setProperty("property_entity", propertyId);
+-                    issue.setProperty("added_property_entity", itemRequiresPid);
+-                    issue.setProperty("example_entity", update.getEntityId());
+-                    if (constraint.itemList.size() == 1) {
+-                        issue.setProperty("item_entity", (ItemIdValue) constraint.itemList.get(0));
+-                    }
+-                    addIssue(issue);
++                    type = newItemRequireValuesType;
++                } else {
++                    continue;
++                }
++                boolean hasSuggestedValue = itemList.size() == 1;
++                QAWarning issue = new QAWarning(
++                        hasSuggestedValue ? newItemRequireValueswithSuggestedValueType : type,
++                        propertyId.getId() + itemRequiresPid.getId(),
++                        QAWarning.Severity.WARNING, 1);
++                issue.setProperty("property_entity", propertyId);
++                issue.setProperty("added_property_entity", itemRequiresPid);
++                issue.setProperty("example_entity", update.getEntityId());
++                if (hasSuggestedValue) {
++                    issue.setProperty("item_entity", (ItemIdValue) itemList.get(0));
+                 }
++                addIssue(issue);
+             }
+         }
+     }

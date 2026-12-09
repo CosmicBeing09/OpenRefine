@@ -1,0 +1,536 @@
+diff --git a/main/src/com/google/refine/commands/history/ApplyOperationsCommand.java b/main/src/com/google/refine/commands/history/ApplyOperationsCommand.java
+index b82828339..f2c976be6 100644
+--- a/main/src/com/google/refine/commands/history/ApplyOperationsCommand.java
++++ b/main/src/com/google/refine/commands/history/ApplyOperationsCommand.java
+@@ -93,6 +93,10 @@ public class ApplyOperationsCommand extends Command {
+             if (renamesJson != null) {
+                 renames = ParsingUtilities.mapper.readValue(renamesJson, new TypeReference<Map<String, String>>() {
+                 });
++                // Filter to remove identity renames
++                renames = renames.entrySet().stream()
++                        .filter(entry -> !entry.getKey().equals(entry.getValue()))
++                        .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+             }
+ 
+             Recipe recipe = ParsingUtilities.mapper.readValue(jsonString, Recipe.class);
+diff --git a/main/src/com/google/refine/operations/ExpressionRenamingUtils.java b/main/src/com/google/refine/operations/ExpressionRenamingUtils.java
+new file mode 100644
+index 000000000..f55fa6234
+--- /dev/null
++++ b/main/src/com/google/refine/operations/ExpressionRenamingUtils.java
+@@ -0,0 +1,77 @@
++/*******************************************************************************
++ * Copyright (C) 2026, OpenRefine contributors
++ * All rights reserved.
++ *
++ * Redistribution and use in source and binary forms, with or without
++ * modification, are permitted provided that the following conditions are met:
++ *
++ * 1. Redistributions of source code must retain the above copyright notice,
++ *    this list of conditions and the following disclaimer.
++ *
++ * 2. Redistributions in binary form must reproduce the above copyright notice,
++ *    this list of conditions and the following disclaimer in the documentation
++ *    and/or other materials provided with the distribution.
++ *
++ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
++ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
++ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
++ * ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
++ * LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
++ * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
++ * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
++ * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
++ * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
++ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
++ * POSSIBILITY OF SUCH DAMAGE.
++ ******************************************************************************/
++
++package com.google.refine.operations;
++
++import java.util.Map;
++import java.util.Optional;
++import java.util.Set;
++
++import com.google.refine.expr.Evaluable;
++import com.google.refine.expr.MetaParser;
++import com.google.refine.expr.ParsingException;
++import com.google.refine.util.NotImplementedException;
++
++public final class ExpressionRenamingUtils {
++
++    private ExpressionRenamingUtils() {
++    }
++
++    public static Optional<String> renameExpressionIfNeeded(
++            String expression,
++            Optional<String> baseColumnName,
++            Map<String, String> newColumnNames) {
++        try {
++            Evaluable evaluable = MetaParser.parse(expression);
++            if (!requiresExpressionRename(evaluable, baseColumnName, newColumnNames)) {
++                return Optional.of(expression);
++            }
++            return Optional.of(evaluable.renameColumnDependencies(newColumnNames).getFullSource());
++        } catch (ParsingException | NotImplementedException e) {
++            return Optional.empty();
++        }
++    }
++
++    private static boolean requiresExpressionRename(
++            Evaluable evaluable,
++            Optional<String> baseColumnName,
++            Map<String, String> newColumnNames) throws ParsingException {
++        Optional<Set<String>> dependencies = evaluable.getColumnDependencies(baseColumnName);
++        return dependencies.isPresent() && dependencies.get().stream()
++                .filter(columnName -> !isBaseColumn(columnName, baseColumnName))
++                .anyMatch(columnName -> isNonIdentityRename(columnName, newColumnNames));
++    }
++
++    private static boolean isBaseColumn(String columnName, Optional<String> baseColumnName) {
++        return baseColumnName.isPresent() && baseColumnName.get().equals(columnName);
++    }
++
++    private static boolean isNonIdentityRename(String columnName, Map<String, String> newColumnNames) {
++        String newName = newColumnNames.get(columnName);
++        return newName != null && !newName.equals(columnName);
++    }
++}
+diff --git a/main/src/com/google/refine/operations/cell/MassEditOperation.java b/main/src/com/google/refine/operations/cell/MassEditOperation.java
+index 5b156e846..ea8b85b66 100644
+--- a/main/src/com/google/refine/operations/cell/MassEditOperation.java
++++ b/main/src/com/google/refine/operations/cell/MassEditOperation.java
+@@ -61,8 +61,8 @@ import com.google.refine.model.Project;
+ import com.google.refine.model.Row;
+ import com.google.refine.model.changes.CellChange;
+ import com.google.refine.operations.EngineDependentMassCellOperation;
++import com.google.refine.operations.ExpressionRenamingUtils;
+ import com.google.refine.operations.OperationDescription;
+-import com.google.refine.util.NotImplementedException;
+ import com.google.refine.util.ParsingUtilities;
+ import com.google.refine.util.StringUtils;
+ 
+@@ -165,17 +165,18 @@ public class MassEditOperation extends EngineDependentMassCellOperation {
+ 
+     @Override
+     public AbstractOperation renameColumns(Map<String, String> newColumnNames) {
+-        try {
+-            Evaluable parsed = MetaParser.parse(_expression);
+-            Evaluable renamed = parsed.renameColumnDependencies(newColumnNames);
+-            return new MassEditOperation(
+-                    getEngineConfig().renameColumnDependencies(newColumnNames),
+-                    newColumnNames.getOrDefault(_columnName, _columnName),
+-                    renamed.getFullSource(),
+-                    _edits);
+-        } catch (ParsingException | NotImplementedException e) {
++        Optional<String> renamedExpression = ExpressionRenamingUtils.renameExpressionIfNeeded(
++                _expression,
++                Optional.of(_columnName),
++                newColumnNames);
++        if (renamedExpression.isEmpty()) {
+             return this;
+         }
++        return new MassEditOperation(
++                getEngineConfig().renameColumnDependencies(newColumnNames),
++                newColumnNames.getOrDefault(_columnName, _columnName),
++                renamedExpression.get(),
++                _edits);
+     }
+ 
+     @Override
+diff --git a/main/src/com/google/refine/operations/cell/TextTransformOperation.java b/main/src/com/google/refine/operations/cell/TextTransformOperation.java
+index 95fb78364..099e348a9 100644
+--- a/main/src/com/google/refine/operations/cell/TextTransformOperation.java
++++ b/main/src/com/google/refine/operations/cell/TextTransformOperation.java
+@@ -57,6 +57,7 @@ import com.google.refine.model.Project;
+ import com.google.refine.model.Row;
+ import com.google.refine.model.changes.CellChange;
+ import com.google.refine.operations.EngineDependentMassCellOperation;
++import com.google.refine.operations.ExpressionRenamingUtils;
+ import com.google.refine.operations.OnError;
+ import com.google.refine.operations.OperationDescription;
+ 
+@@ -145,18 +146,17 @@ public class TextTransformOperation extends EngineDependentMassCellOperation {
+ 
+     @Override
+     public TextTransformOperation renameColumns(Map<String, String> newColumnNames) {
+-        String renamedExpression;
+-        try {
+-            Evaluable evaluable = MetaParser.parse(_expression);
+-            Evaluable renamedEvaluable = evaluable.renameColumnDependencies(newColumnNames);
+-            renamedExpression = renamedEvaluable.getFullSource();
+-        } catch (ParsingException e) {
++        Optional<String> renamedExpression = ExpressionRenamingUtils.renameExpressionIfNeeded(
++                _expression,
++                Optional.of(_columnName),
++                newColumnNames);
++        if (renamedExpression.isEmpty()) {
+             return this;
+         }
+         return new TextTransformOperation(
+                 _engineConfig.renameColumnDependencies(newColumnNames),
+                 newColumnNames.getOrDefault(_columnName, _columnName),
+-                renamedExpression,
++                renamedExpression.get(),
+                 _onError,
+                 _repeat,
+                 _repeatCount);
+diff --git a/main/src/com/google/refine/operations/column/ColumnAdditionByFetchingURLsOperation.java b/main/src/com/google/refine/operations/column/ColumnAdditionByFetchingURLsOperation.java
+index 1ed0a9e06..83a2d0ba9 100644
+--- a/main/src/com/google/refine/operations/column/ColumnAdditionByFetchingURLsOperation.java
++++ b/main/src/com/google/refine/operations/column/ColumnAdditionByFetchingURLsOperation.java
+@@ -73,6 +73,7 @@ import com.google.refine.model.Row;
+ import com.google.refine.model.changes.CellAtRow;
+ import com.google.refine.model.changes.ColumnAdditionChange;
+ import com.google.refine.operations.EngineDependentOperation;
++import com.google.refine.operations.ExpressionRenamingUtils;
+ import com.google.refine.operations.OnError;
+ import com.google.refine.operations.OperationDescription;
+ import com.google.refine.process.LongRunningProcess;
+@@ -230,18 +231,17 @@ public class ColumnAdditionByFetchingURLsOperation extends EngineDependentOperat
+ 
+     @Override
+     public ColumnAdditionByFetchingURLsOperation renameColumns(Map<String, String> newColumnNames) {
+-        String renamedExpression;
+-        try {
+-            Evaluable evaluable = MetaParser.parse(_urlExpression);
+-            Evaluable renamedEvaluable = evaluable.renameColumnDependencies(newColumnNames);
+-            renamedExpression = renamedEvaluable.getFullSource();
+-        } catch (ParsingException e) {
++        Optional<String> renamedExpression = ExpressionRenamingUtils.renameExpressionIfNeeded(
++                _urlExpression,
++                Optional.of(_baseColumnName),
++                newColumnNames);
++        if (renamedExpression.isEmpty()) {
+             return this;
+         }
+         return new ColumnAdditionByFetchingURLsOperation(
+                 _engineConfig.renameColumnDependencies(newColumnNames),
+                 newColumnNames.getOrDefault(_baseColumnName, _baseColumnName),
+-                renamedExpression,
++                renamedExpression.get(),
+                 _onError,
+                 newColumnNames.getOrDefault(_newColumnName, _newColumnName),
+                 _columnInsertIndex,
+diff --git a/main/src/com/google/refine/operations/column/ColumnAdditionOperation.java b/main/src/com/google/refine/operations/column/ColumnAdditionOperation.java
+index 454f2ab84..2ffde7885 100644
+--- a/main/src/com/google/refine/operations/column/ColumnAdditionOperation.java
++++ b/main/src/com/google/refine/operations/column/ColumnAdditionOperation.java
+@@ -65,6 +65,7 @@ import com.google.refine.model.Row;
+ import com.google.refine.model.changes.CellAtRow;
+ import com.google.refine.model.changes.ColumnAdditionChange;
+ import com.google.refine.operations.EngineDependentOperation;
++import com.google.refine.operations.ExpressionRenamingUtils;
+ import com.google.refine.operations.OnError;
+ import com.google.refine.operations.OperationDescription;
+ 
+@@ -161,18 +162,17 @@ public class ColumnAdditionOperation extends EngineDependentOperation {
+ 
+     @Override
+     public AbstractOperation renameColumns(Map<String, String> newColumnNames) {
+-        String renamedExpression;
+-        try {
+-            Evaluable evaluable = MetaParser.parse(_expression);
+-            Evaluable renamedEvaluable = evaluable.renameColumnDependencies(newColumnNames);
+-            renamedExpression = renamedEvaluable.getFullSource();
+-        } catch (ParsingException e) {
++        Optional<String> renamedExpression = ExpressionRenamingUtils.renameExpressionIfNeeded(
++                _expression,
++                Optional.of(_baseColumnName),
++                newColumnNames);
++        if (renamedExpression.isEmpty()) {
+             return this;
+         }
+         return new ColumnAdditionOperation(
+                 getEngineConfig().renameColumnDependencies(newColumnNames),
+                 newColumnNames.getOrDefault(_baseColumnName, _baseColumnName),
+-                renamedExpression,
++                renamedExpression.get(),
+                 _onError,
+                 newColumnNames.getOrDefault(_newColumnName, _newColumnName),
+                 _columnInsertIndex);
+diff --git a/main/tests/server/src/com/google/refine/commands/history/ApplyOperationsCommandTests.java b/main/tests/server/src/com/google/refine/commands/history/ApplyOperationsCommandTests.java
+index 8e781b8bf..37b2651d4 100644
+--- a/main/tests/server/src/com/google/refine/commands/history/ApplyOperationsCommandTests.java
++++ b/main/tests/server/src/com/google/refine/commands/history/ApplyOperationsCommandTests.java
+@@ -225,6 +225,93 @@ public class ApplyOperationsCommandTests extends CommandTestBase {
+         assertTrue(node.get("message").asText().startsWith("Operation #1: Invalid expression"));
+     }
+ 
++    @Test
++    public void testEscapedBackslashInExpression() throws Exception {
++        String json = "[{"
++                + "   \"op\":\"core/text-transform\","
++                + "   \"engineConfig\":{\"mode\":\"row-based\",\"facets\":[]},"
++                + "   \"columnName\":\"bar\","
++                + "   \"expression\":\"grel:if(value==\\\"\\\\\\\\\\\",\\\"Backslash warning\\\",\\\"\\\")\","
++                + "   \"onError\":\"set-to-blank\","
++                + "   \"repeat\": false,"
++                + "   \"repeatCount\": 0"
++                + "}]";
++
++        when(request.getParameter("csrf_token")).thenReturn(Command.csrfFactory.getFreshToken());
++        when(request.getParameter("project")).thenReturn(Long.toString(project.id));
++        when(request.getParameter("operations")).thenReturn(json);
++
++        command.doPost(request, response);
++
++        String response = writer.toString();
++        JsonNode node = ParsingUtilities.mapper.readValue(response, JsonNode.class);
++        assertEquals(node.get("code").asText(), "ok");
++    }
++
++    @Test
++    public void testEscapedBackslashInExpressionWithIdentityRenames() throws Exception {
++        String json = "[{"
++                + "   \"op\":\"core/text-transform\","
++                + "   \"engineConfig\":{\"mode\":\"row-based\",\"facets\":[]},"
++                + "   \"columnName\":\"bar\","
++                + "   \"expression\":\"grel:if(value==\\\"\\\\\\\\\\\",\\\"Backslash warning\\\",\\\"\\\")\","
++                + "   \"onError\":\"set-to-blank\","
++                + "   \"repeat\": false,"
++                + "   \"repeatCount\": 0"
++                + "}]";
++
++        when(request.getParameter("csrf_token")).thenReturn(Command.csrfFactory.getFreshToken());
++        when(request.getParameter("project")).thenReturn(Long.toString(project.id));
++        when(request.getParameter("operations")).thenReturn(json);
++        when(request.getParameter("renames")).thenReturn("{\"bar\":\"bar\"}");
++
++        command.doPost(request, response);
++
++        String response = writer.toString();
++        JsonNode node = ParsingUtilities.mapper.readValue(response, JsonNode.class);
++        assertEquals(node.get("code").asText(), "ok");
++    }
++
++    @Test
++    public void testEscapedBackslashInExpressionWithNonIdentityRenames() throws Exception {
++        String json = "[{"
++                + "   \"op\":\"core/text-transform\","
++                + "   \"engineConfig\":{\"mode\":\"row-based\",\"facets\":[]},"
++                + "   \"columnName\":\"bar\","
++                + "   \"expression\":\"grel:if(value==\\\"\\\\\\\\\\\",\\\"Backslash warning\\\",\\\"\\\")\","
++                + "   \"onError\":\"set-to-blank\","
++                + "   \"repeat\": false,"
++                + "   \"repeatCount\": 0"
++                + "}]";
++        String renamesJSON = "{"
++                + "  \"bar\": \"bar_orig\""
++                + "}";
++
++        project = createProject(new String[] { "foo", "bar_orig" },
++                new Serializable[][] {
++                        { 1, "\\" },
++                        { 2, "x" }
++                });
++
++        when(request.getParameter("csrf_token")).thenReturn(Command.csrfFactory.getFreshToken());
++        when(request.getParameter("project")).thenReturn(Long.toString(project.id));
++        when(request.getParameter("operations")).thenReturn(json);
++        when(request.getParameter("renames")).thenReturn(renamesJSON);
++
++        command.doPost(request, response);
++
++        String response = writer.toString();
++        JsonNode node = ParsingUtilities.mapper.readValue(response, JsonNode.class);
++        assertEquals(node.get("code").asText(), "ok");
++
++        Project expectedProject = createProject(new String[] { "foo", "bar_orig" },
++                new Serializable[][] {
++                        { 1, "Backslash warning" },
++                        { 2, "" }
++                });
++        assertProjectEquals(project, expectedProject);
++    }
++
+     @Test
+     public void testValidWithoutRenames() throws Exception {
+         when(request.getParameter("csrf_token")).thenReturn(Command.csrfFactory.getFreshToken());
+@@ -248,6 +335,7 @@ public class ApplyOperationsCommandTests extends CommandTestBase {
+     @Test
+     public void testValidWithRenames() throws Exception {
+         String renamesJSON = "{"
++                + "  \"foo\": \"foo\","
+                 + "  \"bar\": \"bar_orig\""
+                 + "}";
+ 
+diff --git a/main/tests/server/src/com/google/refine/operations/cell/MassOperationTests.java b/main/tests/server/src/com/google/refine/operations/cell/MassOperationTests.java
+index dc12f58c9..5d7234c77 100644
+--- a/main/tests/server/src/com/google/refine/operations/cell/MassOperationTests.java
++++ b/main/tests/server/src/com/google/refine/operations/cell/MassOperationTests.java
+@@ -230,6 +230,26 @@ public class MassOperationTests extends RefineTest {
+         TestUtils.isSerializedTo(renamed, expectedJSON);
+     }
+ 
++    @Test
++    public void testRenameWithEscapedBackslashOnlyRenamingBaseColumn() {
++        MassEditOperation SUT = new MassEditOperation(defaultEngineConfig, "foo", "grel:value+\"\\\\\\\\\"", editsWithFromBlank);
++
++        AbstractOperation renamed = SUT.renameColumns(Map.of("foo", "foo2"));
++
++        assertEquals(((MassEditOperation) renamed).getExpression(), "grel:value+\"\\\\\\\\\"");
++    }
++
++    @Test
++    public void testRenameWithEscapedBackslashAndDependentColumnRename() {
++        MassEditOperation SUT = new MassEditOperation(defaultEngineConfig, "foo", "grel:cells['bar'].value+\"\\\\\\\\\"",
++                editsWithFromBlank);
++
++        AbstractOperation renamed = SUT.renameColumns(Map.of("bar", "bar2"));
++        String renamedExpression = ((MassEditOperation) renamed).getExpression();
++
++        assertEquals(renamedExpression, "grel:cells.get(\"bar2\").value + \"\\\\\"");
++    }
++
+     // Not yet testing for mass edit from OR Error
+ 
+     private Project project;
+diff --git a/main/tests/server/src/com/google/refine/operations/column/ColumnAdditionByFetchingURLsOperationTests.java b/main/tests/server/src/com/google/refine/operations/column/ColumnAdditionByFetchingURLsOperationTests.java
+index bcd68554f..ef60df091 100644
+--- a/main/tests/server/src/com/google/refine/operations/column/ColumnAdditionByFetchingURLsOperationTests.java
++++ b/main/tests/server/src/com/google/refine/operations/column/ColumnAdditionByFetchingURLsOperationTests.java
+@@ -211,7 +211,41 @@ public class ColumnAdditionByFetchingURLsOperationTests extends RefineTest {
+ 
+         assertEquals(renamed._baseColumnName, "vegetables");
+         assertEquals(renamed._newColumnName, "json");
+-        assertEquals(renamed._urlExpression, "grel:\"https://example.com/api?city=\" + value");
++        assertEquals(renamed._urlExpression, "grel:\"https://example.com/api?city=\"+value");
++    }
++
++    @Test
++    public void testRenameWithEscapedBackslashOnlyRenamingBaseColumn() {
++        ColumnAdditionByFetchingURLsOperation SUT = new ColumnAdditionByFetchingURLsOperation(engine_config,
++                "fruits",
++                "grel:value+\"\\\\\\\\\"",
++                OnError.StoreError,
++                "results",
++                1,
++                5,
++                true,
++                null);
++
++        ColumnAdditionByFetchingURLsOperation renamed = SUT.renameColumns(Map.of("fruits", "vegetables"));
++
++        assertEquals(renamed.getUrlExpression(), "grel:value+\"\\\\\\\\\"");
++    }
++
++    @Test
++    public void testRenameWithEscapedBackslashAndDependentColumnRename() {
++        ColumnAdditionByFetchingURLsOperation SUT = new ColumnAdditionByFetchingURLsOperation(engine_config,
++                "fruits",
++                "grel:cells['city'].value+\"\\\\\\\\\"",
++                OnError.StoreError,
++                "results",
++                1,
++                5,
++                true,
++                null);
++
++        ColumnAdditionByFetchingURLsOperation renamed = SUT.renameColumns(Map.of("city", "town"));
++
++        assertEquals(renamed.getUrlExpression(), "grel:cells.get(\"town\").value + \"\\\\\"");
+     }
+ 
+     /**
+diff --git a/main/tests/server/src/com/google/refine/operations/column/ColumnAdditionOperationTests.java b/main/tests/server/src/com/google/refine/operations/column/ColumnAdditionOperationTests.java
+index 67f276e53..276467710 100644
+--- a/main/tests/server/src/com/google/refine/operations/column/ColumnAdditionOperationTests.java
++++ b/main/tests/server/src/com/google/refine/operations/column/ColumnAdditionOperationTests.java
+@@ -93,7 +93,7 @@ public class ColumnAdditionOperationTests extends RefineTest {
+     @Test
+     public void serializeColumnAdditionOperation() throws Exception {
+         String description = OperationDescription.column_addition_brief("organization_json", 3, "employments",
+-                "grel:value.parseJson()[\"employment-summary\"].join('###')");
++                "grel:value.parseJson().get(\"employment-summary\").join('###')");
+         String json = "{"
+                 + "   \"op\":\"core/column-addition\","
+                 + "   \"description\":" + new TextNode(description).toString() + ","
+@@ -101,7 +101,7 @@ public class ColumnAdditionOperationTests extends RefineTest {
+                 + "   \"newColumnName\":\"organization_json\","
+                 + "   \"columnInsertIndex\":3,"
+                 + "   \"baseColumnName\":\"employments\","
+-                + "   \"expression\":\"grel:value.parseJson()[\\\"employment-summary\\\"].join('###')\","
++                + "   \"expression\":\"grel:value.parseJson().get(\\\"employment-summary\\\").join('###')\","
+                 + "   \"onError\":\"set-to-blank\""
+                 + "}";
+         TestUtils.isSerializedTo(ParsingUtilities.mapper.readValue(json, ColumnAdditionOperation.class), json);
+@@ -118,7 +118,7 @@ public class ColumnAdditionOperationTests extends RefineTest {
+                 2);
+         assertThrows(IllegalArgumentException.class, () -> invalidEngine.validate());
+         ColumnAdditionOperation missingBaseColumn = new ColumnAdditionOperation(
+-                EngineConfig.reconstruct("{}"),
++                EngineConfig.deserialize("{}"),
+                 null,
+                 "grel:cells[\"foo\"].value+'_'+value",
+                 OnError.SetToBlank,
+@@ -126,7 +126,7 @@ public class ColumnAdditionOperationTests extends RefineTest {
+                 2);
+         assertThrows(IllegalArgumentException.class, () -> missingBaseColumn.validate());
+         ColumnAdditionOperation invalidExpression = new ColumnAdditionOperation(
+-                EngineConfig.reconstruct("{}"),
++                EngineConfig.deserialize("{}"),
+                 "bar",
+                 "grel:foo(",
+                 OnError.SetToBlank,
+@@ -158,7 +158,7 @@ public class ColumnAdditionOperationTests extends RefineTest {
+     @Test
+     public void testRenameColumns() {
+         String description = OperationDescription.column_addition_brief("organization_json", 3, "employments",
+-                "grel:value.parseJson().get(\"employment-summary\").join('###')");
++                "grel:value.parseJson()[\"employment-summary\"].join('###')");
+         String expectedJSON = "{"
+                 + "   \"op\":\"core/column-addition\","
+                 + "   \"description\":" + new TextNode(description).toString() + ","
+@@ -166,12 +166,12 @@ public class ColumnAdditionOperationTests extends RefineTest {
+                 + "   \"newColumnName\":\"organization_json\","
+                 + "   \"columnInsertIndex\":3,"
+                 + "   \"baseColumnName\":\"employments\","
+-                + "   \"expression\":\"grel:value.parseJson().get(\\\"employment-summary\\\").join('###')\","
++                + "   \"expression\":\"grel:value.parseJson()[\\\"employment-summary\\\"].join('###')\","
+                 + "   \"onError\":\"set-to-blank\""
+                 + "}";
+ 
+         var SUT = new ColumnAdditionOperation(
+-                EngineConfig.reconstruct("{}"),
++                EngineConfig.deserialize("{}"),
+                 "job_titles",
+                 "grel:value.parseJson()[\"employment-summary\"].join('###')",
+                 OnError.SetToBlank,
+@@ -182,6 +182,36 @@ public class ColumnAdditionOperationTests extends RefineTest {
+         TestUtils.isSerializedTo(result, expectedJSON);
+     }
+ 
++    @Test
++    public void testRenameWithEscapedBackslashOnlyRenamingBaseColumn() {
++        ColumnAdditionOperation SUT = new ColumnAdditionOperation(
++                EngineConfig.deserialize("{}"),
++                "job_titles",
++                "grel:value+\"\\\\\\\\\"",
++                OnError.SetToBlank,
++                "new_column",
++                3);
++
++        ColumnAdditionOperation renamed = (ColumnAdditionOperation) SUT.renameColumns(Map.of("job_titles", "employments"));
++
++        assertEquals(renamed.getExpression(), "grel:value+\"\\\\\\\\\"");
++    }
++
++    @Test
++    public void testRenameWithEscapedBackslashAndDependentColumnRename() {
++        ColumnAdditionOperation SUT = new ColumnAdditionOperation(
++                EngineConfig.deserialize("{}"),
++                "job_titles",
++                "grel:cells['company'].value+\"\\\\\\\\\"",
++                OnError.SetToBlank,
++                "new_column",
++                3);
++
++        ColumnAdditionOperation renamed = (ColumnAdditionOperation) SUT.renameColumns(Map.of("company", "organization"));
++
++        assertEquals(renamed.getExpression(), "grel:cells.get(\"organization\").value + \"\\\\\"");
++    }
++
+     @Test
+     public void testAddColumnRowsMode() throws Exception {
+         ColumnAdditionOperation operation = new ColumnAdditionOperation(

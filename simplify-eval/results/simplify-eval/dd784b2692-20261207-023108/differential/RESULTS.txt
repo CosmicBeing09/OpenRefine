@@ -1,0 +1,15 @@
+Differential test: original vs /simplify DoubleBackslashFilterWriter (commit dd784b2692)
+Run with: java Harness.java   (JDK 21+, no dependencies; both versions are embedded verbatim)
+
+DIFFERENTIAL TEST: 4,687,392 cases (2,687,392 exhaustive + 2,000,000 random), 0 mismatches
+  exhaustive = every string up to length 7 over {\, a, t} x every split point set
+               x write(int) / write(char[],off,len) / write(String,off,len) / write(String)
+               x with/without flush between chunks x flush vs close at end
+  random     = 2M strings up to 80 chars (backslash-heavy, tabs, newlines, non-ASCII),
+               up to 8 chunks, mixed write methods per chunk, random flushes
+
+THROUGHPUT (20M chars, 1 backslash per ~1000 chars, best of 5 after 3 warm-up runs; rough, not JMH)
+  BufferedWriter(OutputStreamWriter)  chunk=  121: original 331.5 ms, simplified 26.9 ms -> 12.3x
+  BufferedWriter(OutputStreamWriter)  chunk= 8192: original 323.8 ms, simplified 16.4 ms -> 19.7x
+  OutputStreamWriter (unbuffered)     chunk=  121: original 510.5 ms, simplified 19.3 ms -> 26.4x
+  OutputStreamWriter (unbuffered)     chunk= 8192: original 528.4 ms, simplified 17.8 ms -> 29.7x

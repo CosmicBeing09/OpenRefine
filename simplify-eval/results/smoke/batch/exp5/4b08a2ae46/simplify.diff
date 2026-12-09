@@ -1,0 +1,136 @@
+diff --git a/modules/core/src/main/java/com/google/refine/ProjectManager.java b/modules/core/src/main/java/com/google/refine/ProjectManager.java
+index fb9fad042..1611c759a 100644
+--- a/modules/core/src/main/java/com/google/refine/ProjectManager.java
++++ b/modules/core/src/main/java/com/google/refine/ProjectManager.java
+@@ -55,6 +55,7 @@ import org.slf4j.LoggerFactory;
+ 
+ import com.google.refine.history.HistoryEntryManager;
+ import com.google.refine.model.Project;
++import com.google.refine.model.recon.StandardReconConfig;
+ import com.google.refine.preference.PreferenceStore;
+ import com.google.refine.preference.TopList;
+ import com.google.refine.util.GetProjectIDException;
+@@ -654,6 +655,6 @@ public abstract class ProjectManager {
+     static protected void preparePreferenceStore(PreferenceStore ps) {
+         ps.put("scripting.expressions", new TopList(EXPRESSION_HISTORY_MAX));
+         ps.put("scripting.starred-expressions", new TopList(Integer.MAX_VALUE));
+-        ps.put("stopwords", "the,a,and,of,on,in,at,by");
++        ps.put(StandardReconConfig.STOPWORDS_PREF_KEY, StandardReconConfig.DEFAULT_STOPWORDS_PREF);
+     }
+ }
+diff --git a/modules/core/src/main/java/com/google/refine/model/recon/StandardReconConfig.java b/modules/core/src/main/java/com/google/refine/model/recon/StandardReconConfig.java
+index a2f23f369..802be79a5 100644
+--- a/modules/core/src/main/java/com/google/refine/model/recon/StandardReconConfig.java
++++ b/modules/core/src/main/java/com/google/refine/model/recon/StandardReconConfig.java
+@@ -36,12 +36,14 @@ package com.google.refine.model.recon;
+ import java.io.IOException;
+ import java.io.StringWriter;
+ import java.util.ArrayList;
++import java.util.Arrays;
+ import java.util.Collections;
+ import java.util.Comparator;
+ import java.util.HashMap;
+ import java.util.HashSet;
+ import java.util.List;
+ import java.util.Map;
++import java.util.Objects;
+ import java.util.Optional;
+ import java.util.Set;
+ import java.util.stream.Collectors;
+@@ -740,35 +742,28 @@ public class StandardReconConfig extends ReconConfig {
+         return common / longWords.size();
+     }
+ 
+-    private static final String STOPWORDS_PREF_KEY = "stopwords";
+-    private static final String DEFAULT_STOPWORDS_PREF = "the,a,and,of,on,in,at,by";
+-    private static volatile String cachedStopwordsPref;
+-    private static volatile Set<String> cachedStopWords;
++    public static final String STOPWORDS_PREF_KEY = "stopwords";
++    public static final String DEFAULT_STOPWORDS_PREF = "the,a,and,of,on,in,at,by";
+ 
+-    static protected Set<String> getStopWords() {
+-        Object prefValue = ProjectManager.singleton.getPreferenceStore().get(STOPWORDS_PREF_KEY);
+-        String stopwordsPref = prefValue != null ? prefValue.toString() : null;
+-        if (stopwordsPref == null) {
+-            stopwordsPref = DEFAULT_STOPWORDS_PREF;
+-        }
++    /** Parsed stop words together with the preference string they were parsed from. */
++    private record StopWords(String pref, Set<String> words) {
++    }
+ 
+-        Set<String> cached = cachedStopWords;
+-        if (cached != null && stopwordsPref.equals(cachedStopwordsPref)) {
+-            return cached;
+-        }
++    private static volatile StopWords cachedStopWords;
+ 
+-        Set<String> stopWords = new HashSet<>();
+-        for (String rawStopWord : stopwordsPref.split(",")) {
+-            String stopWord = rawStopWord.trim().toLowerCase();
+-            if (!stopWord.isEmpty()) {
+-                stopWords.add(stopWord);
+-            }
++    static protected Set<String> getStopWords() {
++        String pref = Objects.toString(
++                ProjectManager.singleton.getPreferenceStore().get(STOPWORDS_PREF_KEY), DEFAULT_STOPWORDS_PREF);
++        StopWords cached = cachedStopWords;
++        if (cached == null || !cached.pref().equals(pref)) {
++            Set<String> words = Arrays.stream(pref.split(","))
++                    .map(word -> word.trim().toLowerCase())
++                    .filter(word -> !word.isEmpty())
++                    .collect(Collectors.toUnmodifiableSet());
++            cached = new StopWords(pref, words);
++            cachedStopWords = cached;
+         }
+-
+-        Set<String> immutable = Set.copyOf(stopWords);
+-        cachedStopwordsPref = stopwordsPref;
+-        cachedStopWords = immutable;
+-        return immutable;
++        return cached.words();
+     }
+ 
+     static protected Set<String> breakWords(String s) {
+diff --git a/modules/core/src/test/java/com/google/refine/model/recon/StandardReconConfigTests.java b/modules/core/src/test/java/com/google/refine/model/recon/StandardReconConfigTests.java
+index a4b64664e..252fbe6d5 100644
+--- a/modules/core/src/test/java/com/google/refine/model/recon/StandardReconConfigTests.java
++++ b/modules/core/src/test/java/com/google/refine/model/recon/StandardReconConfigTests.java
+@@ -683,35 +683,20 @@ public class StandardReconConfigTests extends RefineTest {
+     public void testBreakWordsUsesStopWordsPreference() {
+         ProjectManager.singleton.getPreferenceStore()
+                 .put("stopwords", "the,a,and,of,on,in,at,by,le");
+-        Set<String> words = StandardReconConfig.breakWords("Le Petit Prince");
+-        Assert.assertEquals(Set.of("petit", "prince"), words);
+-        Assert.assertFalse(words.contains("le"));
+-        Assert.assertTrue(words.contains("petit"));
+-        Assert.assertTrue(words.contains("prince"));
++        Assert.assertEquals(StandardReconConfig.breakWords("Le Petit Prince"), Set.of("petit", "prince"));
+     }
+ 
+     @Test
+     public void testBreakWordsUsesStopWordsTrimWhitespace() {
+-        StandardReconConfigStub stub = new StandardReconConfigStub();
+         ProjectManager.singleton.getPreferenceStore()
+                 .put("stopwords", "the, a, and, of, on,in,at,by, le");
+-        Set<String> words = stub.breakWords("Le Petit Prince");
+-        Assert.assertEquals(Set.of("petit", "prince"), words);
+-        Assert.assertFalse(words.contains("le"));
+-        Assert.assertTrue(words.contains("petit"));
+-        Assert.assertTrue(words.contains("prince"));
++        Assert.assertEquals(StandardReconConfig.breakWords("Le Petit Prince"), Set.of("petit", "prince"));
+     }
+ 
+     @Test
+     public void testBreakWordsDefaultStopWords() {
+-        StandardReconConfigStub stub = new StandardReconConfigStub();
+         ProjectManager.singleton.getPreferenceStore()
+                 .put("stopwords", null);
+-        Set<String> words = stub.breakWords("The Lord of the Rings");
+-        Assert.assertEquals(Set.of("lord", "rings"), words);
+-        Assert.assertFalse(words.contains("the"));
+-        Assert.assertFalse(words.contains("of"));
+-        Assert.assertTrue(words.contains("lord"));
+-        Assert.assertTrue(words.contains("rings"));
++        Assert.assertEquals(StandardReconConfig.breakWords("The Lord of the Rings"), Set.of("lord", "rings"));
+     }
+ }

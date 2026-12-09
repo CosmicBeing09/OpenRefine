@@ -1,0 +1,7 @@
+HTTP/1.1 200 OK
+Date: Tue, 08 Dec 2026 10:23:55 GMT
+Content-Type: text/plain;charset=utf-8
+Content-Security-Policy: script-src 'none'; connect-src 'none'
+Content-Disposition: attachment; filename=smoke-test.csv; filename*=UTF-8' 'smoke-test.csv
+Content-Length: 63
+

@@ -1,0 +1,68 @@
+{
+  "commit": "bcc2499e3986b564d45ae721aded8fe6ce0b32fb",
+  "short": "bcc2499e39",
+  "subject": "Fix scatterplot facet. Fixes #4926 (#7668)",
+  "author": "Tom Morris",
+  "date": "2026-10-10",
+  "status": "done",
+  "verdict": "preserved",
+  "simplify_commit": "c0a2baca1fbea43da610d1d2d000839f53dc2f93",
+  "branch": "simplify/bcc2499e39",
+  "claude": {
+    "version": "2.1.337",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "main_models": [
+      "claude-opus-5-5"
+    ],
+    "reviewer_models": [
+      "claude-opus-5-5"
+    ],
+    "model_warnings": [],
+    "minutes": 1.1,
+    "cost_usd": 2.08,
+    "turns": 22,
+    "subagents": 4,
+    "permission_denials": 3,
+    "mcp_servers": []
+  },
+  "changes": {
+    "files_changed": 4,
+    "lines_added": 24,
+    "lines_deleted": 31,
+    "net_lines": -7,
+    "methods_removed": [
+      "ScatterplotDrawingRowVisitor.java: ScatterplotDrawingRowVisitor(int,int,double,double,double,double,int,ScatterplotFacet.LinLog,ScatterplotFacet.LinLog,ScatterplotFacet.Rotation,double,Color) [constructor]"
+    ],
+    "methods_added": [
+      "ScatterplotDrawingRowVisitor.java: ScatterplotDrawingRowVisitor(int,int,double,double,double,double,int,LinLog,LinLog,Rotation,double,Color) [constructor]"
+    ],
+    "classes_added": [],
+    "classes_removed": [],
+    "superclass_changes": [],
+    "tests_edited": [
+      "main/tests/cypress/cypress/e2e/project/grid/column/facet/scatterplot-facet.cy.js"
+    ]
+  },
+  "rm": {
+    "upstream": {
+      "count": 33,
+      "types": "Change Attribute Type x8, Change Parameter Type x6, Add Attribute Annotation x5, Remove Attribute Annotation x5, Change Return Type x3, Modify Method Annotation x2, Extract Class x2, Try With Resources x1, Add Method Annotation x1"
+    },
+    "simplify": {
+      "count": 14,
+      "types": "Change Attribute Type x5, Change Parameter Type x3, Modify Method Annotation x3, Replace Conditional With Ternary x1, Modify Attribute Annotation x1, Remove Attribute Annotation x1"
+    }
+  },
+  "checks": {
+    "enabled": true,
+    "lint_before": "pass",
+    "lint_after": "pass",
+    "tests_before": "41 run, 0 failed, 0 errors",
+    "tests_after": "41 run, 0 failed, 0 errors",
+    "smoke_before": "17 passed, 0 failed",
+    "smoke_after": "17 passed, 0 failed",
+    "modules": "main,modules/core",
+    "test_filter": "com/google/refine/commands/browsing/*Test*.java,com/google/refine/browsing/facets/*Test*.java"
+  }
+}

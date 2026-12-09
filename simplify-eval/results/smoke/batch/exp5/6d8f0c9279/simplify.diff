@@ -1,0 +1,78 @@
+diff --git a/main/tests/server/src/test/java/com/google/refine/util/JSONUtilitiesTest.java b/main/tests/server/src/test/java/com/google/refine/util/JSONUtilitiesTest.java
+index 09b584617..078a9cdef 100644
+--- a/main/tests/server/src/test/java/com/google/refine/util/JSONUtilitiesTest.java
++++ b/main/tests/server/src/test/java/com/google/refine/util/JSONUtilitiesTest.java
+@@ -4,39 +4,27 @@ package com.google.refine.util;
+ import static org.testng.Assert.assertEquals;
+ 
+ import com.fasterxml.jackson.databind.node.ArrayNode;
+-import com.fasterxml.jackson.databind.node.JsonNodeFactory;
++import org.testng.annotations.DataProvider;
+ import org.testng.annotations.Test;
+ 
+ public class JSONUtilitiesTest {
+ 
+-    @Test
+-    public void testGetIntElement_NullArray() {
+-        int result = JSONUtilities.getIntElement(null, 0, 99);
+-        assertEquals(result, 99);
++    @DataProvider
++    public Object[][] intElementCases() throws Exception {
++        return new Object[][] {
++                { null, 0, 99 },
++                { array("[10, 20]"), -1, 99 },
++                { array("[10]"), 5, 99 },
++                { array("[42]"), 0, 42 },
++        };
+     }
+ 
+-    @Test
+-    public void testGetIntElement_NegativeIndex() {
+-        ArrayNode array = JsonNodeFactory.instance.arrayNode();
+-        array.add(10);
+-        array.add(20);
+-        int result = JSONUtilities.getIntElement(array, -1, 99);
+-        assertEquals(result, 99);
++    @Test(dataProvider = "intElementCases")
++    public void testGetIntElement(ArrayNode array, int index, int expected) {
++        assertEquals(JSONUtilities.getIntElement(array, index, 99), expected);
+     }
+ 
+-    @Test
+-    public void testGetIntElement_IndexOutOfBounds() {
+-        ArrayNode array = JsonNodeFactory.instance.arrayNode();
+-        array.add(10);
+-        int result = JSONUtilities.getIntElement(array, 5, 99);
+-        assertEquals(result, 99);
+-    }
+-
+-    @Test
+-    public void testGetIntElement_ValidIndex() {
+-        ArrayNode array = JsonNodeFactory.instance.arrayNode();
+-        array.add(42);
+-        int result = JSONUtilities.getIntElement(array, 0, 99);
+-        assertEquals(result, 42);
++    private static ArrayNode array(String json) throws Exception {
++        return (ArrayNode) ParsingUtilities.mapper.readTree(json);
+     }
+ }
+diff --git a/modules/core/src/main/java/com/google/refine/util/JSONUtilities.java b/modules/core/src/main/java/com/google/refine/util/JSONUtilities.java
+index ba59e8871..27686037c 100644
+--- a/modules/core/src/main/java/com/google/refine/util/JSONUtilities.java
++++ b/modules/core/src/main/java/com/google/refine/util/JSONUtilities.java
+@@ -143,13 +143,8 @@ public class JSONUtilities {
+     }
+ 
+     static public int getIntElement(ArrayNode a, int i, int def) {
+-        // Check for null array or invalid index
+-        if (a == null || i < 0 || i >= a.size()) {
+-            return def;
+-        }
+-
+-        JsonNode value = a.get(i);
+-        return value != null ? value.asInt(def) : def;
++        // path() yields a MissingNode for out-of-range indices, whose asInt(def) returns def
++        return a == null ? def : a.path(i).asInt(def);
+     }
+ 
+     static public void append(ArrayNode sheetRecords, ObjectNode sheetRecord) {

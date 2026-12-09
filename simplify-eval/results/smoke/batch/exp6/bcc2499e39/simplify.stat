@@ -1,0 +1,5 @@
+ .../commands/browsing/GetScatterplotCommand.java    |  8 +++++---
+ .../grid/column/facet/scatterplot-facet.cy.js       | 17 +++++------------
+ .../facets/ScatterplotDrawingRowVisitor.java        |  9 +++++----
+ .../refine/browsing/facets/ScatterplotFacet.java    | 21 +++++++++------------
+ 4 files changed, 24 insertions(+), 31 deletions(-)

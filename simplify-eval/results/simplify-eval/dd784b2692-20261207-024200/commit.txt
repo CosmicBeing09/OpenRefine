@@ -1,0 +1,11 @@
+commit dd784b269218bc2feef0c9c2ebe2292f28d0cf0c
+Author: Tom Morris
+Date:   Sat Oct 10 18:55:01 2026 -0400
+
+    Don't escape backslashes for TSV export. Fixes #7704 (#7711)
+
+
+ .../com/google/refine/exporters/CsvExporter.java   | 79 ++++++++++++++++++++--
+ .../google/refine/exporters/CsvExporterTests.java  | 16 -----
+ .../google/refine/exporters/TsvExporterTests.java  | 28 +++++++-
+ 3 files changed, 101 insertions(+), 22 deletions(-)

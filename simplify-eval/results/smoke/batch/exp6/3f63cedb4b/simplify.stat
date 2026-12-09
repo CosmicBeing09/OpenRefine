@@ -1,0 +1,7 @@
+ .../commands/history/ApplyOperationsCommand.java   |  5 +---
+ .../refine/operations/ExpressionRenamingUtils.java | 33 ++++++++--------------
+ .../refine/operations/cell/MassEditOperation.java  | 19 +++++--------
+ .../operations/cell/TextTransformOperation.java    | 23 ++++++---------
+ .../ColumnAdditionByFetchingURLsOperation.java     | 29 ++++++++-----------
+ .../operations/column/ColumnAdditionOperation.java | 23 ++++++---------
+ 6 files changed, 50 insertions(+), 82 deletions(-)

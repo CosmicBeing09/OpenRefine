@@ -1,0 +1,2 @@
+Preparing worktree (detached HEAD 3f63cedb4)
+HEAD is now at 3f63cedb4 Preserve escaped backslash expressions across all susceptible operations during apply-operations renames (#7776)

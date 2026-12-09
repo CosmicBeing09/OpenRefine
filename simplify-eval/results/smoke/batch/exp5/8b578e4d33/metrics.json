@@ -1,0 +1,71 @@
+{
+  "commit": "8b578e4d33b790947182e7b48810aad5b51ff296",
+  "short": "8b578e4d33",
+  "subject": "Add generalized support for Apache Compress formats (#7497) Fixes #2741",
+  "author": "Tom Morris",
+  "date": "2025-10-21",
+  "status": "done",
+  "verdict": "preserved, fails lint",
+  "simplify_commit": "06b7d8cc5bdb637c4777b6bff25766b891212f21",
+  "branch": "simplify/8b578e4d33",
+  "claude": {
+    "version": "2.1.337",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "main_models": [
+      "claude-opus-5-5"
+    ],
+    "reviewer_models": [
+      "claude-opus-5-5"
+    ],
+    "model_warnings": [],
+    "minutes": 1.8,
+    "cost_usd": 1.789,
+    "turns": 18,
+    "subagents": 4,
+    "permission_denials": 4,
+    "mcp_servers": []
+  },
+  "changes": {
+    "files_changed": 2,
+    "lines_added": 52,
+    "lines_deleted": 70,
+    "net_lines": -18,
+    "methods_removed": [
+      "ImportingUtilities.java: explodeZip(File,ObjectNode,ArrayNode,Progress,FileChannel)",
+      "ImportingUtilities.java: explode7zip(File,ObjectNode,ArrayNode,Progress,FileChannel)",
+      "ImportingUtilities.java: explodeArchiveFromInputStream(File,ObjectNode,ArrayNode,Progress,ArchiveInputStream)"
+    ],
+    "methods_added": [
+      "ImportingUtilities.java: explodeRandomAccessArchive(File,ObjectNode,ArrayNode,Progress,Iterable<E>,IOFunction<E,InputStream>)",
+      "ImportingUtilities.java: explodeArchiveStream(File,ObjectNode,ArrayNode,Progress,String,InputStream)"
+    ],
+    "classes_added": [],
+    "classes_removed": [],
+    "superclass_changes": [],
+    "tests_edited": [
+      "main/tests/server/src/com/google/refine/importing/ImportingUtilitiesTests.java"
+    ]
+  },
+  "rm": {
+    "upstream": {
+      "count": 15,
+      "types": "Try With Resources x4, Extract Method x3, Remove Method Annotation x2, Rename Variable x2, Rename Method x1, Extract Variable x1, Change Variable Type x1, Remove Class Modifier x1"
+    },
+    "simplify": {
+      "count": 12,
+      "types": "Change Variable Type x3, Add Parameter x3, Rename Method x2, Parameterize Variable x1, Remove Parameter x1, Localize Parameter x1, Add Thrown Exception Type x1"
+    }
+  },
+  "checks": {
+    "enabled": true,
+    "lint_before": "pass",
+    "lint_after": "FAIL",
+    "tests_before": "33 run, 0 failed, 0 errors",
+    "tests_after": "33 run, 0 failed, 0 errors",
+    "smoke_before": "16 passed, 0 failed",
+    "smoke_after": "16 passed, 0 failed",
+    "modules": "main,modules/core",
+    "test_filter": "com/google/refine/importing/*Test*.java,com/google/refine/io/*Test*.java"
+  }
+}

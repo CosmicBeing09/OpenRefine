@@ -1,0 +1,373 @@
+diff --git a/main/src/com/google/refine/commands/history/ApplyOperationsCommand.java b/main/src/com/google/refine/commands/history/ApplyOperationsCommand.java
+index d3e2e37a6..b82828339 100644
+--- a/main/src/com/google/refine/commands/history/ApplyOperationsCommand.java
++++ b/main/src/com/google/refine/commands/history/ApplyOperationsCommand.java
+@@ -39,6 +39,7 @@ import java.util.List;
+ import java.util.Map;
+ import java.util.Properties;
+ import java.util.Set;
++import java.util.stream.Collectors;
+ 
+ import javax.servlet.ServletException;
+ import javax.servlet.http.HttpServletRequest;
+@@ -100,6 +101,11 @@ public class ApplyOperationsCommand extends Command {
+                 recipe = recipe.renameColumns(renames);
+             }
+ 
++            // deduplicate internal column names to make sure they don't conflict with the ones in the project
++            if (!recipe.getInternalColumns().isEmpty()) {
++                recipe = recipe.avoidInternalColumnCollisions(project.columnModel.getColumnNames().stream().collect(Collectors.toSet()));
++            }
++
+             // check all required columns are present
+             Set<String> requiredColumns = recipe.getRequiredColumns();
+             for (String columnName : requiredColumns) {
+@@ -109,6 +115,15 @@ public class ApplyOperationsCommand extends Command {
+                 }
+             }
+ 
++            // check all new columns are not present
++            Set<String> newColumns = recipe.getNewColumns();
++            for (String columnName : newColumns) {
++                if (project.columnModel.getColumnByName(columnName) != null) {
++                    throw new IllegalArgumentException(
++                            "Column '" + columnName + "' already exists in the project");
++                }
++            }
++
+             // Run all operations in sequence
+             List<HistoryEntry> entries = new ArrayList<>(recipe.getOperations().size());
+             for (AbstractOperation operation : recipe.getOperations()) {
+diff --git a/main/tests/server/src/com/google/refine/commands/history/ApplyOperationsCommandTests.java b/main/tests/server/src/com/google/refine/commands/history/ApplyOperationsCommandTests.java
+index e1d7b373a..8e781b8bf 100644
+--- a/main/tests/server/src/com/google/refine/commands/history/ApplyOperationsCommandTests.java
++++ b/main/tests/server/src/com/google/refine/commands/history/ApplyOperationsCommandTests.java
+@@ -102,6 +102,42 @@ public class ApplyOperationsCommandTests extends CommandTestBase {
+                 OperationDescription.column_rename_brief("foo", "foo2"));
+     }
+ 
++    @Test
++    public void testConflictingIntermediateColumn() throws Exception {
++        String renamesJSON = "{"
++                + "  \"a\": \"bar\""
++                + "}";
++
++        // recipe that contains a column that only exists during intermediate steps
++        String historyWithTemporaryColumn = "[\n"
++                + "  {\n"
++                + "    \"op\": \"core/column-rename\",\n"
++                + "    \"oldColumnName\": \"a\",\n"
++                + "    \"newColumnName\": \"foo\",\n"
++                + "    \"description\": \"Rename column a to foo\"\n"
++                + "  },\n"
++                + "  {\n"
++                + "    \"op\": \"core/column-rename\",\n"
++                + "    \"oldColumnName\": \"foo\",\n"
++                + "    \"newColumnName\": \"a2\",\n"
++                + "    \"description\": \"Rename column foo to a2\"\n"
++                + "  }\n"
++                + "]";
++
++        when(request.getParameter("csrf_token")).thenReturn(Command.csrfFactory.getFreshToken());
++        when(request.getParameter("project")).thenReturn(String.format("%d", project.id));
++        when(request.getParameter("operations")).thenReturn(historyWithTemporaryColumn);
++        when(request.getParameter("renames")).thenReturn(renamesJSON);
++
++        command.doPost(request, response);
++
++        String response = writer.toString();
++        JsonNode node = ParsingUtilities.mapper.readValue(response, JsonNode.class);
++        assertEquals(node.get("code").asText(), "ok");
++        assertEquals(node.get("historyEntries").get(0).get("description").asText(),
++                OperationDescription.column_rename_brief("bar", "foo_2"));
++    }
++
+     @Test
+     public void testInvalidProject() throws Exception {
+         when(request.getParameter("csrf_token")).thenReturn(Command.csrfFactory.getFreshToken());
+@@ -146,6 +182,24 @@ public class ApplyOperationsCommandTests extends CommandTestBase {
+         assertEquals(node.get("code").toString(), "\"error\"");
+     }
+ 
++    @Test
++    public void testDuplicateNewColumn() throws Exception {
++        String json = "[{\"op\":\"core/column-rename\","
++                + "\"description\":\"Rename column foo to bar\","
++                + "\"oldColumnName\":\"foo\","
++                + "\"newColumnName\":\"bar\"}]";
++
++        when(request.getParameter("csrf_token")).thenReturn(Command.csrfFactory.getFreshToken());
++        when(request.getParameter("project")).thenReturn(Long.toString(project.id));
++        when(request.getParameter("operations")).thenReturn(json);
++
++        command.doPost(request, response);
++
++        String response = writer.toString();
++        JsonNode node = ParsingUtilities.mapper.readValue(response, JsonNode.class);
++        assertEquals(node.get("code").toString(), "\"error\"");
++    }
++
+     @Test
+     public void testInvalidExpression() throws Exception {
+         String json = "[{"
+diff --git a/modules/core/src/main/java/com/google/refine/operations/Recipe.java b/modules/core/src/main/java/com/google/refine/operations/Recipe.java
+index 0ccb10c77..d5e938e1d 100644
+--- a/modules/core/src/main/java/com/google/refine/operations/Recipe.java
++++ b/modules/core/src/main/java/com/google/refine/operations/Recipe.java
+@@ -1,6 +1,7 @@
+ 
+ package com.google.refine.operations;
+ 
++import java.util.HashMap;
+ import java.util.HashSet;
+ import java.util.List;
+ import java.util.Map;
+@@ -27,6 +28,7 @@ public class Recipe {
+     private final List<AbstractOperation> operations;
+     private Set<String> dependencies;
+     private Set<String> newColumns;
++    private Set<String> internalColumns;
+ 
+     @JsonCreator
+     public Recipe(
+@@ -34,6 +36,7 @@ public class Recipe {
+         this.operations = operations;
+         this.dependencies = null;
+         this.newColumns = null;
++        this.internalColumns = null;
+     }
+ 
+     @JsonValue
+@@ -69,6 +72,8 @@ public class Recipe {
+         dependencies = new HashSet<>();
+         // columns created by the recipe
+         newColumns = new HashSet<>();
++        // columns only created during the recipe but deleted before the end of the recipe
++        internalColumns = new HashSet<>();
+ 
+         for (AbstractOperation op : operations) {
+             if (currentColumnNames.isPresent()) {
+@@ -112,7 +117,10 @@ public class Recipe {
+                     }
+                 }
+                 currentColumnNames.get().addAll(columnsDiff.get().getAddedColumnNames());
+-                newColumns.removeAll(columnsDiff.get().getDeletedColumns());
++                Set<String> newInternalColumns = new HashSet<>(columnsDiff.get().getDeletedColumns());
++                newInternalColumns.retainAll(newColumns);
++                internalColumns.addAll(newInternalColumns);
++                newColumns.removeAll(newInternalColumns);
+                 newColumns.addAll(columnsDiff.get().getAddedColumnNames());
+             }
+         }
+@@ -147,6 +155,20 @@ public class Recipe {
+         return newColumns;
+     }
+ 
++    /**
++     * Computes the set of columns created throughout the recipe, but which get deleted before the end of the recipe.
++     * This is an under-approximation: if certain operations in the list fail to expose their impac on the set of
++     * columns, then the columns created at this stage will be omitted from the return value.
++     * 
++     * @return a set of internal column names
++     */
++    public Set<String> getInternalColumns() {
++        if (internalColumns == null) {
++            validate();
++        }
++        return internalColumns;
++    }
++
+     /**
+      * Compute a new version of this recipe, where the column dependencies have been renamed according to the map
+      * supplied.
+@@ -162,6 +184,36 @@ public class Recipe {
+         return new Recipe(result);
+     }
+ 
++    /**
++     * In preparation for applying the recipe to a project, ensure that the internal column names in the recipe are
++     * disjoint from the columns present in the project. The conflicting column names are deduplicated by adding a
++     * number at the end of the column such that there is no conflict anymore.
++     * 
++     * @param projectColumnNames
++     *            the set of column names in the project
++     * @return a new version of the recipe, where any conflicting internal column names have been deduplicated.
++     */
++    public Recipe avoidInternalColumnCollisions(Set<String> projectColumnNames) {
++        Set<String> allColumns = new HashSet<>(projectColumnNames);
++        allColumns.addAll(getNewColumns());
++
++        Set<String> conflictingInternal = new HashSet<>(getInternalColumns());
++        conflictingInternal.retainAll(allColumns);
++        allColumns.addAll(getInternalColumns());
++
++        Map<String, String> rename = new HashMap<>();
++        for (String conflicting : conflictingInternal) {
++            int deduplicatingNumber = 1;
++            String newName;
++            do {
++                deduplicatingNumber++;
++                newName = String.format("%s_%d", conflicting, deduplicatingNumber);
++            } while (allColumns.contains(newName));
++            rename.put(conflicting, newName);
++        }
++        return this.renameColumns(rename);
++    }
++
+     @Override
+     public int hashCode() {
+         return Objects.hash(operations);
+diff --git a/modules/core/src/test/java/com/google/refine/operations/RecipeTests.java b/modules/core/src/test/java/com/google/refine/operations/RecipeTests.java
+index 0decf76e8..e61011d43 100644
+--- a/modules/core/src/test/java/com/google/refine/operations/RecipeTests.java
++++ b/modules/core/src/test/java/com/google/refine/operations/RecipeTests.java
+@@ -6,6 +6,8 @@ import static org.testng.Assert.assertThrows;
+ 
+ import java.util.Collections;
+ import java.util.List;
++import java.util.Map;
++import java.util.Objects;
+ import java.util.Optional;
+ import java.util.Set;
+ 
+@@ -26,7 +28,7 @@ public class RecipeTests {
+      * An operation which removes a column (faithful to the actual such operation in OpenRefine, which isn't visible in
+      * this module).
+      */
+-    class ColumnRemovalOperation extends AbstractOperation {
++    static class ColumnRemovalOperation extends AbstractOperation {
+ 
+         final String columnName;
+ 
+@@ -49,7 +51,7 @@ public class RecipeTests {
+      * An operation which renames a column (also faithful to the actual such operation in OpenRefine, which isn't
+      * visible in this module).
+      */
+-    class ColumnRenameOperation extends AbstractOperation {
++    static class ColumnRenameOperation extends AbstractOperation {
+ 
+         final String oldName;
+         final String newName;
+@@ -68,13 +70,38 @@ public class RecipeTests {
+         public Optional<ColumnsDiff> getColumnsDiff() {
+             return Optional.of(ColumnsDiff.builder().deleteColumn(oldName).addColumn(newName, oldName).build());
+         }
++
++        @Override
++        public AbstractOperation renameColumns(Map<String, String> newColumnNames) {
++            return new ColumnRenameOperation(
++                    newColumnNames.getOrDefault(oldName, oldName),
++                    newColumnNames.getOrDefault(newName, newName));
++        }
++
++        @Override
++        public int hashCode() {
++            return Objects.hash(newName, oldName);
++        }
++
++        @Override
++        public boolean equals(Object obj) {
++            if (this == obj)
++                return true;
++            if (obj == null)
++                return false;
++            if (getClass() != obj.getClass())
++                return false;
++            ColumnRenameOperation other = (ColumnRenameOperation) obj;
++            return Objects.equals(newName, other.newName) && Objects.equals(oldName, other.oldName);
++        }
++
+     }
+ 
+     /**
+      * An operation which exposes its dependencies, but not its impact on columns after having run (just like the
+      * ColumnSplitOperation in OpenRefine, not visible here)
+      */
+-    class ColumnSplitOperation extends AbstractOperation {
++    static class ColumnSplitOperation extends AbstractOperation {
+ 
+         final String columnName;
+ 
+@@ -118,7 +145,7 @@ public class RecipeTests {
+     /**
+      * An operation which declares neither the columns it depends on, nor its impact on the columns after having run.
+      */
+-    class OpaqueOperation extends AbstractOperation {
++    static class OpaqueOperation extends AbstractOperation {
+ 
+         OpaqueOperation() {
+         }
+@@ -225,6 +252,55 @@ public class RecipeTests {
+                 Set.of());
+     }
+ 
++    @Test
++    public void testGetInternalColumns() throws Exception {
++        assertEquals(
++                new Recipe(List.of()).getInternalColumns(),
++                Set.of());
++
++        assertEquals(
++                new Recipe(List.of(
++                        new ColumnRemovalOperation("foo"))).getInternalColumns(),
++                Set.of());
++
++        assertEquals(
++                new Recipe(List.of(
++                        new ColumnRemovalOperation("foo"),
++                        new ColumnRemovalOperation("bar"))).getInternalColumns(),
++                Set.of());
++
++        assertEquals(
++                new Recipe(List.of(
++                        new ColumnRenameOperation("foo", "foo2"),
++                        new ColumnRemovalOperation("bar"))).getInternalColumns(),
++                Set.of());
++
++        assertEquals(
++                new Recipe(List.of(
++                        new ColumnRenameOperation("foo", "foo2"),
++                        new ColumnSplitOperation("foo2"), // opaque
++                        new ColumnRemovalOperation("bar"))).getInternalColumns(),
++                Set.of());
++
++        assertEquals(
++                new Recipe(List.of(
++                        new ColumnTransformOperation("foo"),
++                        new ColumnRemovalOperation("foo"))).getInternalColumns(),
++                Set.of());
++
++        // unanalyzable operation
++        assertEquals(
++                new Recipe(List.of(
++                        new OpaqueOperation())).getInternalColumns(),
++                Set.of());
++
++        assertEquals(
++                new Recipe(List.of(
++                        new ColumnRenameOperation("foo", "foo2"),
++                        new ColumnRenameOperation("foo2", "foo3"))).getInternalColumns(),
++                Set.of("foo2"));
++    }
++
+     @Test
+     public void testRequiredColumnsFromInconsistentOperations() {
+         assertThrows(IllegalArgumentException.class, () -> new Recipe(List.of(
+@@ -239,4 +315,17 @@ public class RecipeTests {
+                 new ColumnRenameOperation("foo", "bar"))).getRequiredColumns());
+     }
+ 
++    @Test
++    public void testInternalColumnRenaming() {
++        Recipe recipe = new Recipe(List.of(
++                new ColumnRenameOperation("foo", "foo2"),
++                new ColumnRenameOperation("foo2", "foo3")));
++
++        Recipe rewritten = recipe.avoidInternalColumnCollisions(Set.of("foo", "foo2"));
++
++        assertEquals(rewritten, new Recipe(List.of(
++                new ColumnRenameOperation("foo", "foo2_2"),
++                new ColumnRenameOperation("foo2_2", "foo3"))));
++    }
++
+ }

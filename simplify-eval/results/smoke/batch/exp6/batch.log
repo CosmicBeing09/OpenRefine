@@ -1,0 +1,52 @@
+=== batch started 2026-12-08 03:17:18 ===
+
+== Batch: 5 commit(s) in OpenRefine ==
+  Targets:      bcc2499e39 3f63cedb4b 143cdf784c dd784b2692 eede678f5d
+  Claude Code:  2.1.337 (Claude Code), model: claude-opus-5-5, effort: high, MCP: none
+  Limits:       1800s per commit, $5 per commit
+  RefactoringMiner: /Users/moul7361/Desktop/AI-Agents/tool/RefactoringMiner/build/distributions/RefactoringMiner-3.0.11/bin/RefactoringMiner
+  Checks:       lint + unit tests + smoke test
+  Branches:     each /simplify result saved as simplify/<commit>
+  Results:      /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp6
+
+== [1/5] bcc2499e39 Fix scatterplot facet. Fixes #4926 (#7668) ==
+  OK    /simplify finished in 2m11s
+  OK    Saved as branch simplify/bcc2499e39
+  OK    4 files changed, 24 insertions(+), 31 deletions(-)
+  Before: lint pass | tests 41 run, 0 failed, 0 errors | smoke 17 passed, 0 failed
+  After:  lint pass | tests 41 run, 0 failed, 0 errors | smoke 17 passed, 0 failed
+  OK    Verdict: preserved
+
+== [2/5] 3f63cedb4b Preserve escaped backslash expressions across all susceptible operations during apply-operations renames (#7776) ==
+  OK    /simplify finished in 2m26s
+  OK    Saved as branch simplify/3f63cedb4b
+  OK    6 files changed, 50 insertions(+), 82 deletions(-)
+  Before: lint pass | tests 215 run, 0 failed, 0 errors | smoke 17 passed, 0 failed
+  After:  lint pass | tests 215 run, 0 failed, 0 errors | smoke 17 passed, 0 failed
+  OK    Verdict: preserved
+
+== [3/5] 143cdf784c Wikibase: Clean up unused constants and dead code in ItemRequiresScrutinizer (#7895) ==
+  OK    /simplify finished in 1m30s
+  OK    Saved as branch simplify/143cdf784c
+  OK    2 files changed, 19 insertions(+), 38 deletions(-)
+  Before: lint pass | tests 112 run, 0 failed, 0 errors | smoke 17 passed, 0 failed
+  After:  lint pass | tests 112 run, 0 failed, 0 errors | smoke 17 passed, 0 failed
+  OK    Verdict: preserved
+
+== [4/5] dd784b2692 Don't escape backslashes for TSV export. Fixes #7704 (#7711) ==
+  OK    /simplify finished in 2m11s
+  OK    Saved as branch simplify/dd784b2692
+  OK    2 files changed, 27 insertions(+), 27 deletions(-)
+  Before: lint pass | tests 47 run, 0 failed, 0 errors | smoke 17 passed, 0 failed
+  After:  lint pass | tests 47 run, 0 failed, 0 errors | smoke 17 passed, 0 failed
+  OK    Verdict: preserved
+
+== [5/5] eede678f5d Wikibase: Skip quantity amounts with extreme exponents ==
+  OK    /simplify finished in 1m11s
+  OK    Saved as branch simplify/eede678f5d
+  OK    1 file changed, 10 insertions(+), 4 deletions(-)
+  Before: lint pass | tests 204 run, 0 failed, 0 errors | smoke 17 passed, 0 failed
+  After:  lint pass | tests 204 run, 0 failed, 0 errors | smoke 17 passed, 0 failed
+  OK    Verdict: preserved
+
+== Summary ==

@@ -1,0 +1,1101 @@
+Using refine.ini for configuration
+WARNING: OpenRefine is not tested and not recommended for use with Java versions greater than 21.
+Using NPM version 11.6.0
+
+> postinstall
+> node copy-dependencies.js
+
+node_modules/tablesorter/dist/js/jquery.tablesorter.js was copied to modules/core/3rdparty/tablesorter/jquery.tablesorter.js
+node_modules/tablesorter/dist/css/theme.blue.css was copied to modules/core/3rdparty/tablesorter/theme.blue.css
+node_modules/underscore/underscore.js was copied to modules/core/3rdparty/underscore.js
+node_modules/js-cookie/dist/js.cookie.js was copied to modules/core/3rdparty/js.cookie.js
+node_modules/jquery-migrate/dist/jquery-migrate.js was copied to modules/core/3rdparty/jquery-migrate.js
+node_modules/jquery/dist/jquery.js was copied to modules/core/3rdparty/jquery.js
+node_modules/select2/dist/css/select2.css was copied to modules/core/3rdparty/select2/select2.css
+node_modules/select2/dist/js/select2.js was copied to modules/core/3rdparty/select2/select2.js
+node_modules/@wikimedia/jquery.i18n/libs/CLDRPluralRuleParser/src/CLDRPluralRuleParser.js was copied to modules/core/3rdparty/jquery.i18n/CLDRPluralRuleParser.js
+node_modules/@wikimedia/jquery.i18n/src/languages/bs.js was copied to modules/core/3rdparty/jquery.i18n/languages/bs.js
+node_modules/@wikimedia/jquery.i18n/src/languages/dsb.js was copied to modules/core/3rdparty/jquery.i18n/languages/dsb.js
+node_modules/@wikimedia/jquery.i18n/src/languages/fi.js was copied to modules/core/3rdparty/jquery.i18n/languages/fi.js
+node_modules/@wikimedia/jquery.i18n/src/languages/ga.js was copied to modules/core/3rdparty/jquery.i18n/languages/ga.js
+node_modules/@wikimedia/jquery.i18n/src/languages/he.js was copied to modules/core/3rdparty/jquery.i18n/languages/he.js
+node_modules/@wikimedia/jquery.i18n/src/languages/hsb.js was copied to modules/core/3rdparty/jquery.i18n/languages/hsb.js
+node_modules/@wikimedia/jquery.i18n/src/languages/hu.js was copied to modules/core/3rdparty/jquery.i18n/languages/hu.js
+node_modules/@wikimedia/jquery.i18n/src/languages/hy.js was copied to modules/core/3rdparty/jquery.i18n/languages/hy.js
+node_modules/@wikimedia/jquery.i18n/src/languages/la.js was copied to modules/core/3rdparty/jquery.i18n/languages/la.js
+node_modules/@wikimedia/jquery.i18n/src/languages/ml.js was copied to modules/core/3rdparty/jquery.i18n/languages/ml.js
+node_modules/@wikimedia/jquery.i18n/src/languages/os.js was copied to modules/core/3rdparty/jquery.i18n/languages/os.js
+node_modules/@wikimedia/jquery.i18n/src/languages/ru.js was copied to modules/core/3rdparty/jquery.i18n/languages/ru.js
+node_modules/@wikimedia/jquery.i18n/src/languages/sl.js was copied to modules/core/3rdparty/jquery.i18n/languages/sl.js
+node_modules/@wikimedia/jquery.i18n/src/languages/uk.js was copied to modules/core/3rdparty/jquery.i18n/languages/uk.js
+node_modules/@wikimedia/jquery.i18n/src/jquery.i18n.emitter.bidi.js was copied to modules/core/3rdparty/jquery.i18n/jquery.i18n.emitter.bidi.js
+node_modules/@wikimedia/jquery.i18n/src/jquery.i18n.emitter.js was copied to modules/core/3rdparty/jquery.i18n/jquery.i18n.emitter.js
+node_modules/@wikimedia/jquery.i18n/src/jquery.i18n.fallbacks.js was copied to modules/core/3rdparty/jquery.i18n/jquery.i18n.fallbacks.js
+node_modules/@wikimedia/jquery.i18n/src/jquery.i18n.js was copied to modules/core/3rdparty/jquery.i18n/jquery.i18n.js
+node_modules/@wikimedia/jquery.i18n/src/jquery.i18n.language.js was copied to modules/core/3rdparty/jquery.i18n/jquery.i18n.language.js
+node_modules/@wikimedia/jquery.i18n/src/jquery.i18n.messagestore.js was copied to modules/core/3rdparty/jquery.i18n/jquery.i18n.messagestore.js
+node_modules/@wikimedia/jquery.i18n/src/jquery.i18n.parser.js was copied to modules/core/3rdparty/jquery.i18n/jquery.i18n.parser.js
+
+up to date, audited 8 packages in 772ms
+
+2 high severity vulnerabilities
+
+To address all issues, run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/opt/homebrew/Cellar/maven/3.9.11/libexec/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] Inspecting build with total of 12 modules...
+[INFO] Installing Nexus Staging features:
+[INFO]   ... total of 12 executions of maven-deploy-plugin replaced with nexus-staging-maven-plugin
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] OpenRefine                                                         [pom]
+[INFO] OpenRefine - core                                                  [jar]
+[INFO] OpenRefine - GREL                                                  [jar]
+[INFO] OpenRefine - main                                                  [jar]
+[INFO] OpenRefine - server                                                [jar]
+[INFO] OpenRefine - extensions                                            [pom]
+[INFO] OpenRefine - Jython extension                                      [jar]
+[INFO] OpenRefine - Wikibase extension                                    [jar]
+[INFO] OpenRefine - Database extension                                    [jar]
+[INFO] OpenRefine - PC-axis extension                                     [jar]
+[INFO] OpenRefine - packaging                                             [pom]
+[INFO] OpenRefine Java JMH benchmarks                                     [jar]
+[INFO] 
+[INFO] ---------------------< org.openrefine:openrefine >----------------------
+[INFO] Building OpenRefine 3.10-SNAPSHOT                                 [1/12]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ openrefine ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ openrefine ---
+[INFO] Processed 0 files in 00:00.000 (Already Sorted: 0, Needed Sorting: 0)
+[INFO] 
+[INFO] ------------------------< org.openrefine:core >-------------------------
+[INFO] Building OpenRefine - core 3.10-SNAPSHOT                          [2/12]
+[INFO]   from modules/core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ core ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ core ---
+[INFO] Processed 270 files in 00:00.049 (Already Sorted: 270, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ core ---
+[INFO] Copying 47 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] ------------------------< org.openrefine:grel >-------------------------
+[INFO] Building OpenRefine - GREL 3.10-SNAPSHOT                          [3/12]
+[INFO]   from modules/grel/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ grel ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ grel ---
+[INFO] Processed 209 files in 00:00.027 (Already Sorted: 209, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ grel ---
+[INFO] Copying 186 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] ------------------------< org.openrefine:main >-------------------------
+[INFO] Building OpenRefine - main 3.10-SNAPSHOT                          [4/12]
+[INFO]   from main/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- git-commit-id:4.9.10:revision (get-the-git-infos) @ main ---
+[INFO] 
+[INFO] --- build-helper:3.6.1:add-source (default) @ main ---
+[INFO] Source directory: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/main/src added.
+[INFO] Source directory: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/main/target/generated-sources added.
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ main ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ main ---
+[INFO] Processed 285 files in 00:00.034 (Already Sorted: 285, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ main ---
+[INFO] Copying 159 resources from src to target/classes
+[INFO] Copying 94 resources from resources to target/classes
+[INFO] 
+[INFO] -----------------------< org.openrefine:server >------------------------
+[INFO] Building OpenRefine - server 3.10-SNAPSHOT                        [5/12]
+[INFO]   from server/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- build-helper:3.6.1:add-source (default) @ server ---
+[INFO] Source directory: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/server/src added.
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ server ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ server ---
+[INFO] Processed 5 files in 00:00.001 (Already Sorted: 5, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ server ---
+[INFO] Copying 6 resources from src to classes
+[INFO] 
+[INFO] ---------------------< org.openrefine:extensions >----------------------
+[INFO] Building OpenRefine - extensions 3.10-SNAPSHOT                    [6/12]
+[INFO]   from extensions/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- build-helper:3.6.1:add-source (default) @ extensions ---
+[INFO] Source directory: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/src added.
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ extensions ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ extensions ---
+[INFO] Processed 0 files in 00:00.000 (Already Sorted: 0, Needed Sorting: 0)
+[INFO] 
+[INFO] -----------------------< org.openrefine:jython >------------------------
+[INFO] Building OpenRefine - Jython extension 3.10-SNAPSHOT              [7/12]
+[INFO]   from extensions/jython/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- build-helper:3.6.1:add-source (default) @ jython ---
+[INFO] Source directory: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/jython/src added.
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ jython ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ jython ---
+[INFO] Processed 5 files in 00:00.001 (Already Sorted: 5, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ jython ---
+[INFO] Copying 3 resources from src to target/classes
+[INFO] 
+[INFO] ----------------------< org.openrefine:wikibase >-----------------------
+[INFO] Building OpenRefine - Wikibase extension 3.10-SNAPSHOT            [8/12]
+[INFO]   from extensions/wikibase/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- build-helper:3.6.1:add-source (default) @ wikibase ---
+[INFO] Source directory: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/wikibase/src added.
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ wikibase ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ wikibase ---
+[INFO] Processed 245 files in 00:00.032 (Already Sorted: 245, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ wikibase ---
+[INFO] Copying 141 resources from src to target/classes
+[INFO] 
+[INFO] ----------------------< org.openrefine:database >-----------------------
+[INFO] Building OpenRefine - Database extension 3.10-SNAPSHOT            [9/12]
+[INFO]   from extensions/database/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- build-helper:3.6.1:add-source (default) @ database ---
+[INFO] Source directory: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/database/src added.
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ database ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ database ---
+[INFO] Processed 57 files in 00:00.006 (Already Sorted: 57, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ database ---
+[INFO] Copying 31 resources from src to target/classes
+[INFO] 
+[INFO] -----------------------< org.openrefine:pc-axis >-----------------------
+[INFO] Building OpenRefine - PC-axis extension 3.10-SNAPSHOT            [10/12]
+[INFO]   from extensions/pc-axis/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- build-helper:3.6.1:add-source (default) @ pc-axis ---
+[INFO] Source directory: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/pc-axis/src added.
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ pc-axis ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ pc-axis ---
+[INFO] Processed 2 files in 00:00.000 (Already Sorted: 2, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ pc-axis ---
+[INFO] Copying 2 resources from src to target/classes
+[INFO] 
+[INFO] ----------------------< org.openrefine:packaging >----------------------
+[INFO] Building OpenRefine - packaging 3.10-SNAPSHOT                    [11/12]
+[INFO]   from packaging/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ packaging ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ packaging ---
+[INFO] Processed 0 files in 00:00.000 (Already Sorted: 0, Needed Sorting: 0)
+[INFO] 
+[INFO] ----------------------< org.openrefine:benchmark >----------------------
+[INFO] Building OpenRefine Java JMH benchmarks 3.10-SNAPSHOT            [12/12]
+[INFO]   from benchmark/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ benchmark ---
+[INFO] Processed 1 files in 00:00.000 (Already Sorted: 1, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ benchmark ---
+[INFO] skip non existing resourceDirectory /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/benchmark/src/main/resources
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for OpenRefine 3.10-SNAPSHOT:
+[INFO] 
+[INFO] OpenRefine ......................................... SUCCESS [  0.198 s]
+[INFO] OpenRefine - core .................................. SUCCESS [  0.134 s]
+[INFO] OpenRefine - GREL .................................. SUCCESS [  0.090 s]
+[INFO] OpenRefine - main .................................. SUCCESS [  0.310 s]
+[INFO] OpenRefine - server ................................ SUCCESS [  0.009 s]
+[INFO] OpenRefine - extensions ............................ SUCCESS [  0.001 s]
+[INFO] OpenRefine - Jython extension ...................... SUCCESS [  0.005 s]
+[INFO] OpenRefine - Wikibase extension .................... SUCCESS [  0.076 s]
+[INFO] OpenRefine - Database extension .................... SUCCESS [  0.021 s]
+[INFO] OpenRefine - PC-axis extension ..................... SUCCESS [  0.003 s]
+[INFO] OpenRefine - packaging ............................. SUCCESS [  0.001 s]
+[INFO] OpenRefine Java JMH benchmarks ..................... SUCCESS [  0.002 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.162 s
+[INFO] Finished at: 2026-12-07T18:52:42-07:00
+[INFO] ------------------------------------------------------------------------
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/opt/homebrew/Cellar/maven/3.9.11/libexec/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] Inspecting build with total of 12 modules...
+[INFO] Installing Nexus Staging features:
+[INFO]   ... total of 12 executions of maven-deploy-plugin replaced with nexus-staging-maven-plugin
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] OpenRefine                                                         [pom]
+[INFO] OpenRefine - core                                                  [jar]
+[INFO] OpenRefine - GREL                                                  [jar]
+[INFO] OpenRefine - main                                                  [jar]
+[INFO] OpenRefine - server                                                [jar]
+[INFO] OpenRefine - extensions                                            [pom]
+[INFO] OpenRefine - Jython extension                                      [jar]
+[INFO] OpenRefine - Wikibase extension                                    [jar]
+[INFO] OpenRefine - Database extension                                    [jar]
+[INFO] OpenRefine - PC-axis extension                                     [jar]
+[INFO] OpenRefine - packaging                                             [pom]
+[INFO] OpenRefine Java JMH benchmarks                                     [jar]
+[INFO] 
+[INFO] ---------------------< org.openrefine:openrefine >----------------------
+[INFO] Building OpenRefine 3.10-SNAPSHOT                                 [1/12]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ openrefine ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ openrefine ---
+[INFO] Processed 0 files in 00:00.000 (Already Sorted: 0, Needed Sorting: 0)
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ openrefine ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ openrefine ---
+[INFO] Processed 0 files in 00:00.000 (Already Sorted: 0, Needed Sorting: 0)
+[INFO] 
+[INFO] --- jacoco:0.8.14:prepare-agent (prepare-agent) @ openrefine ---
+[INFO] surefireArgs set to -javaagent:/Users/moul7361/.m2/repository/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar=destfile=/Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/target/report/OpenRefine.exec,excludes=org/openrefine/messages/**/*
+[INFO] 
+[INFO] ------------------------< org.openrefine:core >-------------------------
+[INFO] Building OpenRefine - core 3.10-SNAPSHOT                          [2/12]
+[INFO]   from modules/core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ core ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ core ---
+[INFO] Processed 270 files in 00:00.046 (Already Sorted: 270, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ core ---
+[INFO] Copying 47 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ core ---
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ core ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ core ---
+[INFO] Processed 270 files in 00:00.042 (Already Sorted: 270, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ core ---
+[INFO] Copying 47 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ core ---
+[INFO] Nothing to compile - all classes are up to date.
+[WARNING] Overwriting artifact's file from /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/core/target/openrefine-core.jar to /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/core/target/classes
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ core ---
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ core ---
+[INFO] Copying 6 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- jacoco:0.8.14:prepare-agent (prepare-agent) @ core ---
+[INFO] surefireArgs set to "-javaagent:/Users/moul7361/.m2/repository/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar=destfile=/Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/core/target/report/OpenRefine - core.exec,excludes=org/openrefine/messages/**/*"
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- jar:3.5.0:test-jar (test-jar) @ core ---
+[INFO] 
+[INFO] ------------------------< org.openrefine:grel >-------------------------
+[INFO] Building OpenRefine - GREL 3.10-SNAPSHOT                          [3/12]
+[INFO]   from modules/grel/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ grel ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ grel ---
+[INFO] Processed 209 files in 00:00.023 (Already Sorted: 209, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ grel ---
+[INFO] Copying 186 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ grel ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ grel ---
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ grel ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ grel ---
+[INFO] Processed 209 files in 00:00.023 (Already Sorted: 209, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ grel ---
+[INFO] Copying 186 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ grel ---
+[INFO] Nothing to compile - all classes are up to date.
+[WARNING] Overwriting artifact's file from /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/grel/target/openrefine-grel.jar to /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/grel/target/classes
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ grel ---
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ grel ---
+[INFO] skip non existing resourceDirectory /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/grel/src/test/resources
+[INFO] 
+[INFO] --- jacoco:0.8.14:prepare-agent (prepare-agent) @ grel ---
+[INFO] surefireArgs set to "-javaagent:/Users/moul7361/.m2/repository/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar=destfile=/Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/modules/grel/target/report/OpenRefine - GREL.exec,excludes=org/openrefine/messages/**/*"
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ grel ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- jar:3.5.0:test-jar (test-jar) @ grel ---
+[INFO] 
+[INFO] ------------------------< org.openrefine:main >-------------------------
+[INFO] Building OpenRefine - main 3.10-SNAPSHOT                          [4/12]
+[INFO]   from main/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- git-commit-id:4.9.10:revision (get-the-git-infos) @ main ---
+[INFO] 
+[INFO] --- build-helper:3.6.1:add-source (default) @ main ---
+[INFO] Source directory: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/main/src added.
+[INFO] Source directory: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/main/target/generated-sources added.
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ main ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ main ---
+[INFO] Processed 285 files in 00:00.028 (Already Sorted: 285, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ main ---
+[INFO] Copying 159 resources from src to target/classes
+[INFO] Copying 94 resources from resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ main ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ main ---
+[INFO] 
+[INFO] --- dependency:3.9.0:copy-dependencies (default) @ main ---
+[INFO] org.openrefine:core:jar:3.10-SNAPSHOT already exists in destination.
+[INFO] com.fasterxml.jackson.datatype:jackson-datatype-jdk8:jar:2.20.1 already exists in destination.
+[INFO] commons-validator:commons-validator:jar:1.10.1 already exists in destination.
+[INFO] commons-beanutils:commons-beanutils:jar:1.11.0 already exists in destination.
+[INFO] commons-digester:commons-digester:jar:2.1 already exists in destination.
+[INFO] commons-logging:commons-logging:jar:1.3.5 already exists in destination.
+[INFO] org.apache.commons:commons-compress:jar:1.28.0 already exists in destination.
+[INFO] org.tukaani:xz:jar:1.11 already exists in destination.
+[INFO] com.github.luben:zstd-jni:jar:1.5.7-6 already exists in destination.
+[INFO] org.openrefine:grel:jar:3.10-SNAPSHOT already exists in destination.
+[INFO] org.jsoup:jsoup:jar:1.21.2 already exists in destination.
+[INFO] com.optimaize.languagedetector:language-detector:jar:0.6 already exists in destination.
+[INFO] net.arnx:jsonic:jar:1.2.11 already exists in destination.
+[INFO] com.intellij:annotations:jar:12.0 already exists in destination.
+[INFO] org.openrefine.dependencies:butterfly:jar:1.2.6 already exists in destination.
+[INFO] commons-collections:commons-collections:jar:3.2.2 already exists in destination.
+[INFO] commons-lang:commons-lang:jar:2.6 already exists in destination.
+[INFO] org.apache.velocity:velocity:jar:1.6.3 already exists in destination.
+[INFO] oro:oro:jar:2.0.8 already exists in destination.
+[INFO] org.mozilla:rhino:jar:1.7.15 already exists in destination.
+[INFO] com.metaweb:lessen:jar:1.0 already exists in destination.
+[INFO] com.fasterxml.jackson.core:jackson-databind:jar:2.20.1 already exists in destination.
+[INFO] com.fasterxml.jackson.core:jackson-core:jar:2.20.1 already exists in destination.
+[INFO] com.fasterxml.jackson.core:jackson-annotations:jar:2.20 already exists in destination.
+[INFO] commons-fileupload:commons-fileupload:jar:1.5 already exists in destination.
+[INFO] org.apache.commons:commons-text:jar:1.15.0 already exists in destination.
+[INFO] org.apache.velocity:velocity-engine-core:jar:2.4.1 already exists in destination.
+[INFO] org.marc4j:marc4j:jar:2.9.6 already exists in destination.
+[INFO] com.univocity:univocity-parsers:jar:2.9.1 already exists in destination.
+[INFO] org.apache.poi:poi:jar:5.4.1 already exists in destination.
+[INFO] org.apache.commons:commons-collections4:jar:4.4 already exists in destination.
+[INFO] org.apache.commons:commons-math3:jar:3.6.1 already exists in destination.
+[INFO] com.zaxxer:SparseBitSet:jar:1.3 already exists in destination.
+[INFO] org.apache.poi:poi-ooxml:jar:5.4.1 already exists in destination.
+[INFO] org.apache.poi:poi-ooxml-lite:jar:5.4.1 already exists in destination.
+[INFO] org.apache.xmlbeans:xmlbeans:jar:5.3.0 already exists in destination.
+[INFO] com.github.virtuald:curvesapi:jar:1.08 already exists in destination.
+[INFO] org.odftoolkit:odfdom-java:jar:0.12.0 already exists in destination.
+[INFO] xerces:xercesImpl:jar:2.12.2 already exists in destination.
+[INFO] xalan:serializer:jar:2.7.3 already exists in destination.
+[INFO] net.rootdev:java-rdfa:jar:1.0.0-BETA1 already exists in destination.
+[INFO] org.json:json:jar:20231013 already exists in destination.
+[INFO] org.slf4j:slf4j-simple:jar:1.7.36 already exists in destination.
+[INFO] org.openrefine.dependencies:vicino:jar:1.2.1 already exists in destination.
+[INFO] com.wcohen:com.wcohen.secondstring:jar:0.1 already exists in destination.
+[INFO] org.openrefine.dependencies:arithcode:jar:1.2 already exists in destination.
+[INFO] org.clojure:clojure:jar:1.12.3 already exists in destination.
+[INFO] org.clojure:spec.alpha:jar:0.5.238 already exists in destination.
+[INFO] org.clojure:core.specs.alpha:jar:0.4.74 already exists in destination.
+[INFO] org.apache.httpcomponents.client5:httpclient5:jar:5.5.1 already exists in destination.
+[INFO] org.apache.httpcomponents.core5:httpcore5-h2:jar:5.3.6 already exists in destination.
+[INFO] org.apache.httpcomponents.core5:httpcore5:jar:5.3.6 already exists in destination.
+[INFO] org.sweble.wikitext:swc-parser-lazy:jar:3.1.9 already exists in destination.
+[INFO] xtc:rats-runtime:jar:1.15.0 already exists in destination.
+[INFO] de.fau.cs.osr.utils:utils:jar:3.0.8 already exists in destination.
+[INFO] de.fau.cs.osr.ptk:ptk-common:jar:3.0.8 already exists in destination.
+[INFO] org.apache.jena:jena-arq:jar:4.10.0 already exists in destination.
+[INFO] com.github.jsonld-java:jsonld-java:jar:0.13.4 already exists in destination.
+[INFO] com.google.code.gson:gson:jar:2.10.1 already exists in destination.
+[INFO] org.apache.httpcomponents:httpclient-cache:jar:4.5.14 already exists in destination.
+[INFO] org.apache.httpcomponents:httpclient:jar:4.5.14 already exists in destination.
+[INFO] org.apache.httpcomponents:httpcore:jar:4.4.16 already exists in destination.
+[INFO] org.slf4j:jcl-over-slf4j:jar:1.7.36 already exists in destination.
+[INFO] com.apicatalog:titanium-json-ld:jar:1.3.2 already exists in destination.
+[INFO] org.glassfish:jakarta.json:jar:2.0.1 already exists in destination.
+[INFO] com.google.protobuf:protobuf-java:jar:3.24.3 already exists in destination.
+[INFO] org.apache.thrift:libthrift:jar:0.19.0 already exists in destination.
+[INFO] org.apache.jena:jena-core:jar:4.10.0 already exists in destination.
+[INFO] org.apache.jena:jena-base:jar:4.10.0 already exists in destination.
+[INFO] org.apache.commons:commons-csv:jar:1.10.0 already exists in destination.
+[INFO] com.github.ben-manes.caffeine:caffeine:jar:3.1.8 already exists in destination.
+[INFO] org.checkerframework:checker-qual:jar:3.37.0 already exists in destination.
+[INFO] com.github.andrewoma.dexx:collection:jar:0.7 already exists in destination.
+[INFO] org.apache.jena:jena-iri:jar:4.10.0 already exists in destination.
+[INFO] commons-cli:commons-cli:jar:1.5.0 already exists in destination.
+[INFO] org.roaringbitmap:RoaringBitmap:jar:1.0.0 already exists in destination.
+[INFO] commons-codec:commons-codec:jar:1.20.0 already exists in destination.
+[INFO] commons-io:commons-io:jar:2.21.0 already exists in destination.
+[INFO] com.google.guava:guava:jar:33.5.0-jre already exists in destination.
+[INFO] com.google.guava:failureaccess:jar:1.0.3 already exists in destination.
+[INFO] com.google.guava:listenablefuture:jar:9999.0-empty-to-avoid-conflict-with-guava already exists in destination.
+[INFO] org.jspecify:jspecify:jar:1.0.0 already exists in destination.
+[INFO] com.google.errorprone:error_prone_annotations:jar:2.41.0 already exists in destination.
+[INFO] com.google.j2objc:j2objc-annotations:jar:3.1 already exists in destination.
+[INFO] javax.xml.bind:jaxb-api:jar:2.3.1 already exists in destination.
+[INFO] javax.activation:javax.activation-api:jar:1.2.0 already exists in destination.
+[INFO] com.github.albfernandez:juniversalchardet:jar:2.5.0 already exists in destination.
+[INFO] org.eclipse.jetty:jetty-servlets:jar:10.0.19 already exists in destination.
+[INFO] org.eclipse.jetty:jetty-http:jar:10.0.19 already exists in destination.
+[INFO] org.eclipse.jetty:jetty-util:jar:10.0.19 already exists in destination.
+[INFO] org.eclipse.jetty:jetty-io:jar:10.0.19 already exists in destination.
+[INFO] org.jvnet.localizer:localizer:jar:1.31 already exists in destination.
+[INFO] 
+[INFO] --- git-commit-id:4.9.10:revision (get-the-git-infos) @ main ---
+[INFO] 
+[INFO] --- build-helper:3.6.1:add-source (default) @ main ---
+[INFO] Source directory: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/main/src added.
+[INFO] Source directory: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/main/target/generated-sources added.
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ main ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ main ---
+[INFO] Processed 285 files in 00:00.027 (Already Sorted: 285, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ main ---
+[INFO] Copying 159 resources from src to target/classes
+[INFO] Copying 94 resources from resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ main ---
+[INFO] Nothing to compile - all classes are up to date.
+[WARNING] Overwriting artifact's file from /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/main/webapp/WEB-INF/lib/openrefine-main.jar to /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/main/target/classes
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ main ---
+[INFO] 
+[INFO] --- dependency:3.9.0:copy-dependencies (default) @ main ---
+[INFO] org.openrefine:core:jar:3.10-SNAPSHOT already exists in destination.
+[INFO] com.fasterxml.jackson.datatype:jackson-datatype-jdk8:jar:2.20.1 already exists in destination.
+[INFO] commons-validator:commons-validator:jar:1.10.1 already exists in destination.
+[INFO] commons-beanutils:commons-beanutils:jar:1.11.0 already exists in destination.
+[INFO] commons-digester:commons-digester:jar:2.1 already exists in destination.
+[INFO] commons-logging:commons-logging:jar:1.3.5 already exists in destination.
+[INFO] org.apache.commons:commons-compress:jar:1.28.0 already exists in destination.
+[INFO] org.tukaani:xz:jar:1.11 already exists in destination.
+[INFO] com.github.luben:zstd-jni:jar:1.5.7-6 already exists in destination.
+[INFO] org.openrefine:grel:jar:3.10-SNAPSHOT already exists in destination.
+[INFO] org.jsoup:jsoup:jar:1.21.2 already exists in destination.
+[INFO] com.optimaize.languagedetector:language-detector:jar:0.6 already exists in destination.
+[INFO] net.arnx:jsonic:jar:1.2.11 already exists in destination.
+[INFO] com.intellij:annotations:jar:12.0 already exists in destination.
+[INFO] org.openrefine.dependencies:butterfly:jar:1.2.6 already exists in destination.
+[INFO] commons-collections:commons-collections:jar:3.2.2 already exists in destination.
+[INFO] commons-lang:commons-lang:jar:2.6 already exists in destination.
+[INFO] org.apache.velocity:velocity:jar:1.6.3 already exists in destination.
+[INFO] oro:oro:jar:2.0.8 already exists in destination.
+[INFO] org.mozilla:rhino:jar:1.7.15 already exists in destination.
+[INFO] com.metaweb:lessen:jar:1.0 already exists in destination.
+[INFO] com.fasterxml.jackson.core:jackson-databind:jar:2.20.1 already exists in destination.
+[INFO] com.fasterxml.jackson.core:jackson-core:jar:2.20.1 already exists in destination.
+[INFO] com.fasterxml.jackson.core:jackson-annotations:jar:2.20 already exists in destination.
+[INFO] commons-fileupload:commons-fileupload:jar:1.5 already exists in destination.
+[INFO] org.apache.commons:commons-text:jar:1.15.0 already exists in destination.
+[INFO] org.apache.velocity:velocity-engine-core:jar:2.4.1 already exists in destination.
+[INFO] org.marc4j:marc4j:jar:2.9.6 already exists in destination.
+[INFO] com.univocity:univocity-parsers:jar:2.9.1 already exists in destination.
+[INFO] org.apache.poi:poi:jar:5.4.1 already exists in destination.
+[INFO] org.apache.commons:commons-collections4:jar:4.4 already exists in destination.
+[INFO] org.apache.commons:commons-math3:jar:3.6.1 already exists in destination.
+[INFO] com.zaxxer:SparseBitSet:jar:1.3 already exists in destination.
+[INFO] org.apache.poi:poi-ooxml:jar:5.4.1 already exists in destination.
+[INFO] org.apache.poi:poi-ooxml-lite:jar:5.4.1 already exists in destination.
+[INFO] org.apache.xmlbeans:xmlbeans:jar:5.3.0 already exists in destination.
+[INFO] com.github.virtuald:curvesapi:jar:1.08 already exists in destination.
+[INFO] org.odftoolkit:odfdom-java:jar:0.12.0 already exists in destination.
+[INFO] xerces:xercesImpl:jar:2.12.2 already exists in destination.
+[INFO] xalan:serializer:jar:2.7.3 already exists in destination.
+[INFO] net.rootdev:java-rdfa:jar:1.0.0-BETA1 already exists in destination.
+[INFO] org.json:json:jar:20231013 already exists in destination.
+[INFO] org.slf4j:slf4j-simple:jar:1.7.36 already exists in destination.
+[INFO] org.openrefine.dependencies:vicino:jar:1.2.1 already exists in destination.
+[INFO] com.wcohen:com.wcohen.secondstring:jar:0.1 already exists in destination.
+[INFO] org.openrefine.dependencies:arithcode:jar:1.2 already exists in destination.
+[INFO] org.clojure:clojure:jar:1.12.3 already exists in destination.
+[INFO] org.clojure:spec.alpha:jar:0.5.238 already exists in destination.
+[INFO] org.clojure:core.specs.alpha:jar:0.4.74 already exists in destination.
+[INFO] org.apache.httpcomponents.client5:httpclient5:jar:5.5.1 already exists in destination.
+[INFO] org.apache.httpcomponents.core5:httpcore5-h2:jar:5.3.6 already exists in destination.
+[INFO] org.apache.httpcomponents.core5:httpcore5:jar:5.3.6 already exists in destination.
+[INFO] org.sweble.wikitext:swc-parser-lazy:jar:3.1.9 already exists in destination.
+[INFO] xtc:rats-runtime:jar:1.15.0 already exists in destination.
+[INFO] de.fau.cs.osr.utils:utils:jar:3.0.8 already exists in destination.
+[INFO] de.fau.cs.osr.ptk:ptk-common:jar:3.0.8 already exists in destination.
+[INFO] org.apache.jena:jena-arq:jar:4.10.0 already exists in destination.
+[INFO] com.github.jsonld-java:jsonld-java:jar:0.13.4 already exists in destination.
+[INFO] com.google.code.gson:gson:jar:2.10.1 already exists in destination.
+[INFO] org.apache.httpcomponents:httpclient-cache:jar:4.5.14 already exists in destination.
+[INFO] org.apache.httpcomponents:httpclient:jar:4.5.14 already exists in destination.
+[INFO] org.apache.httpcomponents:httpcore:jar:4.4.16 already exists in destination.
+[INFO] org.slf4j:jcl-over-slf4j:jar:1.7.36 already exists in destination.
+[INFO] com.apicatalog:titanium-json-ld:jar:1.3.2 already exists in destination.
+[INFO] org.glassfish:jakarta.json:jar:2.0.1 already exists in destination.
+[INFO] com.google.protobuf:protobuf-java:jar:3.24.3 already exists in destination.
+[INFO] org.apache.thrift:libthrift:jar:0.19.0 already exists in destination.
+[INFO] org.apache.jena:jena-core:jar:4.10.0 already exists in destination.
+[INFO] org.apache.jena:jena-base:jar:4.10.0 already exists in destination.
+[INFO] org.apache.commons:commons-csv:jar:1.10.0 already exists in destination.
+[INFO] com.github.ben-manes.caffeine:caffeine:jar:3.1.8 already exists in destination.
+[INFO] org.checkerframework:checker-qual:jar:3.37.0 already exists in destination.
+[INFO] com.github.andrewoma.dexx:collection:jar:0.7 already exists in destination.
+[INFO] org.apache.jena:jena-iri:jar:4.10.0 already exists in destination.
+[INFO] commons-cli:commons-cli:jar:1.5.0 already exists in destination.
+[INFO] org.roaringbitmap:RoaringBitmap:jar:1.0.0 already exists in destination.
+[INFO] commons-codec:commons-codec:jar:1.20.0 already exists in destination.
+[INFO] commons-io:commons-io:jar:2.21.0 already exists in destination.
+[INFO] com.google.guava:guava:jar:33.5.0-jre already exists in destination.
+[INFO] com.google.guava:failureaccess:jar:1.0.3 already exists in destination.
+[INFO] com.google.guava:listenablefuture:jar:9999.0-empty-to-avoid-conflict-with-guava already exists in destination.
+[INFO] org.jspecify:jspecify:jar:1.0.0 already exists in destination.
+[INFO] com.google.errorprone:error_prone_annotations:jar:2.41.0 already exists in destination.
+[INFO] com.google.j2objc:j2objc-annotations:jar:3.1 already exists in destination.
+[INFO] javax.xml.bind:jaxb-api:jar:2.3.1 already exists in destination.
+[INFO] javax.activation:javax.activation-api:jar:1.2.0 already exists in destination.
+[INFO] com.github.albfernandez:juniversalchardet:jar:2.5.0 already exists in destination.
+[INFO] org.eclipse.jetty:jetty-servlets:jar:10.0.19 already exists in destination.
+[INFO] org.eclipse.jetty:jetty-http:jar:10.0.19 already exists in destination.
+[INFO] org.eclipse.jetty:jetty-util:jar:10.0.19 already exists in destination.
+[INFO] org.eclipse.jetty:jetty-io:jar:10.0.19 already exists in destination.
+[INFO] org.jvnet.localizer:localizer:jar:1.31 already exists in destination.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ main ---
+[INFO] Copying 54 resources from tests/data to target/test-classes
+[INFO] 
+[INFO] --- jacoco:0.8.14:prepare-agent (prepare-agent) @ main ---
+[INFO] surefireArgs set to "-javaagent:/Users/moul7361/.m2/repository/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar=destfile=/Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/main/target/report/OpenRefine - main.exec,excludes=org/marc4j/converter/impl/*CodeTableGenerated*:com/google/refine/clustering/binning/Metaphone3.class"
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ main ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 126 source files with javac [debug release 11] to target/test-classes
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/main/tests/server/src/com/google/refine/commands/cell/EditOneCellCommandTests.java: Some input files use or override a deprecated API.
+[INFO] /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/main/tests/server/src/com/google/refine/commands/cell/EditOneCellCommandTests.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] -----------------------< org.openrefine:server >------------------------
+[INFO] Building OpenRefine - server 3.10-SNAPSHOT                        [5/12]
+[INFO]   from server/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- build-helper:3.6.1:add-source (default) @ server ---
+[INFO] Source directory: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/server/src added.
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ server ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ server ---
+[INFO] Processed 5 files in 00:00.004 (Already Sorted: 5, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ server ---
+[INFO] Copying 6 resources from src to classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ server ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- dependency:3.9.0:copy-dependencies (default) @ server ---
+[INFO] commons-io:commons-io:jar:2.21.0 already exists in destination.
+[INFO] javax.servlet:javax.servlet-api:jar:4.0.1 already exists in destination.
+[INFO] org.eclipse.jetty:jetty-server:jar:10.0.19 already exists in destination.
+[INFO] org.eclipse.jetty.toolchain:jetty-servlet-api:jar:4.0.6 already exists in destination.
+[INFO] org.eclipse.jetty:jetty-http:jar:10.0.19 already exists in destination.
+[INFO] org.eclipse.jetty:jetty-io:jar:10.0.19 already exists in destination.
+[INFO] org.eclipse.jetty:jetty-servlet:jar:10.0.19 already exists in destination.
+[INFO] org.eclipse.jetty:jetty-security:jar:10.0.19 already exists in destination.
+[INFO] org.eclipse.jetty:jetty-webapp:jar:10.0.19 already exists in destination.
+[INFO] org.eclipse.jetty:jetty-xml:jar:10.0.19 already exists in destination.
+[INFO] org.eclipse.jetty:jetty-util:jar:10.0.19 already exists in destination.
+[INFO] org.openrefine.dependencies:butterfly:jar:1.2.6 already exists in destination.
+[INFO] commons-collections:commons-collections:jar:3.2.2 already exists in destination.
+[INFO] commons-lang:commons-lang:jar:2.6 already exists in destination.
+[INFO] org.apache.velocity:velocity:jar:1.6.3 already exists in destination.
+[INFO] oro:oro:jar:2.0.8 already exists in destination.
+[INFO] org.mozilla:rhino:jar:1.7.15 already exists in destination.
+[INFO] com.metaweb:lessen:jar:1.0 already exists in destination.
+[INFO] org.apache.logging.log4j:log4j-api:jar:2.25.2 already exists in destination.
+[INFO] org.apache.logging.log4j:log4j-slf4j2-impl:jar:2.25.2 already exists in destination.
+[INFO] org.slf4j:slf4j-api:jar:2.0.17 already exists in destination.
+[INFO] org.apache.logging.log4j:log4j-core:jar:2.25.2 already exists in destination.
+[INFO] org.apache.logging.log4j:log4j-1.2-api:jar:2.25.2 already exists in destination.
+[INFO] org.apache.commons:commons-lang3:jar:3.20.0 already exists in destination.
+[INFO] org.jvnet.localizer:localizer:jar:1.31 already exists in destination.
+[INFO] 
+[INFO] --- build-helper:3.6.1:add-source (default) @ server ---
+[INFO] Source directory: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/server/src added.
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ server ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ server ---
+[INFO] Processed 5 files in 00:00.000 (Already Sorted: 5, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ server ---
+[INFO] Copying 6 resources from src to classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ server ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- dependency:3.9.0:copy-dependencies (default) @ server ---
+[INFO] commons-io:commons-io:jar:2.21.0 already exists in destination.
+[INFO] javax.servlet:javax.servlet-api:jar:4.0.1 already exists in destination.
+[INFO] org.eclipse.jetty:jetty-server:jar:10.0.19 already exists in destination.
+[INFO] org.eclipse.jetty.toolchain:jetty-servlet-api:jar:4.0.6 already exists in destination.
+[INFO] org.eclipse.jetty:jetty-http:jar:10.0.19 already exists in destination.
+[INFO] org.eclipse.jetty:jetty-io:jar:10.0.19 already exists in destination.
+[INFO] org.eclipse.jetty:jetty-servlet:jar:10.0.19 already exists in destination.
+[INFO] org.eclipse.jetty:jetty-security:jar:10.0.19 already exists in destination.
+[INFO] org.eclipse.jetty:jetty-webapp:jar:10.0.19 already exists in destination.
+[INFO] org.eclipse.jetty:jetty-xml:jar:10.0.19 already exists in destination.
+[INFO] org.eclipse.jetty:jetty-util:jar:10.0.19 already exists in destination.
+[INFO] org.openrefine.dependencies:butterfly:jar:1.2.6 already exists in destination.
+[INFO] commons-collections:commons-collections:jar:3.2.2 already exists in destination.
+[INFO] commons-lang:commons-lang:jar:2.6 already exists in destination.
+[INFO] org.apache.velocity:velocity:jar:1.6.3 already exists in destination.
+[INFO] oro:oro:jar:2.0.8 already exists in destination.
+[INFO] org.mozilla:rhino:jar:1.7.15 already exists in destination.
+[INFO] com.metaweb:lessen:jar:1.0 already exists in destination.
+[INFO] org.apache.logging.log4j:log4j-api:jar:2.25.2 already exists in destination.
+[INFO] org.apache.logging.log4j:log4j-slf4j2-impl:jar:2.25.2 already exists in destination.
+[INFO] org.slf4j:slf4j-api:jar:2.0.17 already exists in destination.
+[INFO] org.apache.logging.log4j:log4j-core:jar:2.25.2 already exists in destination.
+[INFO] org.apache.logging.log4j:log4j-1.2-api:jar:2.25.2 already exists in destination.
+[INFO] org.apache.commons:commons-lang3:jar:3.20.0 already exists in destination.
+[INFO] org.jvnet.localizer:localizer:jar:1.31 already exists in destination.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ server ---
+[INFO] skip non existing resourceDirectory /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/server/src/test/resources
+[INFO] 
+[INFO] --- jacoco:0.8.14:prepare-agent (prepare-agent) @ server ---
+[INFO] surefireArgs set to "-javaagent:/Users/moul7361/.m2/repository/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar=destfile=/Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/server/target/report/OpenRefine - server.exec,excludes=org/openrefine/messages/**/*"
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ server ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] ---------------------< org.openrefine:extensions >----------------------
+[INFO] Building OpenRefine - extensions 3.10-SNAPSHOT                    [6/12]
+[INFO]   from extensions/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- build-helper:3.6.1:add-source (default) @ extensions ---
+[INFO] Source directory: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/src added.
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ extensions ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ extensions ---
+[INFO] Processed 0 files in 00:00.000 (Already Sorted: 0, Needed Sorting: 0)
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ extensions ---
+[INFO] Skipping packaging of the jar
+[INFO] 
+[INFO] --- build-helper:3.6.1:add-source (default) @ extensions ---
+[INFO] Source directory: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/src added.
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ extensions ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ extensions ---
+[INFO] Processed 0 files in 00:00.000 (Already Sorted: 0, Needed Sorting: 0)
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ extensions ---
+[INFO] Skipping packaging of the jar
+[INFO] 
+[INFO] --- jacoco:0.8.14:prepare-agent (prepare-agent) @ extensions ---
+[INFO] surefireArgs set to "-javaagent:/Users/moul7361/.m2/repository/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar=destfile=/Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/target/report/OpenRefine - extensions.exec,excludes=org/openrefine/messages/**/*"
+[INFO] 
+[INFO] -----------------------< org.openrefine:jython >------------------------
+[INFO] Building OpenRefine - Jython extension 3.10-SNAPSHOT              [7/12]
+[INFO]   from extensions/jython/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- build-helper:3.6.1:add-source (default) @ jython ---
+[INFO] Source directory: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/jython/src added.
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ jython ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ jython ---
+[INFO] Processed 5 files in 00:00.001 (Already Sorted: 5, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ jython ---
+[INFO] Copying 3 resources from src to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ jython ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ jython ---
+[INFO] 
+[INFO] --- dependency:3.9.0:copy-dependencies (default) @ jython ---
+[INFO] org.python:jython-standalone:jar:2.7.4 already exists in destination.
+[INFO] org.jvnet.localizer:localizer:jar:1.31 already exists in destination.
+[INFO] 
+[INFO] --- build-helper:3.6.1:add-source (default) @ jython ---
+[INFO] Source directory: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/jython/src added.
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ jython ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ jython ---
+[INFO] Processed 5 files in 00:00.000 (Already Sorted: 5, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ jython ---
+[INFO] Copying 3 resources from src to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ jython ---
+[INFO] Nothing to compile - all classes are up to date.
+[WARNING] Overwriting artifact's file from /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/jython/module/MOD-INF/lib/openrefine-jython.jar to /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/jython/target/classes
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ jython ---
+[INFO] 
+[INFO] --- dependency:3.9.0:copy-dependencies (default) @ jython ---
+[INFO] org.python:jython-standalone:jar:2.7.4 already exists in destination.
+[INFO] org.jvnet.localizer:localizer:jar:1.31 already exists in destination.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ jython ---
+[INFO] skip non existing resourceDirectory /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/jython/src/test/resources
+[INFO] 
+[INFO] --- jacoco:0.8.14:prepare-agent (prepare-agent) @ jython ---
+[INFO] surefireArgs set to "-javaagent:/Users/moul7361/.m2/repository/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar=destfile=/Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/target/report/OpenRefine - Jython extension.exec,excludes=org/openrefine/messages/**/*"
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ jython ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] ----------------------< org.openrefine:wikibase >-----------------------
+[INFO] Building OpenRefine - Wikibase extension 3.10-SNAPSHOT            [8/12]
+[INFO]   from extensions/wikibase/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- build-helper:3.6.1:add-source (default) @ wikibase ---
+[INFO] Source directory: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/wikibase/src added.
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ wikibase ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ wikibase ---
+[INFO] Processed 245 files in 00:00.033 (Already Sorted: 245, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ wikibase ---
+[INFO] Copying 141 resources from src to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ wikibase ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ wikibase ---
+[INFO] 
+[INFO] --- dependency:3.9.0:copy-dependencies (default) @ wikibase ---
+[INFO] commons-codec:commons-codec:jar:1.20.0 already exists in destination.
+[INFO] org.wikidata.wdtk:wdtk-wikibaseapi:jar:0.17.0 already exists in destination.
+[INFO] com.squareup.okhttp3:okhttp:jar:5.1.0 already exists in destination.
+[INFO] com.squareup.okio:okio:jar:3.15.0 already exists in destination.
+[INFO] se.akerfeldt:okhttp-signpost:jar:1.1.0 already exists in destination.
+[INFO] oauth.signpost:signpost-core:jar:1.2.1.2 already exists in destination.
+[INFO] org.apache.commons:commons-lang3:jar:3.18.0 already exists in destination.
+[INFO] org.wikidata.wdtk:wdtk-datamodel:jar:0.17.0 already exists in destination.
+[INFO] com.fasterxml.jackson.datatype:jackson-datatype-jdk8:jar:2.20.1 already exists in destination.
+[INFO] org.threeten:threeten-extra:jar:1.8.0 already exists in destination.
+[INFO] org.wikidata.wdtk:wdtk-util:jar:0.17.0 already exists in destination.
+[INFO] org.apache.commons:commons-compress:jar:1.28.0 already exists in destination.
+[INFO] com.squareup.okhttp3:okhttp-urlconnection:jar:5.3.2 already exists in destination.
+[INFO] com.squareup.okhttp3:okhttp-java-net-cookiejar:jar:5.3.2 already exists in destination.
+[INFO] org.jetbrains.kotlin:kotlin-stdlib:jar:2.2.21 already exists in destination.
+[INFO] org.jetbrains:annotations:jar:13.0 already exists in destination.
+[INFO] com.squareup.okhttp3:okhttp-jvm:jar:5.3.2 already exists in destination.
+[INFO] com.squareup.okio:okio-jvm:jar:3.16.4 already exists in destination.
+[INFO] commons-io:commons-io:jar:2.21.0 already exists in destination.
+[INFO] org.jvnet.localizer:localizer:jar:1.31 already exists in destination.
+[INFO] 
+[INFO] --- build-helper:3.6.1:add-source (default) @ wikibase ---
+[INFO] Source directory: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/wikibase/src added.
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ wikibase ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ wikibase ---
+[INFO] Processed 245 files in 00:00.022 (Already Sorted: 245, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ wikibase ---
+[INFO] Copying 141 resources from src to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ wikibase ---
+[INFO] Nothing to compile - all classes are up to date.
+[WARNING] Overwriting artifact's file from /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/wikibase/module/MOD-INF/lib/openrefine-wikidata.jar to /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/wikibase/target/classes
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ wikibase ---
+[INFO] 
+[INFO] --- dependency:3.9.0:copy-dependencies (default) @ wikibase ---
+[INFO] commons-codec:commons-codec:jar:1.20.0 already exists in destination.
+[INFO] org.wikidata.wdtk:wdtk-wikibaseapi:jar:0.17.0 already exists in destination.
+[INFO] com.squareup.okhttp3:okhttp:jar:5.1.0 already exists in destination.
+[INFO] com.squareup.okio:okio:jar:3.15.0 already exists in destination.
+[INFO] se.akerfeldt:okhttp-signpost:jar:1.1.0 already exists in destination.
+[INFO] oauth.signpost:signpost-core:jar:1.2.1.2 already exists in destination.
+[INFO] org.apache.commons:commons-lang3:jar:3.18.0 already exists in destination.
+[INFO] org.wikidata.wdtk:wdtk-datamodel:jar:0.17.0 already exists in destination.
+[INFO] com.fasterxml.jackson.datatype:jackson-datatype-jdk8:jar:2.20.1 already exists in destination.
+[INFO] org.threeten:threeten-extra:jar:1.8.0 already exists in destination.
+[INFO] org.wikidata.wdtk:wdtk-util:jar:0.17.0 already exists in destination.
+[INFO] org.apache.commons:commons-compress:jar:1.28.0 already exists in destination.
+[INFO] com.squareup.okhttp3:okhttp-urlconnection:jar:5.3.2 already exists in destination.
+[INFO] com.squareup.okhttp3:okhttp-java-net-cookiejar:jar:5.3.2 already exists in destination.
+[INFO] org.jetbrains.kotlin:kotlin-stdlib:jar:2.2.21 already exists in destination.
+[INFO] org.jetbrains:annotations:jar:13.0 already exists in destination.
+[INFO] com.squareup.okhttp3:okhttp-jvm:jar:5.3.2 already exists in destination.
+[INFO] com.squareup.okio:okio-jvm:jar:3.16.4 already exists in destination.
+[INFO] commons-io:commons-io:jar:2.21.0 already exists in destination.
+[INFO] org.jvnet.localizer:localizer:jar:1.31 already exists in destination.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ wikibase ---
+[INFO] Copying 31 resources from tests/data to target/test-classes
+[INFO] 
+[INFO] --- jacoco:0.8.14:prepare-agent (prepare-agent) @ wikibase ---
+[INFO] surefireArgs set to "-javaagent:/Users/moul7361/.m2/repository/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar=destfile=/Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/target/report/OpenRefine - Wikibase extension.exec,excludes=org/openrefine/messages/**/*"
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ wikibase ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] ----------------------< org.openrefine:database >-----------------------
+[INFO] Building OpenRefine - Database extension 3.10-SNAPSHOT            [9/12]
+[INFO]   from extensions/database/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- build-helper:3.6.1:add-source (default) @ database ---
+[INFO] Source directory: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/database/src added.
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ database ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ database ---
+[INFO] Processed 57 files in 00:00.004 (Already Sorted: 57, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ database ---
+[INFO] Copying 31 resources from src to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ database ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ database ---
+[INFO] 
+[INFO] --- dependency:3.9.0:copy-dependencies (default) @ database ---
+[INFO] org.postgresql:postgresql:jar:42.7.8 already exists in destination.
+[INFO] org.checkerframework:checker-qual:jar:3.49.5 already exists in destination.
+[INFO] org.apache.httpcomponents.core5:httpcore5:jar:5.3.6 already exists in destination.
+[INFO] com.mysql:mysql-connector-j:jar:8.2.0 already exists in destination.
+[INFO] org.jasypt:jasypt:jar:1.9.3 already exists in destination.
+[INFO] org.mariadb.jdbc:mariadb-java-client:jar:3.5.6 already exists in destination.
+[INFO] org.xerial:sqlite-jdbc:jar:3.51.1.0 already exists in destination.
+[INFO] org.jvnet.localizer:localizer:jar:1.31 already exists in destination.
+[INFO] 
+[INFO] --- build-helper:3.6.1:add-source (default) @ database ---
+[INFO] Source directory: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/database/src added.
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ database ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ database ---
+[INFO] Processed 57 files in 00:00.002 (Already Sorted: 57, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ database ---
+[INFO] Copying 31 resources from src to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ database ---
+[INFO] Nothing to compile - all classes are up to date.
+[WARNING] Overwriting artifact's file from /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/database/module/MOD-INF/lib/openrefine-database.jar to /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/database/target/classes
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ database ---
+[INFO] 
+[INFO] --- dependency:3.9.0:copy-dependencies (default) @ database ---
+[INFO] org.postgresql:postgresql:jar:42.7.8 already exists in destination.
+[INFO] org.checkerframework:checker-qual:jar:3.49.5 already exists in destination.
+[INFO] org.apache.httpcomponents.core5:httpcore5:jar:5.3.6 already exists in destination.
+[INFO] com.mysql:mysql-connector-j:jar:8.2.0 already exists in destination.
+[INFO] org.jasypt:jasypt:jar:1.9.3 already exists in destination.
+[INFO] org.mariadb.jdbc:mariadb-java-client:jar:3.5.6 already exists in destination.
+[INFO] org.xerial:sqlite-jdbc:jar:3.51.1.0 already exists in destination.
+[INFO] org.jvnet.localizer:localizer:jar:1.31 already exists in destination.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ database ---
+[INFO] skip non existing resourceDirectory /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/database/src/test/resources
+[INFO] 
+[INFO] --- jacoco:0.8.14:prepare-agent (prepare-agent) @ database ---
+[INFO] surefireArgs set to "-javaagent:/Users/moul7361/.m2/repository/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar=destfile=/Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/target/report/OpenRefine - Database extension.exec,excludes=org/openrefine/messages/**/*"
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ database ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] -----------------------< org.openrefine:pc-axis >-----------------------
+[INFO] Building OpenRefine - PC-axis extension 3.10-SNAPSHOT            [10/12]
+[INFO]   from extensions/pc-axis/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- build-helper:3.6.1:add-source (default) @ pc-axis ---
+[INFO] Source directory: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/pc-axis/src added.
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ pc-axis ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ pc-axis ---
+[INFO] Processed 2 files in 00:00.000 (Already Sorted: 2, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ pc-axis ---
+[INFO] Copying 2 resources from src to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ pc-axis ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ pc-axis ---
+[INFO] 
+[INFO] --- dependency:3.9.0:copy-dependencies (default) @ pc-axis ---
+[INFO] org.jvnet.localizer:localizer:jar:1.31 already exists in destination.
+[INFO] 
+[INFO] --- build-helper:3.6.1:add-source (default) @ pc-axis ---
+[INFO] Source directory: /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/pc-axis/src added.
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ pc-axis ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ pc-axis ---
+[INFO] Processed 2 files in 00:00.000 (Already Sorted: 2, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ pc-axis ---
+[INFO] Copying 2 resources from src to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ pc-axis ---
+[INFO] Nothing to compile - all classes are up to date.
+[WARNING] Overwriting artifact's file from /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/pc-axis/module/MOD-INF/lib/openrefine-pcaxis.jar to /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/pc-axis/target/classes
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ pc-axis ---
+[INFO] 
+[INFO] --- dependency:3.9.0:copy-dependencies (default) @ pc-axis ---
+[INFO] org.jvnet.localizer:localizer:jar:1.31 already exists in destination.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ pc-axis ---
+[INFO] skip non existing resourceDirectory /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/pc-axis/src/test/resources
+[INFO] 
+[INFO] --- jacoco:0.8.14:prepare-agent (prepare-agent) @ pc-axis ---
+[INFO] surefireArgs set to "-javaagent:/Users/moul7361/.m2/repository/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar=destfile=/Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/extensions/target/report/OpenRefine - PC-axis extension.exec,excludes=org/openrefine/messages/**/*"
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ pc-axis ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] ----------------------< org.openrefine:packaging >----------------------
+[INFO] Building OpenRefine - packaging 3.10-SNAPSHOT                    [11/12]
+[INFO]   from packaging/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ packaging ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ packaging ---
+[INFO] Processed 0 files in 00:00.000 (Already Sorted: 0, Needed Sorting: 0)
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ packaging ---
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ packaging ---
+[INFO] Processed 0 files in 00:00.000 (Already Sorted: 0, Needed Sorting: 0)
+[INFO] 
+[INFO] --- license:2.7.0:download-licenses (default) @ packaging ---
+[INFO] Cleaning licensesOutputDirectory '/Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/packaging/target/generated-resources/licenses'
+Dec 07, 2026 6:52:48 PM org.apache.http.client.protocol.ResponseProcessCookies processCookies
+WARNING: Invalid cookie header: "Set-Cookie: HttpOnly;Secure". Cookie value is invalid: 'Set-Cookie: HttpOnly;Secure'
+[INFO] 
+[INFO] --- jacoco:0.8.14:prepare-agent (prepare-agent) @ packaging ---
+[INFO] surefireArgs set to "-javaagent:/Users/moul7361/.m2/repository/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar=destfile=/Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/packaging/target/report/OpenRefine - packaging.exec,excludes=org/openrefine/messages/**/*"
+[INFO] 
+[INFO] ----------------------< org.openrefine:benchmark >----------------------
+[INFO] Building OpenRefine Java JMH benchmarks 3.10-SNAPSHOT            [12/12]
+[INFO]   from benchmark/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ benchmark ---
+[INFO] Processed 1 files in 00:00.000 (Already Sorted: 1, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ benchmark ---
+[INFO] skip non existing resourceDirectory /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/benchmark/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ benchmark ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- impsort:1.9.0:sort (sort-imports) @ benchmark ---
+[INFO] Processed 1 files in 00:00.000 (Already Sorted: 1, Needed Sorting: 0)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ benchmark ---
+[INFO] skip non existing resourceDirectory /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/benchmark/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ benchmark ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ benchmark ---
+[INFO] skip non existing resourceDirectory /Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/benchmark/src/test/resources
+[INFO] 
+[INFO] --- jacoco:0.8.14:prepare-agent (prepare-agent) @ benchmark ---
+[INFO] surefireArgs set to "-javaagent:/Users/moul7361/.m2/repository/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar=destfile=/Users/moul7361/Desktop/Refactor2Pattern/eval_projects/OpenRefine/target/smoke/batch/exp5/worktrees/6d8f0c9279-184912/benchmark/target/report/OpenRefine Java JMH benchmarks.exec,excludes=org/openrefine/messages/**/*"
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ benchmark ---
+[INFO] No sources to compile
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for OpenRefine 3.10-SNAPSHOT:
+[INFO] 
+[INFO] OpenRefine ......................................... SUCCESS [  0.219 s]
+[INFO] OpenRefine - core .................................. SUCCESS [  0.481 s]
+[INFO] OpenRefine - GREL .................................. SUCCESS [  0.222 s]
+[INFO] OpenRefine - main .................................. SUCCESS [  1.801 s]
+[INFO] OpenRefine - server ................................ SUCCESS [  0.051 s]
+[INFO] OpenRefine - extensions ............................ SUCCESS [  0.002 s]
+[INFO] OpenRefine - Jython extension ...................... SUCCESS [  0.028 s]
+[INFO] OpenRefine - Wikibase extension .................... SUCCESS [  0.218 s]
+[INFO] OpenRefine - Database extension .................... SUCCESS [  0.058 s]
+[INFO] OpenRefine - PC-axis extension ..................... SUCCESS [  0.029 s]
+[INFO] OpenRefine - packaging ............................. SUCCESS [  3.792 s]
+[INFO] OpenRefine Java JMH benchmarks ..................... SUCCESS [  0.025 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.224 s
+[INFO] Finished at: 2026-12-07T18:52:50-07:00
+[INFO] ------------------------------------------------------------------------
